@@ -7,6 +7,8 @@ import {
   TrendingUp,
   Zap,
   CreditCard,
+  ShieldCheck,
+  Layers,
 } from "lucide-react";
 import {
   Carousel,
@@ -15,77 +17,115 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { FeatureCard } from "@/components/landing-page/FeatureCard";
+
+type Step = {
+  step: string;
+  pill: string;
+  figure: string;
+  unit?: string;
+  title: string;
+  desc: string;
+  icon: React.ReactNode;
+};
+
+const steps: Step[] = [
+  {
+    step: "01",
+    pill: "Step 01 · Onboarding",
+    figure: "Fast",
+    unit: "Setup",
+    title: "Create Account",
+    desc: "Join SECURE RISE in seconds. Encrypted registration built to protect your identity from day one.",
+    icon: <UserPlus className="h-3.5 w-3.5 text-emerald-400" />,
+  },
+  {
+    step: "02",
+    pill: "Step 02 · Welcome Credit",
+    figure: "$20",
+    unit: "Instant",
+    title: "Claim $20 Bonus",
+    desc: "New members receive a $20 welcome credit added to their wallet upon registration.",
+    icon: <Gift className="h-3.5 w-3.5 text-emerald-400" />,
+  },
+  {
+    step: "03",
+    pill: "Step 03 · Funding",
+    figure: "24/7",
+    unit: "Gateways",
+    title: "Add Capital",
+    desc: "Deposit funds via crypto or approved channels and choose the capital you want to allocate.",
+    icon: <PlusCircle className="h-3.5 w-3.5 text-emerald-400" />,
+  },
+  {
+    step: "04",
+    pill: "Step 04 · Execution",
+    figure: "AI + Pro",
+    unit: "Desk",
+    title: "Professional Trading",
+    desc: "Expert traders and AI algorithms execute trades across markets to pursue consistent returns.",
+    icon: <TrendingUp className="h-3.5 w-3.5 text-emerald-400" />,
+  },
+  {
+    step: "05",
+    pill: "Step 05 · Payout Cycle",
+    figure: "24",
+    unit: "hours",
+    title: "Daily Accumulation",
+    desc: "Profits are calculated and credited to your account every 24 hours automatically.",
+    icon: <Zap className="h-3.5 w-3.5 text-emerald-400" />,
+  },
+  {
+    step: "06",
+    pill: "Step 06 · Capital Shield",
+    figure: "100%",
+    unit: "+20%",
+    title: "Capital Protection",
+    desc: "Trade losses on initial capital are covered 100% plus a 20% withdrawable compensation credit.",
+    icon: <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />,
+  },
+  {
+    step: "07",
+    pill: "Step 07 · Multi-Plan",
+    figure: "Multi",
+    unit: "Active",
+    title: "Multiple Plans",
+    desc: "Activate more than one investment plan simultaneously and track everything from one dashboard.",
+    icon: <Layers className="h-3.5 w-3.5 text-emerald-400" />,
+  },
+  {
+    step: "08",
+    pill: "Step 08 · Full Control",
+    figure: "Anytime",
+    unit: "Direct",
+    title: "Easy Withdrawals",
+    desc: "Your money stays in your control. Request withdrawals directly to your preferred method.",
+    icon: <CreditCard className="h-3.5 w-3.5 text-emerald-400" />,
+  },
+];
 
 export default function WhyPlatformSection() {
-  const steps = [
-    {
-      step: "01",
-      title: "Create Account",
-      desc: "Join SECURE RISE in seconds. Our registration is fast, encrypted, and built to protect your identity from day one.",
-      icon: <UserPlus className="w-[18px] h-[18px] text-blue-500" />,
-    },
-    {
-      step: "02",
-      title: "Claim $20 Bonus",
-      desc: "New members receive a $20 welcome bonus credited to their trading wallet instantly — zero conditions.",
-      icon: <Gift className="w-[18px] h-[18px] text-green-500" />,
-    },
-    {
-      step: "03",
-      title: "Add Capital",
-      desc: "Deposit funds through secure gateways. Choose the amount you want to put to work in the global markets.",
-      icon: <PlusCircle className="w-[18px] h-[18px] text-purple-500" />,
-    },
-    {
-      step: "04",
-      title: "Professional Trading",
-      desc: "Expert traders and AI algorithms execute high-frequency trades around the clock to maximize your returns.",
-      icon: <TrendingUp className="w-[18px] h-[18px] text-orange-500" />,
-    },
-    {
-      step: "05",
-      title: "Daily Accumulation",
-      desc: "Profits are calculated and credited to your account every 24 hours — watch your balance grow without lifting a finger.",
-      icon: <Zap className="w-[18px] h-[18px] text-yellow-500" />,
-    },
-    {
-      step: "06",
-      title: "Easy Withdrawals",
-      desc: "Your money, your control. Request a withdrawal anytime and receive funds directly to your preferred method.",
-      icon: <CreditCard className="w-[18px] h-[18px] text-red-500" />,
-    },
-  ];
-
   return (
     <section
       id="why-this-platform"
-      className="mx-auto max-w-[1400px] px-4 lg:px-8 py-16 lg:py-10 w-full"
+      className="mx-auto max-w-[1500px] px-4 lg:px-6 py-16 lg:py-10 w-full"
     >
       {/* Header */}
-      <div className="mb-8">
-        {/* Badge */}
-        <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/8 px-3 py-1.5 mb-5">
-          <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-          <span className="text-[11px] font-medium uppercase tracking-widest text-primary">
-            Simple Process
-          </span>
-        </div>
+      <div className="mb-5">
 
-        <h2 className="text-4xl md:text-4xl font-black uppercase tracking-tighter mb-2">
+        <h2 className="text-3xl md:text-3xl font-black uppercase tracking-tighter mb-1 text-foreground">
           How It Works
         </h2>
 
-        <p className="text-muted-foreground max-w-lg text-base md:text-lg font-light leading-relaxed">
-          A streamlined 6-step journey — from sign-up to daily profits with
-          institutional-grade efficiency.
+        <p className="text-muted-foreground max-w-xl text-base md:text-lg font-light leading-relaxed">
+          An 8-step journey — from sign-up and your $20 bonus to 24-hour
+          cycles, capital protection, and flexible withdrawals.
         </p>
       </div>
 
-      {/* Desktop / Tablet Grid */}
-      <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {steps.map((step, index) => (
-          <StepCard key={index} step={step} />
+      {/* Desktop / Tablet Grid: 8 cards, 4 per row on lg+ */}
+      <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        {steps.map((step) => (
+          <StepCard key={step.step} step={step} />
         ))}
       </div>
 
@@ -93,70 +133,69 @@ export default function WhyPlatformSection() {
       <div className="md:hidden">
         <Carousel className="w-full">
           <CarouselContent>
-            {steps.map((step, i) => (
-              <CarouselItem key={i}>
+            {steps.map((step) => (
+              <CarouselItem key={step.step}>
                 <StepCard step={step} />
               </CarouselItem>
             ))}
           </CarouselContent>
           <div className="mt-8 flex items-center justify-center gap-6">
-            <CarouselPrevious className="static translate-y-0 w-11 h-11 bg-primary/8 hover:bg-primary/15 border border-primary/20 rounded-xl" />
-            <CarouselNext className="static translate-y-0 w-11 h-11 bg-primary/8 hover:bg-primary/15 border border-primary/20 rounded-xl" />
+            <CarouselPrevious className="static translate-y-0 w-11 h-11 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-xl" />
+            <CarouselNext className="static translate-y-0 w-11 h-11 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-xl" />
           </div>
         </Carousel>
       </div>
 
       {/* Footer rule */}
-      <div className="mt-14 flex items-center gap-4">
-        <div className="h-px flex-1 bg-gradient-to-r from-transparent via-border to-transparent" />
-        <span className="text-[11px] uppercase tracking-widest text-muted-foreground font-medium whitespace-nowrap">
+      <div className="mt-12 flex items-center gap-4">
+        <div className="h-px flex-1 bg-gradient-to-r from-transparent via-emerald-500/30 to-transparent" />
+        <span className="text-[11px] uppercase tracking-widest text-emerald-600/80 dark:text-emerald-400/80 font-semibold whitespace-nowrap">
           Start your journey today
         </span>
-        <div className="h-px flex-1 bg-gradient-to-r from-transparent via-border to-transparent" />
+        <div className="h-px flex-1 bg-gradient-to-r from-transparent via-emerald-500/30 to-transparent" />
       </div>
     </section>
   );
 }
 
-// ─── Step Card Sub-component ──────────────────────────────────────────────────
-
-type Step = {
-  step: string;
-  title: string;
-  desc: string;
-  icon: React.ReactNode;
-};
+// ─── Step Card Sub-component (Reference Image Style) ──────────────────────────
 
 function StepCard({ step }: { step: Step }) {
   return (
-    <div className="group relative rounded-2xl cursor-pointer border border-border bg-card p-6 transition-all duration-200 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_8px_32px_-8px_hsl(var(--primary)/0.15)] cursor-default overflow-hidden">
-      {/* Top accent line — visible on hover */}
-      <div className="absolute inset-x-0 top-0 h-[2px] rounded-t-2xl bg-gradient-to-r from-primary to-primary/20 opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
+    <div className="group relative cursor-pointer flex flex-col justify-between overflow-hidden rounded-4xl border border-emerald-500/25 bg-gradient-to-b from-emerald-950/95 via-emerald-950/85 to-[#04130f] p-5 text-emerald-50 shadow-lg shadow-emerald-950/20 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-400/55 hover:shadow-xl hover:shadow-emerald-500/10">
+      {/* Subtle top-left emerald glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-10 -top-10 h-28 w-28 rounded-full bg-emerald-400/10 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
+      />
 
-      {/* Step label + Icon */}
-      <div className="flex items-start justify-between mb-4">
-        <span className="text-[11px] font-semibold uppercase tracking-widest text-primary">
-          Step {step.step}
-        </span>
-        <div className={`flex h-10 w-10 items-center justify-center rounded-[10px] border transition-colors duration-200 group-hover:opacity-80 ${
-          step.step === "01" ? "border-blue-500/20 bg-blue-500/10 text-blue-500" :
-          step.step === "02" ? "border-green-500/20 bg-green-500/10 text-green-500" :
-          step.step === "03" ? "border-purple-500/20 bg-purple-500/10 text-purple-500" :
-          step.step === "04" ? "border-orange-500/20 bg-orange-500/10 text-orange-500" :
-          step.step === "05" ? "border-yellow-500/20 bg-yellow-500/10 text-yellow-500" :
-          "border-red-500/20 bg-red-500/10 text-red-500"
-        }`}>
-          {step.icon}
-        </div>
+      {/* Top Pill Badge matching reference image */}
+      <div className="relative z-10 inline-flex w-fit items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-900/45 px-3 py-1.5 text-[11px] font-medium text-emerald-200/90">
+        {step.icon}
+        <span>{step.pill}</span>
       </div>
 
-      {/* Text */}
-      <h3 className="font-bold text-[1rem] tracking-tight text-foreground mb-2">
-        {step.title}
-      </h3>
-      <p className="text-sm text-muted-foreground leading-relaxed font-light">
-        {step.desc}
-      </p>
+      {/* Big Metric / Step Headline matching reference image */}
+      <div className="relative z-10 mt-6 mb-2 flex items-baseline gap-1.5">
+        <span className="text-3xl sm:text-3xl font-bold tracking-tight text-emerald-50">
+          {step.figure}
+        </span>
+        {step.unit && (
+          <span className="text-sm font-medium text-emerald-300/75">
+            {step.unit}
+          </span>
+        )}
+      </div>
+
+      {/* Title & Concise Description */}
+      <div className="relative z-10">
+        <h3 className="text-sm font-semibold text-emerald-100">
+          {step.title}
+        </h3>
+        <p className="mt-1 text-xs leading-relaxed text-emerald-200/65">
+          {step.desc}
+        </p>
+      </div>
     </div>
   );
 }

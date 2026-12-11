@@ -169,7 +169,14 @@ export default function MegaMenu({ isOpen, onToggle, onClose }: MegaMenuProps) {
   const slide = BANNER_IMAGES[activeSlide];
 
   return (
-    <div className="relative" ref={menuRef}>
+    <div
+      className="relative"
+      ref={menuRef}
+      onMouseEnter={() => {
+        if (!isOpen) onToggle();
+      }}
+      onMouseLeave={onClose}
+    >
       {/* TRIGGER BUTTON */}
       <button
         onClick={onToggle}
@@ -184,16 +191,17 @@ export default function MegaMenu({ isOpen, onToggle, onClose }: MegaMenuProps) {
 
       {/* MEGA MENU PANEL */}
       <div
-        className={`absolute top-full left-1/2 -translate-x-1/2 mt-[1px] w-[1080px] bg-background border border-border shadow-2xl rounded-xl overflow-hidden transition-all duration-200 z-[500] ${
+        className={`absolute top-full left-1/2 -translate-x-1/2 mt-0 pt-1 w-[1080px] bg-transparent ${
           isOpen
             ? "opacity-100 translate-y-0 pointer-events-auto"
             : "opacity-0 -translate-y-2 pointer-events-none"
         }`}
       >
+        <div className="bg-background border border-emerald-500/20 shadow-2xl shadow-emerald-950/20 rounded-2xl overflow-hidden transition-all duration-200">
         <div className="grid grid-cols-[280px_1fr] min-h-[320px]">
 
           {/* ── LEFT: Image carousel panel ── */}
-          <div className="relative bg-[#0d1117] overflow-hidden flex flex-col">
+          <div className="relative bg-emerald-950 overflow-hidden flex flex-col">
 
             {/* Image */}
             <div className="relative flex-1 min-h-[200px]">
@@ -225,14 +233,14 @@ export default function MegaMenu({ isOpen, onToggle, onClose }: MegaMenuProps) {
               {/* Prev / Next arrows */}
               <button
                 onClick={(e) => { e.stopPropagation(); prev(); }}
-                className="absolute left-2 top-1/2 cusor-pointer -translate-y-1/2 w-7 h-7 rounded-full bg-black/40 hover:bg-black/70 flex items-center justify-center transition-colors"
+                className="absolute left-2 top-1/2 cursor-pointer -translate-y-1/2 w-7 h-7 rounded-full bg-black/40 hover:bg-black/70 flex items-center justify-center transition-colors"
                 aria-label="Previous image"
               >
                 <ChevronLeft className="h-4 w-4 text-white" />
               </button>
               <button
                 onClick={(e) => { e.stopPropagation(); next(); }}
-                className="absolute right-2 top-1/2 cusor-pointer -translate-y-1/2 w-7 h-7 rounded-full bg-black/40 hover:bg-black/70 flex items-center justify-center transition-colors"
+                className="absolute right-2 top-1/2 cursor-pointer -translate-y-1/2 w-7 h-7 rounded-full bg-black/40 hover:bg-black/70 flex items-center justify-center transition-colors"
                 aria-label="Next image"
               >
                 <ChevronRight className="h-4 w-4 text-white" />
@@ -240,7 +248,7 @@ export default function MegaMenu({ isOpen, onToggle, onClose }: MegaMenuProps) {
             </div>
 
             {/* Bottom CTA strip */}
-            <div className="bg-[#229ED9] px-4 py-3 flex items-center justify-between shrink-0">
+            <div className="bg-gradient-to-r from-emerald-600 via-emerald-700 to-emerald-900 px-4 py-3 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-1.5">
                 {BANNER_IMAGES.map((_, i) => (
                   <button
@@ -256,7 +264,7 @@ export default function MegaMenu({ isOpen, onToggle, onClose }: MegaMenuProps) {
               <Button
                 asChild
                 size="sm"
-                className="bg-white text-[#229ED9] hover:bg-white/90 font-bold text-[12px] rounded-md h-7 px-3"
+                className="bg-white text-emerald-800 hover:bg-emerald-50 font-bold text-[12px] rounded-full h-7 px-4 shadow-md shadow-black/20"
               >
                 <Link href="/landing-page/about">Explore</Link>
               </Button>
@@ -270,7 +278,7 @@ export default function MegaMenu({ isOpen, onToggle, onClose }: MegaMenuProps) {
 
             {/* Column 1: Info Pages */}
             <div>
-              <p className="text-[10px] font-black tracking-[0.15em] uppercase text-[#229ED9] mb-3">
+              <p className="text-[10px] font-black tracking-[0.15em] uppercase text-emerald-600 dark:text-emerald-400 mb-3">
                 Info Pages
               </p>
               <ul className="space-y-1">
@@ -281,8 +289,8 @@ export default function MegaMenu({ isOpen, onToggle, onClose }: MegaMenuProps) {
                       onClick={onClose}
                       className={`flex items-center gap-2 px-2 py-1.5 rounded-md text-[13px] font-semibold transition-colors group ${
                         pathname === href
-                          ? "text-foreground bg-muted"
-                          : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                          ? "text-foreground bg-emerald-500/10"
+                          : "text-muted-foreground hover:text-foreground hover:bg-emerald-500/10"
                       }`}
                     >
                       <Icon className="h-3.5 w-3.5 shrink-0 opacity-70 group-hover:opacity-100 transition-opacity" />
@@ -295,19 +303,19 @@ export default function MegaMenu({ isOpen, onToggle, onClose }: MegaMenuProps) {
 
             {/* Column 2: Company */}
             <div>
-              <p className="text-[10px] font-black tracking-[0.15em] uppercase text-[#229ED9] mb-3">
+              <p className="text-[10px] font-black tracking-[0.15em] uppercase text-emerald-600 dark:text-emerald-400 mb-3">
                 Company
               </p>
               <ul className="space-y-1">
                 {COMPANY_LINKS.map(({ label, href, icon: Icon }) => (
-                  <li key={href}>
+                  <li key={label}>
                     <Link
                       href={href}
                       onClick={onClose}
                       className={`flex items-center gap-2 px-2 py-1.5 rounded-md text-[13px] font-semibold transition-colors group ${
                         pathname === href
-                          ? "text-foreground bg-muted"
-                          : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                          ? "text-foreground bg-emerald-500/10"
+                          : "text-muted-foreground hover:text-foreground hover:bg-emerald-500/10"
                       }`}
                     >
                       <Icon className="h-3.5 w-3.5 shrink-0 opacity-70 group-hover:opacity-100 transition-opacity" />
@@ -321,7 +329,7 @@ export default function MegaMenu({ isOpen, onToggle, onClose }: MegaMenuProps) {
             {/* Column 3: Platform + Trading Tools */}
             <div className="flex flex-col gap-4">
               <div>
-                <p className="text-[10px] font-black tracking-[0.15em] uppercase text-[#229ED9] mb-3">
+                <p className="text-[10px] font-black tracking-[0.15em] uppercase text-emerald-600 dark:text-emerald-400 mb-3">
                   Platform
                 </p>
                 <ul className="space-y-1">
@@ -332,8 +340,8 @@ export default function MegaMenu({ isOpen, onToggle, onClose }: MegaMenuProps) {
                         onClick={onClose}
                         className={`flex items-center gap-2 px-2 py-1.5 rounded-md text-[13px] font-semibold transition-colors group ${
                           pathname === href
-                            ? "text-foreground bg-muted"
-                            : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                            ? "text-foreground bg-emerald-500/10"
+                            : "text-muted-foreground hover:text-foreground hover:bg-emerald-500/10"
                         }`}
                       >
                         <Icon className="h-3.5 w-3.5 shrink-0 opacity-70 group-hover:opacity-100 transition-opacity" />
@@ -345,7 +353,7 @@ export default function MegaMenu({ isOpen, onToggle, onClose }: MegaMenuProps) {
               </div>
 
               <div>
-                <p className="text-[10px] font-black tracking-[0.15em] uppercase text-[#229ED9] mb-3">
+                <p className="text-[10px] font-black tracking-[0.15em] uppercase text-emerald-600 dark:text-emerald-400 mb-3">
                   Trading Tools
                 </p>
                 <ul className="space-y-1">
@@ -356,9 +364,9 @@ export default function MegaMenu({ isOpen, onToggle, onClose }: MegaMenuProps) {
                         target={external ? "_blank" : undefined}
                         rel={external ? "noopener noreferrer" : undefined}
                         onClick={onClose}
-                        className="flex items-center gap-2 px-2 py-1.5 rounded-md text-[13px] font-semibold text-muted-foreground hover:text-foreground hover:bg-muted transition-colors group"
+                        className="flex items-center gap-2 px-2 py-1.5 rounded-md text-[13px] font-semibold text-muted-foreground hover:text-foreground hover:bg-emerald-500/10 transition-colors group"
                       >
-                        <Icon className="h-3.5 w-3.5 shrink-0 text-[#229ED9] opacity-70 group-hover:opacity-100 transition-opacity" />
+                        <Icon className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400 opacity-70 group-hover:opacity-100 transition-opacity" />
                         {label}
                         {external && (
                           <ExternalLink className="h-2.5 w-2.5 ml-auto opacity-40 group-hover:opacity-70 transition-opacity" />
@@ -370,6 +378,7 @@ export default function MegaMenu({ isOpen, onToggle, onClose }: MegaMenuProps) {
               </div>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </div>

@@ -1,6 +1,7 @@
 import jwt from 'jsonwebtoken';
 import { NextRequest, NextResponse } from 'next/server';
 import { NextAuthOptions } from 'next-auth';
+import { getToken } from 'next-auth/jwt';
 import CredentialsProvider from 'next-auth/providers/credentials';
 import GoogleProvider from 'next-auth/providers/google';
 import { ObjectId } from 'mongodb';
@@ -25,51 +26,33 @@ export const getAuthUser = async (request: NextRequest): Promise<AuthUser | null
       };
     }
 
-    // If no custom token, try NextAuth session by making a request to session endpoint
+    // If no custom token, decode the NextAuth session JWT locally (no HTTP self-call)
     // This is a fallback for Google OAuth users
     try {
-      const sessionUrl = `${process.env.NEXTAUTH_URL || 'http://localhost:3000'}/api/auth/session`;
-      const cookieHeader = request.headers.get('cookie') || '';
-      
-      console.log('Attempting session fallback, cookie length:', cookieHeader.length);
-      
-      const sessionResponse = await fetch(sessionUrl, {
-        headers: {
-          cookie: cookieHeader,
-        },
-      });
+      const sessionToken = await getToken({ req: request });
 
-      console.log('Session response status:', sessionResponse.status);
+      if (sessionToken?.id && sessionToken?.email) {
+        // Get user from database to get role
+        const { connectToDatabase } = await import('./mongodb');
+        const db = await connectToDatabase();
+        const usersCollection = db.collection('users');
 
-      if (sessionResponse.ok) {
-        const session = await sessionResponse.json();
-        console.log('Session data:', session);
-        
-        if (session?.user?.id && session?.user?.email) {
-          // Get user from database to get role
-          const { connectToDatabase } = await import('./mongodb');
-          const db = await connectToDatabase();
-          const usersCollection = db.collection('users');
-          
-          const user = await usersCollection.findOne({ 
-            _id: new ObjectId(session.user.id) 
-          });
+        const user = await usersCollection.findOne({
+          _id: new ObjectId(sessionToken.id as string)
+        });
 
-          if (user) {
-            console.log('Found user from session:', user.email, 'role:', user.role);
-            return {
-              userId: user._id.toString(),
-              email: user.email,
-              role: user.role
-            };
-          }
+        if (user) {
+          return {
+            userId: user._id.toString(),
+            email: user.email,
+            role: user.role
+          };
         }
       }
     } catch (sessionError) {
-      console.error('Session fallback error:', sessionError);
+      console.error('Session token decode error:', sessionError);
     }
 
-    console.log('No auth found, returning null');
     return null;
   } catch (error) {
     console.error('Auth error:', error);

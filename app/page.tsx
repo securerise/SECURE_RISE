@@ -1,4 +1,3 @@
-// app/page.tsx
 "use client";
 
 import GiveAway from "@/components/landing-page/GiveAway";
@@ -6,16 +5,17 @@ import Header from "@/components/landing-page/Header";
 import Footer from "@/components/landing-page/Footer";
 import CookieConsent from "@/components/landing-page/CookieConsent";
 import ThemeAndScroll from "@/components/landing-page/ThemeAndScroll";
+import FloatingSidebar from "@/components/landing-page/FloatingSidebar";
+import TradingPlatforms from "@/components/landing-page/TradingPlatforms";
+import AskSecureRise from "@/components/landing-page/AskSecureRise";
+import BotTools from "@/components/landing-page/BotTools";
+import EverythingStacked from "@/components/landing-page/EverythingStacked";
 import FAQ from "@/components/landing-page/faq";
 import HeroSection from "@/components/landing-page/hero-section";
 import Promo from "@/components/landing-page/promo";
 import HowItWorks from "@/components/landing-page/how-It-works";
 import CoreCapabilities from "@/components/landing-page/CoreCapabilities";
-import RiskProtection from "@/components/landing-page/risk-protection";
-import Network from "@/components/landing-page/Network";
-import TradingView from "@/components/landing-page/trading-view-slide";
 import ProfitBlueprint from "@/components/landing-page/profit-blueprint";
-import NumbersThatSpeaks from "@/components/landing-page/numbers-that-speaks";
 import JoinTelegram from "@/components/landing-page/JoinTelegram";
 
 
@@ -28,20 +28,21 @@ export default function HomePage() {
 
       <main className="min-h-screen pt-0 md:pt-10">
         <HeroSection />
-        <TradingView />
         <Promo />
         <HowItWorks />
         <CoreCapabilities />
-        <NumbersThatSpeaks />
-        <TradingView />
         <ProfitBlueprint />
-        <Network />
-        <RiskProtection />
+        <TradingPlatforms />
+        <BotTools />
+        <div className="hidden md:block">
+        <EverythingStacked />
+      </div>
+        <AskSecureRise />
         <FAQ />
         <JoinTelegram />
-        <TradingView />
       </main>
 
+      <FloatingSidebar />
       <Footer />
       <CookieConsent />
     </>

@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import { Montserrat } from "next/font/google";
 
@@ -56,23 +55,23 @@ function FeatureItem({
 
   return (
     <div
-      className="flex items-start gap-4"
+      className="group flex items-start gap-4"
       style={{
         flexDirection: isLeft ? "row-reverse" : "row",
         opacity: visible ? 1 : 0,
-        transform: visible ? "translateY(0)" : `translateY(24px)`,
+        transform: visible ? "translateY(0)" : "translateY(24px)",
         transition: `opacity 0.6s ease ${index * 0.12}s, transform 0.6s ease ${index * 0.12}s`,
       }}
     >
       {/* Dot */}
-      <div className="shrink-0 mt-1 h-8 w-8 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center">
-        <span className="h-2.5 w-2.5 rounded-full bg-primary block" />
+      <div className="shrink-0 mt-1 h-8 w-8 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center transition-all duration-300 group-hover:border-emerald-400/70 group-hover:bg-emerald-500/20 group-hover:shadow-[0_0_15px_rgba(16,185,129,0.25)]">
+        <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 dark:bg-emerald-400 block" />
       </div>
 
       {/* Text */}
       <div className={isLeft ? "text-right" : "text-left"}>
         <h3
-          className={`${montserrat.className} text-foreground font-extrabold text-base xl:text-lg mb-1.5 leading-tight`}
+          className={`${montserrat.className} text-foreground font-extrabold text-base xl:text-lg mb-1.5 leading-tight transition-colors duration-300 group-hover:text-emerald-600 dark:group-hover:text-emerald-400`}
         >
           {title}
         </h3>
@@ -88,9 +87,7 @@ export default function FeaturesSection() {
   const visible = true;
 
   return (
-    <section
-      className="relative w-full overflow-hidden bg-background py-5 md:py-17"
-    >
+    <section className="relative w-full overflow-hidden bg-background py-5 md:py-17">
       {/* Subtle grid texture */}
       <div
         className="pointer-events-none absolute inset-0 z-0 opacity-[0.03]"
@@ -101,27 +98,20 @@ export default function FeaturesSection() {
         }}
       />
 
-      {/* Glow behind phone */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-primary/10 blur-[120px] z-0" />
+      {/* Subtle emerald glow behind phone */}
+      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-emerald-500/10 blur-[120px] z-0" />
 
       {/* ── SECTION HEADER ── */}
       <div
-        className="relative z-10 text-center mb-8 px-4"
+        className="relative z-10 text-center mb-5 px-4"
         style={{
           opacity: visible ? 1 : 0,
           transform: visible ? "translateY(0)" : "translateY(20px)",
           transition: "opacity 0.6s ease, transform 0.6s ease",
         }}
       >
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-bold uppercase tracking-widest mb-4">
-          <span className="relative flex h-2 w-2 shrink-0">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
-          </span>
-          Platform Features
-        </div>
         <h2
-          className={`${montserrat.className} text-4xl mb-4 md:text-5xl xl:text-4xl font-black uppercase tracking-tight text-foreground`}
+          className={`${montserrat.className} text-4xl mb-1 md:text-4xl xl:text-3xl font-black uppercase tracking-tight text-foreground`}
         >
           Core Capabilities
         </h2>
@@ -140,7 +130,7 @@ export default function FeaturesSection() {
             transition: "opacity 0.7s ease 0.2s",
           }}
         >
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-100 h-16 bg-primary/20 blur-3xl rounded-full" />
+          {/* <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-100 h-16 bg-emerald-500/20 blur-3xl rounded-full" /> */}
           <Image
             src="https://i.postimg.cc/7YqZDFhS/phone-full.png"
             alt="Scale Rise App"
@@ -165,12 +155,11 @@ export default function FeaturesSection() {
         </div>
       </div>
 
-
-
       {/* ── DESKTOP LAYOUT (lg+) ── */}
-      <div className="hidden lg:grid relative z-10 mx-auto max-w-[1440px] px-8 xl:px-12"
+      <div
+        className="hidden lg:grid relative z-10 mx-auto max-w-[1440px] px-8 xl:px-12"
         style={{
-          gridTemplateColumns: "1fr 400px 1fr", // Increased center column width
+          gridTemplateColumns: "1fr 400px 1fr",
           gap: "0 2rem",
           alignItems: "center",
         }}
@@ -197,13 +186,12 @@ export default function FeaturesSection() {
             transition: "opacity 0.8s ease 0.1s",
           }}
         >
-          {/* <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-64 h-10 bg-primary/30 blur-3xl rounded-full z-500" /> */}
           <Image
             src="https://i.postimg.cc/7YqZDFhS/phone-full.png"
             alt="Scale Rise App"
-            width={400} 
+            width={400}
             height={800}
-            className="relative z-10 object-contain drop-shadow-[0_0_40px_rgba(var(--primary),0.15)] w-[360px] xl:w-[400px]"
+            className="relative z-10 object-contain w-[360px] xl:w-[400px]"
             priority
           />
         </div>

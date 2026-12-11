@@ -5,7 +5,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Montserrat } from "next/font/google";
-import { Menu, X, HelpCircle } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import MegaMenu from "./MegaMenu";
 
 const montserrat = Montserrat({
@@ -47,6 +47,13 @@ export default function Header() {
       }`;
   };
 
+  /* Shared button styles — fully rounded, emerald brand palette */
+  const signInBtn =
+    "group rounded-full border border-emerald-500/35 bg-emerald-950/10 text-emerald-700 backdrop-blur-md transition-all duration-300 hover:border-emerald-400/70 hover:bg-emerald-500/15 hover:text-emerald-600 dark:text-emerald-300 dark:hover:text-emerald-200 cursor-pointer";
+
+  const primaryBtn =
+    "group rounded-full border border-emerald-400/40 bg-gradient-to-r from-emerald-600 via-emerald-700 to-emerald-900 text-emerald-50 shadow-lg shadow-emerald-950/25 transition-all duration-300 hover:scale-[1.04] hover:from-emerald-500 hover:via-emerald-600 hover:to-emerald-800 hover:shadow-emerald-500/30 active:scale-[0.97] cursor-pointer";
+
   return (
     <header className="fixed top-7 lg:top-9 left-0 right-0 z-[100] bg-background border-b border-border">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
@@ -54,11 +61,11 @@ export default function Header() {
           {/* LOGO */}
           <Link href="/">
             <span
-              className={`${montserrat.className} 
+              className={`${montserrat.className}
             text-[20px] md:text-2xl font-black italic tracking-tight bg-gradient-to-b from-foreground
             to-foreground/40 bg-clip-text text-transparent uppercase`}
             >
-              SECURE<span className="text-[#229ED9]"> RISE</span>
+              SECURE<span className="text-emerald-500"> RISE</span>
             </span>
           </Link>
 
@@ -74,19 +81,12 @@ export default function Header() {
             <MegaMenu isOpen={megaOpen} onToggle={toggleMegaMenu} onClose={closeMegaMenu} />
 
             <Link
-              href="/landing-page/predict"
-              onClick={closeMobileMenu}
-              className={desktopLinkStyles("/landing-page/predict")}
-            >
-              Predict Market
-            </Link>
-            <Link
               href="/landing-page/learn-more"
               className={desktopLinkStyles("/landing-page/learn-more")}
             >
               Learn More
             </Link>
-            
+
             <Link
               href="/landing-page/faq"
               onClick={closeMobileMenu}
@@ -102,26 +102,30 @@ export default function Header() {
             <div className="hidden md:flex items-center gap-3">
               <Button
                 asChild
-                variant="ghost"
-                className="px-5 py-5 text-[14px] font-bold cursor-pointer"
+                variant="outline"
+                className={`px-6 py-5 text-[14px] font-bold ${signInBtn}`}
               >
                 <Link href="/auth-page/login">Sign In</Link>
               </Button>
 
               <Button
                 asChild
-                className="px-4 py-5 text-[14px] font-bold rounded-lg cursor-pointer"
+                className={`px-6 py-5 text-[14px] font-extrabold ${primaryBtn}`}
               >
-                <Link href="/auth-page/register">Start Investing</Link>
+                <Link href="/auth-page/register" className="flex items-center gap-1.5">
+                  Start Investing
+                  <ArrowUpRight className="h-4 w-4 text-emerald-200 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </Link>
               </Button>
             </div>
 
             {/* MOBILE TOGGLE */}
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="md:hidden p-2 text-foreground"
+              aria-label="Open menu"
+              className="md:hidden flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/35 bg-emerald-500/10 text-emerald-600 transition-all hover:bg-emerald-500/20 dark:text-emerald-300"
             >
-              <Menu className="h-6 w-6" />
+              <Menu className="h-5 w-5" />
             </button>
           </div>
         </div>
@@ -144,14 +148,15 @@ export default function Header() {
         <div className="p-6 h-full flex flex-col">
           {/* Header */}
           <div className="flex justify-between items-center mb-6">
-            <span className="text-[#229ED9] font-black tracking-widest text-xs opacity-50 uppercase">
+            <span className="text-emerald-500 font-black tracking-widest text-xs opacity-60 uppercase">
               Menu
             </span>
             <button
               onClick={closeMobileMenu}
-              className="p-2 hover:bg-muted rounded-full"
+              aria-label="Close menu"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/35 text-emerald-600 transition-all hover:bg-emerald-500/15 dark:text-emerald-300"
             >
-              <X className="h-6 w-6" />
+              <X className="h-5 w-5" />
             </button>
           </div>
 
@@ -163,13 +168,6 @@ export default function Header() {
               className={mobileLinkStyles("/landing-page/investment-plan")}
             >
               Trading Plans
-            </Link>
-            <Link
-              href="/landing-page/predict"
-              onClick={closeMobileMenu}
-              className={mobileLinkStyles("/landing-page/predict")}
-            >
-              Predict Market
             </Link>
             <Link
               href="/landing-page/contact-us"
@@ -227,15 +225,20 @@ export default function Header() {
             <Button
               variant="outline"
               asChild
-              className="py-6 rounded-xl text-sm font-bold"
+              className={`py-6 text-sm font-bold ${signInBtn}`}
             >
               <Link href="/auth-page/login" onClick={closeMobileMenu}>
                 Login Account
               </Link>
             </Button>
-            <Button asChild className="py-6 rounded-xl text-sm font-bold">
-              <Link href="/auth-page/register" onClick={closeMobileMenu}>
+            <Button asChild className={`py-6 text-sm font-extrabold ${primaryBtn}`}>
+              <Link
+                href="/auth-page/register"
+                onClick={closeMobileMenu}
+                className="flex items-center justify-center gap-1.5"
+              >
                 Create Account
+                <ArrowUpRight className="h-4 w-4 text-emerald-200" />
               </Link>
             </Button>
             <p className="text-center text-[11px] text-muted-foreground mt-2 px-4">

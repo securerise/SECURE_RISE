@@ -19,8 +19,8 @@ export default function ThemeToggle() {
   if (!mounted || isLoading) {
     return (
       <button
-        className="fixed bottom-10 right-6 z-50 flex items-center justify-center w-12 h-12 rounded-lg
-        bg-neutral-200 dark:bg-neutral-800 shadow-lg animate-pulse"
+        className="flex items-center justify-center w-10 h-10 rounded-full
+        bg-neutral-200 dark:bg-neutral-800 animate-pulse"
         aria-label="Loading theme"
         disabled
       >
@@ -36,8 +36,8 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(nextTheme)}
-      className="fixed bottom-10 right-2 z-50 sm:bottom-10 sm:right-6 flex items-center justify-center w-12 h-12 rounded-lg
-      bg-neutral-200 text-neutral-800 shadow-lg transition-all duration-300 hover:bg-neutral-300 
+      className="flex items-center justify-center w-10 h-10 rounded-full
+      bg-neutral-200 text-neutral-800 transition-all duration-300 hover:bg-neutral-300
       dark:bg-neutral-800 dark:text-white dark:hover:bg-neutral-700 cursor-pointer
       focus:outline-none"
       aria-label={`Switch to ${nextTheme} mode`}

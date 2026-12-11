@@ -52,10 +52,12 @@ export default function PublicActivityTracker() {
         sendHeartbeat();
       }, 20000);
       
-      // Start time on page counter
+      // Start time on page counter (sync to server every 15s, not every second)
       timeOnPageIntervalRef.current = setInterval(() => {
         timeOnPageRef.current += 1;
-        updateTimeOnPage();
+        if (timeOnPageRef.current % 15 === 0) {
+          updateTimeOnPage();
+        }
       }, 1000);
       
     } catch (error) {

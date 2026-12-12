@@ -6,8 +6,6 @@ import Header from "@/components/landing-page/Header";
 import ThemeAndScroll from "@/components/landing-page/ThemeAndScroll";
 import Footer from "@/components/landing-page/Footer";
 import Testimonials from "@/components/landing-page/Testimonials";
-import TradingView from "@/components/landing-page/trading-view-slide";
-import NumbersThatSpeaks from "@/components/landing-page/numbers-that-speaks";
 
 
 export default function TestimonialPage() {
@@ -19,8 +17,6 @@ export default function TestimonialPage() {
       <Testimonials />
 
       <ThemeAndScroll />
-      <NumbersThatSpeaks />
-              <TradingView />
       
       <Footer />
 

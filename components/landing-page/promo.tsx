@@ -20,7 +20,7 @@ export default function PromoSection() {
 
         <div className="relative z-10 max-w-2xl">
           
-          <h2 className="text-3xl md:text-3xl font-black uppercase tracking-tighter leading-none mb-4 text-primary-foreground">
+          <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter leading-none mb-4 text-primary-foreground">
             Claim $20 Bonus
           </h2>
           
@@ -30,7 +30,7 @@ export default function PromoSection() {
           </p>
 
           <Link href="/auth-page/register">
-            <button className="w-full lg:w-auto justify-center items-center bg-white text-primary cursor-pointer dark:bg-black dark:text-white px-8 py-4 rounded-full font-black uppercase tracking-widest text-xs transition-all flex gap-3 shadow-lg hover:scale-105 active:scale-95">
+            <button className="w-full lg:w-auto justify-center items-center cursor-pointer border border-emerald-400/40 bg-gradient-to-r from-emerald-600 via-emerald-700 to-emerald-900 px-8 py-4 rounded-full font-black uppercase tracking-widest text-xs text-emerald-50 transition-all flex gap-3 shadow-lg shadow-emerald-950/30 hover:scale-105 hover:from-emerald-500 hover:via-emerald-600 hover:to-emerald-800 active:scale-95">
               Get Started Now
               <ArrowRight className="w-4 h-4" />
             </button>

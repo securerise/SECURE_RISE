@@ -1489,7 +1489,7 @@ export default function BotTerminalPage() {
         >
           <div className="mb-4 flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl border border-emerald-400/30 bg-[#0d3b2e]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/BROKER_LOGOS/SecureRise.png" alt="Secure Rise" className="h-12 w-12 object-cover" />
+            <img src="/BROKER_LOGOS/Securerise.png" alt="Secure Rise" className="h-12 w-12 object-cover" />
           </div>
 
           <RailBtn icon={Home} label="Home" active={view === "home"} onClick={() => setView("home")} />

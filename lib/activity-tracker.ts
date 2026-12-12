@@ -131,7 +131,6 @@ export function getPageNameFromPath(path: string): string {
     "deposit": "Deposit",
     "withdraw": "Withdraw",
     "invest": "Investments",
-    "predict": "Trading",
     "referrals": "Referrals",
     "profile": "Profile",
     "user-settings": "Profile",

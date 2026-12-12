@@ -53,7 +53,7 @@ export default function ThemeAndScroll({ children }: ThemeAndScrollProps) {
         aria-label="Scroll to top"
         title="Back to top"
         className={`
-          group fixed bottom-24 left-2 lg:left-5 sm:bottom-20 z-[50]
+          group fixed bottom-20 left-2 lg:left-5 sm:bottom-20 z-[50]
           h-12 w-12 rounded-full
           bg-white/90 dark:bg-emerald-950/80 backdrop-blur-md
           text-emerald-700 dark:text-emerald-200

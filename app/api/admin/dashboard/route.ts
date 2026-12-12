@@ -299,25 +299,6 @@ export async function GET(request: NextRequest) {
     const totalAchievementXP = achievementXPStats[0]?.totalAchievementXP || 0;
     const totalAchievementXPCount = await xpRedemptionCollection.countDocuments({ status: 'completed', xpType: 'achievement' });
 
-    // Get Predictions statistics
-    const predictionsCollection = db.collection('predictions');
-    const totalPredictions = await predictionsCollection.countDocuments();
-    const wonPredictions = await predictionsCollection.countDocuments({ status: 'won' });
-    const lostPredictions = await predictionsCollection.countDocuments({ status: 'lost' });
-    const pendingPredictions = await predictionsCollection.countDocuments({ status: 'pending' });
-
-    // Total XP earned from predictions
-    const predictionXPStats = await predictionsCollection.aggregate([
-      {
-        $group: {
-          _id: null,
-          totalXPEarned: { $sum: '$xpEarned' }
-        }
-      }
-    ]).toArray();
-    const totalPredictionXP = predictionXPStats[0]?.totalXPEarned || 0;
-    const totalPredictionXPCount = await predictionsCollection.countDocuments({ xpEarned: { $gt: 0 } });
-
     // Get otherWithdrawals statistics
     const otherWithdrawalsCollection = db.collection('otherWithdrawals');
     const totalOtherWithdrawals = await otherWithdrawalsCollection.countDocuments();
@@ -399,7 +380,6 @@ export async function GET(request: NextRequest) {
       { label: "XP Amt Redeemed", value: totalXPRedeemed.toString(), icon: "Star", color: "text-purple-500", bg: "bg-purple-500/10" },
       { label: "Daily Amt XP", value: totalDailyXP.toString(), icon: "Star", color: "text-blue-500", bg: "bg-blue-500/10" },
       { label: "Achievements Amt XP", value: totalAchievementXP.toString(), icon: "Trophy", color: "text-yellow-500", bg: "bg-yellow-500/10" },
-      { label: "Prediction Amt XP", value: totalPredictionXP.toString(), icon: "Zap", color: "text-yellow-500", bg: "bg-yellow-500/10" },
       
       // XP redemption stats (Count type)
       { label: "Total Redeemed", value: totalRedeemed.toString(), icon: "Star", color: "text-green-500", bg: "bg-green-500/10" },
@@ -407,12 +387,6 @@ export async function GET(request: NextRequest) {
       { label: "XP Redeemed", value: totalRedeemed.toString(), icon: "Star", color: "text-purple-500", bg: "bg-purple-500/10" },
       { label: "Total Daily XP", value: totalDailyXPCount.toString(), icon: "Star", color: "text-blue-500", bg: "bg-blue-500/10" },
       { label: "Total Achievements XP", value: totalAchievementXPCount.toString(), icon: "Trophy", color: "text-yellow-500", bg: "bg-yellow-500/10" },
-      { label: "Prediction XP Earned", value: totalPredictionXPCount.toString(), icon: "Zap", color: "text-yellow-500", bg: "bg-yellow-500/10" },
-      
-      // Prediction stats
-      { label: "Total Predictions", value: totalPredictions.toString(), icon: "Target", color: "text-cyan-500", bg: "bg-cyan-500/10" },
-      { label: "Won Predictions", value: wonPredictions.toString(), icon: "TrendingUp", color: "text-green-500", bg: "bg-green-500/10" },
-      { label: "Lost Predictions", value: lostPredictions.toString(), icon: "TrendingUp", color: "text-red-500", bg: "bg-red-500/10" },
       
 
       // Other withdrawals stats

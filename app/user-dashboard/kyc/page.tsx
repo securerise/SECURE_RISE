@@ -18,9 +18,49 @@ import {
   Eye,
 } from "lucide-react";
 import { toast } from "sonner";
-import UserHeader from "@/components/user-dashboard/UserHeader";
-import UserSidebar from "@/components/user-dashboard/UserSidebar";
-import UserNav from "@/components/user-dashboard/UserNav";
+
+// ─── Design tokens (same as Profile & Settings page) ─────────────────────────
+const CARD =
+  "relative overflow-hidden rounded-3xl border border-border bg-card " +
+  "dark:bg-[#070908] dark:border-white/[0.07] dark:border-t-emerald-400/25 " +
+  "dark:bg-[linear-gradient(180deg,rgba(16,185,129,0.11)_0%,rgba(16,185,129,0.03)_30%,rgba(0,0,0,0)_60%)]";
+
+const TILE =
+  "rounded-2xl border border-border bg-muted/30 " +
+  "dark:border-white/[0.08] dark:bg-[#0b0d0c] " +
+  "dark:bg-[linear-gradient(180deg,rgba(16,185,129,0.06)_0%,rgba(0,0,0,0)_55%)]";
+
+const ACCENT = "text-emerald-600 dark:text-emerald-300";
+
+const GREEN_TILE =
+  "bg-emerald-900/10 dark:bg-[#0d3b2e] border border-emerald-500/20 dark:border-emerald-400/20";
+
+const INPUT =
+  "w-full rounded-2xl border border-border bg-muted/30 text-foreground " +
+  "dark:border-white/10 dark:bg-white/[0.03] " +
+  "text-sm outline-none transition-colors placeholder:text-muted-foreground/60 " +
+  "focus:border-emerald-400/40 focus:ring-2 focus:ring-emerald-400/10";
+
+const PRIMARY_BTN =
+  "group flex cursor-pointer items-center justify-center gap-2 rounded-full " +
+  "border border-emerald-400/30 bg-[#0d3b2e] text-emerald-100 font-bold text-sm " +
+  "transition-all duration-300 hover:bg-[#11503d] hover:border-emerald-400/50 " +
+  "active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed";
+
+const SECONDARY_BTN =
+  "flex items-center justify-center gap-2 rounded-full border border-border bg-muted/40 " +
+  "text-foreground font-semibold text-sm cursor-pointer transition-all " +
+  "dark:border-white/15 dark:bg-white/[0.04] hover:bg-muted dark:hover:bg-white/[0.08] " +
+  "disabled:opacity-50 disabled:cursor-not-allowed";
+
+const LABEL = "text-xs font-semibold text-muted-foreground";
+
+const CARD_TITLE =
+  "text-base font-bold tracking-tight flex items-center gap-2 text-foreground";
+
+// Error / alert box
+const ERROR_BOX =
+  "rounded-2xl border border-destructive/25 bg-destructive/10 p-4";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface PersonalInfo {
@@ -99,7 +139,7 @@ const FileUploadBox = ({
   return (
     <div
       onClick={() => inputRef.current?.click()}
-      className="cursor-pointer bg-muted/30 border-2 border-dashed border-border hover:border-foreground/40 rounded-xl p-6 flex flex-col items-center justify-center gap-3 transition-all group"
+      className={`cursor-pointer ${TILE} border-dashed hover:border-emerald-400/40 p-6 flex flex-col items-center justify-center gap-3 transition-all group`}
     >
       <input
         ref={inputRef}
@@ -112,18 +152,22 @@ const FileUploadBox = ({
       />
       {file ? (
         <>
-          <CheckCircle2 className="w-8 h-8 text-green-500" />
-          <p className="text-[10px] font-black uppercase tracking-widest text-green-500">
+          <div className={`w-12 h-12 rounded-full flex items-center justify-center ${GREEN_TILE}`}>
+            <CheckCircle2 className={`w-6 h-6 ${ACCENT}`} />
+          </div>
+          <p className={`text-xs font-semibold ${ACCENT}`}>
             {file.name.length > 22 ? file.name.slice(0, 22) + "…" : file.name}
           </p>
         </>
       ) : (
         <>
-          <Upload className="w-8 h-8 text-muted-foreground group-hover:text-foreground transition-colors" />
-          <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground text-center">
+          <div className={`w-12 h-12 rounded-full flex items-center justify-center ${GREEN_TILE}`}>
+            <Upload className={`w-5 h-5 ${ACCENT}`} />
+          </div>
+          <p className="text-sm font-semibold text-foreground text-center">
             {label}
           </p>
-          <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/50">
+          <p className="text-[11px] text-muted-foreground">
             JPG, PNG or PDF · Max 5MB
           </p>
         </>
@@ -134,7 +178,7 @@ const FileUploadBox = ({
 
 // ─── Main Component ───────────────────────────────────────────────────────────
 const KYCPage = () => {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   const [currentStep, setCurrentStep] = useState(1);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -380,48 +424,41 @@ const KYCPage = () => {
     }
   }, [submitted]);
 
+  // Page header shared by the main view and the success view
+  const pageHeader = (
+    <div className="mb-5">
+      <h1 className="text-2xl font-extrabold tracking-tight text-foreground">
+        KYC Verification
+      </h1>
+      <div className="flex items-center gap-4 mt-1">
+        <p className="text-muted-foreground text-sm flex items-center gap-2 whitespace-nowrap">
+          <ShieldCheck className={`w-4 h-4 ${ACCENT}`} />
+          Verify your identity and get started
+        </p>
+        <div className="h-[1px] flex-1 bg-border dark:bg-white/[0.07]" />
+      </div>
+    </div>
+  );
+
   // ── Success Modal ────────────────────────────────────────────────────────
   if (submitted) {
     return (
       <>
         {/* Main page layout remains in background */}
-        <div className="flex h-screen overflow-hidden bg-background font-sans">
-          <UserSidebar
-            sidebarOpen={sidebarOpen}
-            setSidebarOpen={setSidebarOpen}
-          />
-          <div className="flex-1 flex flex-col overflow-hidden text-foreground">
-            <UserHeader
-              sidebarOpen={sidebarOpen}
-              setSidebarOpen={setSidebarOpen}
-            />
-            <main className="flex-1 overflow-y-auto">
-              <div className="max-w-7xl mx-auto space-y-10 p-4 md:p-8">
-                <section className="space-y-2">
-                  <h1 className="text-2xl md:text-4xl font-black uppercase tracking-tighter leading-none">
-                    KYC Verification
-                  </h1>
-                  <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] flex items-center gap-2">
-                    <ShieldCheck className="w-3 h-3 text-primary" />
-                    Verify your identity and get started
-                  </p>
-                </section>
-              </div>
-            </main>
-          </div>
-          <UserNav />
+        <div className="w-full pt-4 md:pt-10">
+          <div className="max-w-5xl mx-auto">{pageHeader}</div>
         </div>
 
         {/* Success Modal Overlay */}
-        <div className="fixed inset-0 z-100 flex items-center justify-center bg-background/5 backdrop-blur-sm px-4">
+        <div className="fixed inset-0 z-100 flex items-center justify-center bg-black/70 backdrop-blur-sm px-4">
           <div
-            className="bg-card border border-border rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl"
+            className={`${CARD} p-8 max-w-sm w-full text-center shadow-2xl`}
             style={{ animation: "popIn 0.35s cubic-bezier(0.34,1.56,0.64,1)" }}
           >
             {/* Animated checkmark */}
-            <div className="mx-auto mb-5 h-20 w-20 rounded-full bg-green-500/10 border-2 border-green-500/30 flex items-center justify-center">
+            <div className={`mx-auto mb-5 h-20 w-20 rounded-full flex items-center justify-center ${GREEN_TILE}`}>
               <svg
-                className="h-9 w-9 text-green-500"
+                className={`h-9 w-9 ${ACCENT}`}
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -435,7 +472,7 @@ const KYCPage = () => {
               </svg>
             </div>
 
-            <h3 className="text-2xl font-black text-foreground mb-1 uppercase tracking-tighter">
+            <h3 className="text-2xl font-extrabold tracking-tight text-foreground mb-1">
               KYC Submitted! 🎉
             </h3>
             <p className="text-muted-foreground text-sm mb-6">
@@ -443,7 +480,7 @@ const KYCPage = () => {
               submitted and are now under review.
             </p>
 
-            <div className="bg-muted/50 rounded-2xl p-4 mb-6 text-left space-y-2">
+            <div className={`${TILE} p-4 mb-6 text-left space-y-3`}>
               <div className="flex items-center justify-between text-sm">
                 <span className="text-muted-foreground">Submission ID</span>
                 <span className="text-foreground font-mono text-xs">
@@ -454,7 +491,7 @@ const KYCPage = () => {
               </div>
               <div className="flex items-center justify-between text-sm">
                 <span className="text-muted-foreground">Status</span>
-                <span className="text-yellow-600 font-semibold">
+                <span className="text-yellow-600 dark:text-yellow-400 font-semibold">
                   Pending Review
                 </span>
               </div>
@@ -464,12 +501,12 @@ const KYCPage = () => {
                   24-48 Hours
                 </span>
               </div>
-              <div className="flex items-center justify-between  text-sm bg-emerald-50 dark:bg-emerald-950/20 rounded-lg p-2">
-                <span className="text-emerald-700 dark:text-emerald-300 font-semibold flex items-center gap-1">
+              <div className="flex items-center justify-between text-sm bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-2.5">
+                <span className={`${ACCENT} font-semibold flex items-center gap-1`}>
                   <ShieldCheck className="w-4 h-4" />
                   Security Status
                 </span>
-                <span className="text-emerald-600 font-black">
+                <span className={`${ACCENT} font-bold`}>
                   Encrypted & Secure
                 </span>
               </div>
@@ -480,7 +517,7 @@ const KYCPage = () => {
                 setSubmitted(false);
                 setCurrentStep(4);
               }}
-              className="w-full py-3 rounded-xl bg-primary text-primary-foreground font-extrabold text-sm hover:opacity-90 transition-opacity cursor-pointer"
+              className={`${PRIMARY_BTN} w-full py-3`}
             >
               Done
             </button>
@@ -513,15 +550,13 @@ const KYCPage = () => {
                   type: string;
                 }[]
               ).map(({ field, label, type }) => (
-                <div key={field} className="space-y-2">
-                  <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">
-                    {label}
-                  </label>
+                <div key={field} className="space-y-1.5">
+                  <label className={LABEL}>{label}</label>
                   <input
                     type={type}
                     value={personalInfo[field]}
                     onChange={(e) => updatePersonal(field, e.target.value)}
-                    className="w-full bg-muted/30 border-2 border-border rounded-xl p-3 text-sm font-black  tracking-tight focus:border-foreground focus:outline-none transition-all"
+                    className={`${INPUT} px-4 py-3`}
                     placeholder={label}
                   />
                 </div>
@@ -534,25 +569,23 @@ const KYCPage = () => {
         return (
           <div className="space-y-8">
             {/* ID Type */}
-            <div className="space-y-3">
-              <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">
-                Document Type
-              </label>
+            <div className="space-y-2">
+              <label className={LABEL}>Document Type</label>
               <div className="grid grid-cols-2 gap-3">
                 {ID_TYPES.map((type) => (
                   <button
                     key={type}
                     onClick={() => updateID("idType", type)}
-                    className={`px-4 py-3 rounded-xl border-2 text-left transition-all duration-300 ${
+                    className={`px-4 py-3 rounded-2xl border text-left cursor-pointer transition-all duration-300 ${
                       idVerification.idType === type
-                        ? "bg-foreground border-none"
-                        : "bg-background border-border hover:border-muted-foreground/50"
+                        ? "bg-[#0d3b2e] border-emerald-400/40"
+                        : `${TILE} hover:border-emerald-400/30`
                     }`}
                   >
                     <p
-                      className={`text-xs font-black  uppercase tracking-tight ${
+                      className={`text-sm font-semibold ${
                         idVerification.idType === type
-                          ? "text-background"
+                          ? "text-emerald-100"
                           : "text-foreground"
                       }`}
                     >
@@ -564,25 +597,21 @@ const KYCPage = () => {
             </div>
 
             {/* ID Number */}
-            <div className="space-y-2">
-              <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">
-                Document Number
-              </label>
+            <div className="space-y-1.5">
+              <label className={LABEL}>Document Number</label>
               <input
                 type="text"
                 value={idVerification.idNumber}
                 onChange={(e) => updateID("idNumber", e.target.value)}
-                className="w-full bg-muted/30 border-2 border-border rounded-xl p-3 text-sm font-black  tracking-tight focus:border-foreground focus:outline-none transition-all"
+                className={`${INPUT} px-4 py-3`}
                 placeholder="Enter document number"
               />
             </div>
 
             {/* Upload Boxes */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">
-                  Front Side
-                </label>
+              <div className="space-y-1.5">
+                <label className={LABEL}>Front Side</label>
                 <FileUploadBox
                   label="Upload front of document"
                   file={idVerification.frontImage}
@@ -591,10 +620,8 @@ const KYCPage = () => {
                   }
                 />
               </div>
-              <div className="space-y-2">
-                <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">
-                  Back Side
-                </label>
+              <div className="space-y-1.5">
+                <label className={LABEL}>Back Side</label>
                 <FileUploadBox
                   label="Upload back of document"
                   file={idVerification.backImage}
@@ -605,9 +632,9 @@ const KYCPage = () => {
               </div>
             </div>
 
-            <div className="flex items-start gap-2 bg-muted/30 border border-border rounded-xl p-4">
-              <AlertCircle className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
-              <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground leading-relaxed">
+            <div className={`flex items-start gap-3 ${TILE} p-4`}>
+              <AlertCircle className={`w-4 h-4 ${ACCENT} shrink-0 mt-0.5`} />
+              <p className="text-xs text-muted-foreground leading-relaxed">
                 Ensure your document is clear, not expired, and all four corners
                 are visible. Blurry or cropped images will be rejected.
               </p>
@@ -620,18 +647,18 @@ const KYCPage = () => {
           <div className="space-y-6">
             {loadingStatus ? (
               <div className="flex items-center justify-center py-12">
-                <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
+                <Loader2 className={`w-8 h-8 animate-spin ${ACCENT}`} />
               </div>
             ) : error ? (
-              <div className="bg-red-50 border border-red-200 rounded-xl p-6">
+              <div className={`${ERROR_BOX} p-6`}>
                 <div className="flex items-start gap-3">
-                  <XCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
+                  <XCircle className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-sm font-semibold text-red-800">Error</p>
-                    <p className="text-sm text-red-600 mt-1">{error}</p>
+                    <p className="text-sm font-semibold text-destructive">Error</p>
+                    <p className="text-sm text-muted-foreground mt-1">{error}</p>
                     <button
                       onClick={fetchKYCStatus}
-                      className="mt-3 text-sm text-red-600 hover:text-red-800 font-medium"
+                      className="mt-3 text-sm text-destructive hover:underline font-semibold cursor-pointer"
                     >
                       Try Again
                     </button>
@@ -640,13 +667,15 @@ const KYCPage = () => {
               </div>
             ) : !kycStatus ? (
               <div className="text-center py-12">
-                <AlertCircle className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+                <div className={`w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center ${TILE}`}>
+                  <AlertCircle className={`w-7 h-7 ${ACCENT}`} />
+                </div>
                 <p className="text-sm text-muted-foreground">
                   No KYC submission found
                 </p>
                 <button
                   onClick={() => setCurrentStep(1)}
-                  className="mt-4 text-sm text-foreground hover:text-muted-foreground font-medium"
+                  className={`mt-4 text-sm font-semibold ${ACCENT} hover:underline cursor-pointer`}
                 >
                   Start KYC Process
                 </button>
@@ -654,13 +683,11 @@ const KYCPage = () => {
             ) : (
               <div className="space-y-6">
                 {/* Status Card */}
-                <div className="bg-card border border-border rounded-xl p-6">
-                  <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6">
-                    <h3 className="text-sm font-bold uppercase tracking-tight">
-                      KYC Status
-                    </h3>
+                <div className={`${TILE} p-6`}>
+                  <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6 gap-1">
+                    <h3 className={CARD_TITLE}>KYC Status</h3>
 
-                    <span className="text-xs font-black uppercase tracking-widest text-muted-foreground">
+                    <span className="text-xs font-mono text-muted-foreground">
                       ID: {kycStatus.submissionId}
                     </span>
                   </div>
@@ -669,36 +696,36 @@ const KYCPage = () => {
                   <div className="space-y-4">
                     <div className="flex items-center gap-4">
                       <div
-                        className={`w-12 h-12 rounded-full flex items-center justify-center ${
+                        className={`w-12 h-12 rounded-full border flex items-center justify-center ${
                           kycStatus.status === "approved"
-                            ? "bg-green-100"
+                            ? "bg-emerald-500/10 border-emerald-500/20"
                             : kycStatus.status === "rejected"
-                              ? "bg-red-100"
+                              ? "bg-red-500/10 border-red-500/20"
                               : kycStatus.status === "under_review"
-                                ? "bg-blue-100"
-                                : "bg-yellow-100"
+                                ? "bg-blue-500/10 border-blue-500/20"
+                                : "bg-yellow-500/10 border-yellow-500/20"
                         }`}
                       >
                         {kycStatus.status === "approved" ? (
-                          <CheckCircle2 className="w-6 h-6 text-green-600" />
+                          <CheckCircle2 className={`w-6 h-6 ${ACCENT}`} />
                         ) : kycStatus.status === "rejected" ? (
-                          <XCircle className="w-6 h-6 text-red-600" />
+                          <XCircle className="w-6 h-6 text-red-500" />
                         ) : kycStatus.status === "under_review" ? (
-                          <Eye className="w-6 h-6 text-blue-600" />
+                          <Eye className="w-6 h-6 text-blue-500" />
                         ) : (
-                          <Clock className="w-6 h-6 text-yellow-600" />
+                          <Clock className="w-6 h-6 text-yellow-500" />
                         )}
                       </div>
                       <div className="flex-1">
                         <p
-                          className={`text-sm font-bold uppercase tracking-tight ${
+                          className={`text-base font-bold tracking-tight ${
                             kycStatus.status === "approved"
-                              ? "text-green-600"
+                              ? ACCENT
                               : kycStatus.status === "rejected"
-                                ? "text-red-600"
+                                ? "text-red-500"
                                 : kycStatus.status === "under_review"
-                                  ? "text-blue-600"
-                                  : "text-yellow-600"
+                                  ? "text-blue-500"
+                                  : "text-yellow-500"
                           }`}
                         >
                           {kycStatus.status === "approved"
@@ -719,19 +746,19 @@ const KYCPage = () => {
                     {/* Rejection Reason */}
                     {kycStatus.status === "rejected" &&
                       kycStatus.rejectionReason && (
-                        <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-                          <p className="text-sm font-semibold text-red-800 mb-1">
+                        <div className={ERROR_BOX}>
+                          <p className="text-sm font-semibold text-destructive mb-1">
                             Rejection Reason
                           </p>
-                          <p className="text-sm text-red-600">
+                          <p className="text-sm text-muted-foreground">
                             {kycStatus.rejectionReason}
                           </p>
                         </div>
                       )}
 
                     {/* Status Messages */}
-                    <div className="bg-muted/30 border border-border rounded-lg p-4">
-                      <p className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-2">
+                    <div className="rounded-2xl border border-border dark:border-white/[0.08] bg-muted/30 dark:bg-white/[0.02] p-4">
+                      <p className="text-sm font-semibold text-foreground mb-1">
                         {kycStatus.status === "approved"
                           ? "✓ Your identity has been verified"
                           : kycStatus.status === "rejected"
@@ -752,9 +779,9 @@ const KYCPage = () => {
                     </div>
 
                     {/* Refresh Button */}
-                     <button
+                    <button
                       onClick={fetchKYCStatus}
-                      className="w-full bg-muted/30 cursor-pointer border border-border rounded-xl p-3 text-xs font-black uppercase tracking-widest text-foreground hover:bg-muted/50 transition-all"
+                      className={`${SECONDARY_BTN} w-full py-3`}
                     >
                       Refresh Status
                     </button>
@@ -762,15 +789,13 @@ const KYCPage = () => {
                 </div>
 
                 {/* Timeline */}
-                <div className="bg-card border border-border rounded-xl p-6">
-                  <h4 className="text-sm font-bold uppercase tracking-tight mb-4">
-                    Timeline
-                  </h4>
-                  <div className="space-y-3">
+                <div className={`${TILE} p-6`}>
+                  <h4 className={`${CARD_TITLE} mb-4`}>Timeline</h4>
+                  <div className="space-y-4">
                     <div className="flex items-start gap-3">
-                      <div className="w-2 h-2 bg-green-500 rounded-full mt-1.5" />
+                      <div className="w-2.5 h-2.5 bg-emerald-400 rounded-full mt-1.5" />
                       <div className="flex-1">
-                        <p className="text-xs font-medium">Submitted</p>
+                        <p className="text-sm font-semibold text-foreground">Submitted</p>
                         <p className="text-xs text-muted-foreground">
                           {new Date(kycStatus.createdAt).toLocaleString()}
                         </p>
@@ -779,16 +804,16 @@ const KYCPage = () => {
                     {kycStatus.updatedAt !== kycStatus.createdAt && (
                       <div className="flex items-start gap-3">
                         <div
-                          className={`w-2 h-2 rounded-full mt-1.5 ${
+                          className={`w-2.5 h-2.5 rounded-full mt-1.5 ${
                             kycStatus.status === "approved"
-                              ? "bg-green-500"
+                              ? "bg-emerald-400"
                               : kycStatus.status === "rejected"
                                 ? "bg-red-500"
                                 : "bg-blue-500"
                           }`}
                         />
                         <div className="flex-1">
-                          <p className="text-xs font-medium">
+                          <p className="text-sm font-semibold text-foreground">
                             {kycStatus.status === "approved"
                               ? "Approved"
                               : kycStatus.status === "rejected"
@@ -812,11 +837,11 @@ const KYCPage = () => {
         return (
           <div className="space-y-6">
             {/* Personal Summary */}
-            <div className="bg-muted/30 border border-border rounded-xl p-5 space-y-4">
-              <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground flex items-center gap-2">
-                <User className="w-3 h-3" /> Personal Information
+            <div className={`${TILE} p-5 space-y-4`}>
+              <p className={CARD_TITLE}>
+                <User className={`w-4 h-4 ${ACCENT}`} /> Personal Information
               </p>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-4">
                 {(
                   [
                     { label: "First Name", value: personalInfo.firstName },
@@ -830,10 +855,8 @@ const KYCPage = () => {
                   ] as { label: string; value: string }[]
                 ).map(({ label, value }) => (
                   <div key={label}>
-                    <p className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/60">
-                      {label}
-                    </p>
-                    <p className="text-xs font-black  uppercase tracking-tight">
+                    <p className="text-[11px] text-muted-foreground">{label}</p>
+                    <p className="text-sm font-semibold text-foreground">
                       {value || "—"}
                     </p>
                   </div>
@@ -842,43 +865,35 @@ const KYCPage = () => {
             </div>
 
             {/* ID Summary */}
-            <div className="bg-muted/30 border border-border rounded-xl p-5 space-y-4">
-              <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground flex items-center gap-2">
-                <FileText className="w-3 h-3" /> ID Verification
+            <div className={`${TILE} p-5 space-y-4`}>
+              <p className={CARD_TITLE}>
+                <FileText className={`w-4 h-4 ${ACCENT}`} /> ID Verification
               </p>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/60">
-                    Document Type
-                  </p>
-                  <p className="text-xs font-black  uppercase tracking-tight">
+                  <p className="text-[11px] text-muted-foreground">Document Type</p>
+                  <p className="text-sm font-semibold text-foreground">
                     {idVerification.idType}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/60">
-                    Document Number
-                  </p>
-                  <p className="text-xs font-black  uppercase tracking-tight">
+                  <p className="text-[11px] text-muted-foreground">Document Number</p>
+                  <p className="text-sm font-semibold text-foreground">
                     {idVerification.idNumber || "—"}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/60">
-                    Front Image
-                  </p>
+                  <p className="text-[11px] text-muted-foreground">Front Image</p>
                   <p
-                    className={`text-xs font-black  uppercase tracking-tight ${idVerification.frontImage ? "text-green-500" : "text-muted-foreground"}`}
+                    className={`text-sm font-semibold ${idVerification.frontImage ? ACCENT : "text-muted-foreground"}`}
                   >
                     {idVerification.frontImage ? "✓ Uploaded" : "Not uploaded"}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/60">
-                    Back Image
-                  </p>
+                  <p className="text-[11px] text-muted-foreground">Back Image</p>
                   <p
-                    className={`text-xs font-black  uppercase tracking-tight ${idVerification.backImage ? "text-green-500" : "text-muted-foreground"}`}
+                    className={`text-sm font-semibold ${idVerification.backImage ? ACCENT : "text-muted-foreground"}`}
                   >
                     {idVerification.backImage ? "✓ Uploaded" : "Not uploaded"}
                   </p>
@@ -888,17 +903,17 @@ const KYCPage = () => {
 
             {/* Error Display */}
             {error && (
-              <div className="bg-red-50 border border-red-200 rounded-xl p-4">
+              <div className={ERROR_BOX}>
                 <div className="flex items-start gap-3">
-                  <XCircle className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
-                  <p className="text-xs text-red-600">{error}</p>
+                  <XCircle className="w-4 h-4 text-destructive shrink-0 mt-0.5" />
+                  <p className="text-xs text-destructive">{error}</p>
                 </div>
               </div>
             )}
 
-            <div className="flex items-start gap-2 bg-muted/30 border border-border rounded-xl p-4">
-              <ShieldCheck className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-              <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground leading-relaxed">
+            <div className={`flex items-start gap-3 ${TILE} p-4`}>
+              <ShieldCheck className={`w-4 h-4 ${ACCENT} shrink-0 mt-0.5`} />
+              <p className="text-xs text-muted-foreground leading-relaxed">
                 By submitting, you confirm that all information is accurate and
                 the documents belong to you. Your data is encrypted and
                 protected.
@@ -910,161 +925,144 @@ const KYCPage = () => {
   };
 
   return (
-    <div className="flex h-screen overflow-hidden bg-background font-sans">
-      <UserSidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
+    <div className="w-full pt-4 mb-5 md:pt-10">
+      <div className="max-w-5xl mx-auto">
+        {/* Page Title */}
+        {pageHeader}
 
-      <div className="flex-1 flex flex-col overflow-hidden text-foreground">
-        <UserHeader sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
-
-        <main className="flex-1 overflow-y-auto pb-25 p-4 md:p-8">
-          <div className="max-w-7xl mx-auto space-y-10">
-            {/* Page Title */}
-            <section className="space-y-2">
-              <h1 className="text-2xl md:text-4xl font-black uppercase tracking-tighter  leading-none">
-                KYC Verification
-              </h1>
-              <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] flex items-center gap-2">
-                <ShieldCheck className="w-3 h-3 text-primary" />
-                Verify your identity and get started
-              </p>
-            </section>
-
-            <div className="flex flex-col lg:flex-row gap-8">
-              {/* ── Left: Stepper Sidebar ─────────────────────────────── */}
-              <div className="w-full lg:w-[260px] shrink-0">
-                <div className="bg-card border border-border rounded-[1rem] p-5 md:p-6 space-y-1">
-                  {STEPS.map((step, idx) => {
-                    const Icon = step.icon;
-                    const isActive = currentStep === step.id;
-                    const isDone = currentStep > step.id;
-                    return (
-                      <div key={step.id} className="flex items-start gap-4">
-                        {/* Icon + line */}
-                        <div className="flex flex-col items-center">
-                          <div
-                            className={`w-10 h-10 rounded-full flex items-center justify-center border-2 transition-all duration-300 ${
-                              isDone
-                                ? "bg-foreground border-foreground"
-                                : isActive
-                                  ? "bg-foreground border-foreground"
-                                  : "bg-muted/30 border-border"
-                            }`}
-                          >
-                            {isDone ? (
-                              <CheckCircle2 className="w-4 h-4 text-background" />
-                            ) : (
-                              <Icon
-                                className={`w-4 h-4 ${isActive ? "text-background" : "text-muted-foreground"}`}
-                              />
-                            )}
-                          </div>
-                          {idx < STEPS.length - 1 && (
-                            <div
-                              className={`w-0.5 h-10 mt-1 transition-all duration-500 ${
-                                isDone ? "bg-foreground" : "bg-border"
-                              }`}
-                            />
-                          )}
-                        </div>
-
-                        {/* Label */}
-                        <div className="pt-2 pb-6">
-                          <p
-                            className={`text-xs font-black  uppercase tracking-tight ${
-                              isActive || isDone
-                                ? "text-foreground"
-                                : "text-muted-foreground"
-                            }`}
-                          >
-                            {step.label}
-                          </p>
-                          <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">
-                            {step.sub}
-                          </p>
-                        </div>
+        <div className="flex flex-col lg:flex-row gap-8">
+          {/* ── Left: Stepper Sidebar ─────────────────────────────── */}
+          <div className="w-full lg:w-[280px] shrink-0 lg:sticky lg:top-4 lg:self-start">
+            <div className={`${CARD} p-5 md:p-6 space-y-1`}>
+              {STEPS.map((step, idx) => {
+                const Icon = step.icon;
+                const isActive = currentStep === step.id;
+                const isDone = currentStep > step.id;
+                return (
+                  <div key={step.id} className="flex items-start gap-4">
+                    {/* Icon + line */}
+                    <div className="flex flex-col items-center">
+                      <div
+                        className={`w-10 h-10 rounded-full flex items-center justify-center border transition-all duration-300 ${
+                          isDone || isActive
+                            ? "bg-[#0d3b2e] border-emerald-400/40"
+                            : "bg-muted/30 border-border dark:border-white/10 dark:bg-white/[0.03]"
+                        }`}
+                      >
+                        {isDone ? (
+                          <CheckCircle2 className="w-4 h-4 text-emerald-100" />
+                        ) : (
+                          <Icon
+                            className={`w-4 h-4 ${isActive ? "text-emerald-100" : "text-muted-foreground"}`}
+                          />
+                        )}
                       </div>
-                    );
-                  })}
-                </div>
+                      {idx < STEPS.length - 1 && (
+                        <div
+                          className={`w-0.5 h-10 mt-1 transition-all duration-500 ${
+                            isDone
+                              ? "bg-emerald-400/60"
+                              : "bg-border dark:bg-white/[0.07]"
+                          }`}
+                        />
+                      )}
+                    </div>
+
+                    {/* Label */}
+                    <div className="pt-2 pb-6">
+                      <p
+                        className={`text-sm font-semibold ${
+                          isActive || isDone
+                            ? "text-foreground"
+                            : "text-muted-foreground"
+                        }`}
+                      >
+                        {step.label}
+                      </p>
+                      <p className="text-xs text-muted-foreground/70">
+                        {step.sub}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* ── Right: Step Content ───────────────────────────────── */}
+          <div className="flex-1 min-w-0">
+            <div className={`${CARD} p-5 md:p-7 space-y-8`}>
+              {/* Step Header */}
+              <div className="space-y-1">
+                <p className={`text-xs font-semibold ${ACCENT}`}>
+                  Step {currentStep} of {STEPS.length}
+                </p>
+                <h2 className="text-xl md:text-2xl font-extrabold tracking-tight text-foreground">
+                  {STEPS[currentStep - 1].label}
+                </h2>
+                <p className="text-sm text-muted-foreground">
+                  {currentStep === 1 &&
+                    "Fill in your personal details accurately"}
+                  {currentStep === 2 &&
+                    "Upload a valid government-issued ID"}
+                  {currentStep === 3 &&
+                    "Review your information before submitting"}
+                  {currentStep === 4 &&
+                    "Track your KYC verification status"}
+                </p>
               </div>
 
-              {/* ── Right: Step Content ───────────────────────────────── */}
-              <div className="flex-1">
-                <div className="bg-card border border-border rounded-[1rem] p-5 md:p-7 shadow-sm space-y-8">
-                  {/* Step Header */}
-                  <div className="space-y-1">
-                    <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">
-                      Step {currentStep}/{STEPS.length}
-                    </p>
-                    <h2 className="text-xl md:text-2xl font-black  uppercase tracking-tighter">
-                      {STEPS[currentStep - 1].label}
-                    </h2>
-                    <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
-                      {currentStep === 1 &&
-                        "Fill in your personal details accurately"}
-                      {currentStep === 2 &&
-                        "Upload a valid government-issued ID"}
-                      {currentStep === 3 &&
-                        "Review your information before submitting"}
-                      {currentStep === 4 &&
-                        "Track your KYC verification status"}
-                    </p>
-                  </div>
+              {/* Step Body */}
+              {renderStep()}
 
-                  {/* Step Body */}
-                  {renderStep()}
+              {/* Navigation */}
+              <div className="flex items-center justify-between pt-6 border-t border-border dark:border-white/[0.07]">
+                <button
+                  onClick={handleBack}
+                  disabled={currentStep === 1}
+                  className={`${SECONDARY_BTN} px-5 py-2.5`}
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  Back
+                </button>
 
-                  {/* Navigation */}
-                  <div className="flex items-center justify-between pt-4 border-t border-border">
-                    <button
-                      onClick={handleBack}
-                      disabled={currentStep === 1}
-                      className="flex items-center cursor-pointer gap-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-foreground transition-all disabled:opacity-30 disabled:cursor-not-allowed"
-                    >
-                      <ArrowLeft className="w-4 h-4" />
-                      Back
-                    </button>
-
-                    {currentStep < 3 ? (
-                      <button
-                        onClick={handleNext}
-                        className="bg-foreground text-background px-6 py-3 rounded-xl font-black uppercase tracking-widest text-xs flex items-center gap-3 hover:opacity-90 transition-all shadow-xl cursor-pointer"
-                      >
-                        Next <ArrowRight className="w-4 h-4" />
-                      </button>
-                    ) : currentStep === 3 ? (
-                      <button
-                        onClick={handleSubmit}
-                        disabled={submitting}
-                        className="bg-foreground text-background px-6 py-3 rounded-xl font-black uppercase tracking-widest text-xs flex items-center gap-3 hover:opacity-90 transition-all shadow-xl cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
-                      >
-                        {submitting ? (
-                          <>
-                            <Loader2 className="w-4 h-4 animate-spin" />
-                            Submitting...
-                          </>
-                        ) : (
-                          <>
-                            Submit KYC <ChevronRight className="w-4 h-4" />
-                          </>
-                        )}
-                      </button>
+                {currentStep < 3 ? (
+                  <button
+                    onClick={handleNext}
+                    className={`${PRIMARY_BTN} px-6 py-3`}
+                  >
+                    Next <ArrowRight className="w-4 h-4" />
+                  </button>
+                ) : currentStep === 3 ? (
+                  <button
+                    onClick={handleSubmit}
+                    disabled={submitting}
+                    className={`${PRIMARY_BTN} px-6 py-3`}
+                  >
+                    {submitting ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        Submitting...
+                      </>
                     ) : (
-                      <button
-                        onClick={() => setCurrentStep(1)}
-                        className="bg-foreground text-background px-6 py-3 rounded-xl font-black uppercase tracking-widest text-xs flex items-center gap-3 hover:opacity-90 transition-all shadow-xl cursor-pointer"
-                      >
-                        Submit New KYC <ArrowRight className="w-4 h-4" />
-                      </button>
+                      <>
+                        Submit KYC <ChevronRight className="w-4 h-4" />
+                      </>
                     )}
-                  </div>
-                </div>
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => setCurrentStep(1)}
+                    className={`${PRIMARY_BTN} px-6 py-3`}
+                  >
+                    Submit New KYC <ArrowRight className="w-4 h-4" />
+                  </button>
+                )}
               </div>
             </div>
           </div>
-        </main>
+        </div>
       </div>
-      <UserNav />
     </div>
   );
 };

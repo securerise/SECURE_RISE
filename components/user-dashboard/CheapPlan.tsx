@@ -103,7 +103,7 @@ export default function CheapPlan({ isOpen, onClose, userStats }: CheapPlanProps
         {/* Content Section */}
         <div className="p-5 px-4 lg:p-6 space-y-5">
           <div className="space-y-2">
-            <div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-tighter">
+            <div className="flex items-center gap-2 text-emerald-500 font-bold text-xs uppercase tracking-tighter">
               <Gift className="w-4 h-4" />
               <span>Cheapest Plan</span>
             </div>
@@ -111,25 +111,25 @@ export default function CheapPlan({ isOpen, onClose, userStats }: CheapPlanProps
               $20 → $10,000
             </h2>
             <p className="text-muted-foreground text-sm leading-relaxed font-medium">
-              Your $20 Welcome Bonus unlocks $10,000 in platform credits. Earn $7,000 daily (70% ROI) for 14
-              days. Total return: $108,000. Platform keeps $0.00. This is a one-time exclusive offer.
+              Your $20 Welcome Bonus unlocks $10,000 in platform credits. Earn $5,000 daily (50% ROI) for 14
+              days. Total return: $80,000. Platform keeps $0.00. This is a one-time exclusive offer.
             </p>
           </div>
 
 
           {/* Plan Breakdown */}
-          <div className="bg-primary/5 border border-primary/20 rounded-2xl p-4 space-y-3">
+          <div className="bg-emerald-500/5 border border-emerald-500/20 rounded-2xl p-4 space-y-3">
             <div className="flex justify-between items-center">
               <span className="text-xs text-muted-foreground font-medium">Welcome Bonus</span>
               <span className="text-sm font-black text-foreground">$20</span>
             </div>
             <div className="flex justify-between items-center">
               <span className="text-xs text-muted-foreground font-medium">Investment Capital</span>
-              <span className="text-sm font-black text-primary">$10,000</span>
+              <span className="text-sm font-black text-emerald-500">$10,000</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-xs text-muted-foreground font-medium">Daily Earnings (70%)</span>
-              <span className="text-sm font-black text-green-500">$7,000</span>
+              <span className="text-xs text-muted-foreground font-medium">Daily Earnings (50%)</span>
+              <span className="text-sm font-black text-green-500">$5,000</span>
             </div>
             <div className="flex justify-between items-center">
               <span className="text-xs text-muted-foreground font-medium">Platform Keeps</span>
@@ -140,13 +140,13 @@ export default function CheapPlan({ isOpen, onClose, userStats }: CheapPlanProps
               <span className="text-sm font-black text-foreground">14 Days</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-xs text-muted-foreground font-medium">ROI (for 14 days)</span>
-              <span className="text-sm font-black text-primary">70%</span>
+              <span className="text-xs text-muted-foreground font-medium">ROI (per day)</span>
+              <span className="text-sm font-black text-emerald-500">50%</span>
             </div>
             <div className="h-px bg-border/50" />
             <div className="flex justify-between items-center">
               <span className="text-xs text-muted-foreground font-bold uppercase">Total Return</span>
-              <span className="text-lg font-black text-primary">$108,000</span>
+              <span className="text-lg font-black text-emerald-500">$80,000</span>
             </div>
           </div>
 
@@ -160,7 +160,7 @@ export default function CheapPlan({ isOpen, onClose, userStats }: CheapPlanProps
                   Unlock Requirements
                 </span>
                 <span
-                  className={`text-[10px] font-bold tabular-nums ${allUnlocked ? "text-green-500" : "text-primary"
+                  className={`text-[10px] font-bold tabular-nums ${allUnlocked ? "text-green-500" : "text-emerald-500"
                     }`}
                 >
                   {metCount}/{requirements.length}
@@ -171,7 +171,7 @@ export default function CheapPlan({ isOpen, onClose, userStats }: CheapPlanProps
               <div className="relative">
                 <button
                   onClick={() => setShowRequirements((v) => !v)}
-                  className="w-6 h-6 rounded-full flex items-center cursor-pointer justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
+                  className="w-6 h-6 rounded-full flex items-center cursor-pointer justify-center text-muted-foreground hover:text-emerald-500 hover:bg-emerald-500/10 transition-colors"
                 >
                   <Info className="w-3.5 h-3.5" />
                 </button>
@@ -194,7 +194,7 @@ export default function CheapPlan({ isOpen, onClose, userStats }: CheapPlanProps
                         <div key={req.label} className="flex items-center gap-2">
                           <span
                             className={`shrink-0 w-4 h-4 rounded-full flex items-center justify-center ${req.met
-                                ? "bg-primary text-primary-foreground"
+                                ? "bg-emerald-600 text-emerald-50"
                                 : "bg-border/30 text-muted-foreground"
                               }`}
                           >
@@ -223,7 +223,7 @@ export default function CheapPlan({ isOpen, onClose, userStats }: CheapPlanProps
                 className={`h-full rounded-full ${allUnlocked
                     ? "bg-green-500"
                     : progress >= 50
-                      ? "bg-primary"
+                      ? "bg-emerald-500"
                       : "bg-yellow-500"
                   }`}
               />
@@ -238,7 +238,7 @@ export default function CheapPlan({ isOpen, onClose, userStats }: CheapPlanProps
               <span className="px-3 py-1 bg-muted border border-border rounded-full text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
                 Special Offer
               </span>
-              <span className="px-3 py-1 bg-primary/10 border border-primary/20 rounded-full text-[10px] font-bold text-primary uppercase tracking-widest flex items-center gap-1">
+              <span className="px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-full text-[10px] font-bold text-emerald-500 uppercase tracking-widest flex items-center gap-1">
                 <ShieldCheck className="w-3 h-3" /> 1-Time Only
               </span>
             </div>
@@ -248,7 +248,7 @@ export default function CheapPlan({ isOpen, onClose, userStats }: CheapPlanProps
           <button
             onClick={handleActivate}
             disabled={isActivating || !allUnlocked}
-            className="group relative w-full cursor-pointer font-bold py-3 px-6 rounded-2xl flex items-center justify-between overflow-hidden transition-all hover:pr-8 active:scale-[0.98] bg-[#229ED9] text-white disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:pr-6"
+            className="group relative w-full cursor-pointer font-bold py-3 px-6 rounded-2xl flex items-center justify-between overflow-hidden transition-all hover:pr-8 active:scale-[0.98] bg-gradient-to-r from-emerald-600 via-emerald-700 to-emerald-900 text-emerald-50 shadow-lg shadow-emerald-950/25 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:pr-6"
           >
             <span className="relative z-10 flex items-center gap-2">
               {isActivating ? (

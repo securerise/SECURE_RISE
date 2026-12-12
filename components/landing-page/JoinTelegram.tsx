@@ -32,7 +32,7 @@ export default function PromoSection() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <button className="w-full lg:w-auto justify-center items-center bg-white text-primary cursor-pointer dark:bg-black dark:text-white px-8 py-4 rounded-xl font-black uppercase tracking-widest text-xs transition-all flex gap-3 shadow-lg hover:scale-105 active:scale-95">
+            <button className="w-full lg:w-auto justify-center items-center bg-white text-primary cursor-pointer dark:bg-black dark:text-white px-8 py-4 rounded-full font-black uppercase tracking-widest text-xs transition-all flex gap-3 shadow-lg hover:scale-105 active:scale-95">
               Join Telegram Now
               <ArrowRight className="w-4 h-4" />
             </button>

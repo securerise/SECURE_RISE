@@ -8,13 +8,15 @@ import CookieConsent from "@/components/landing-page/CookieConsent";
 import FAQ from "@/components/landing-page/faq";
 import Footer from "@/components/landing-page/Footer";
 
-import Link from "next/link";
-
-import { Phone, Mail, Send, ShieldCheck } from "lucide-react"; // Added ShieldCheck for branding
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
+import {
+  Headphones,
+  Mail,
+  Send,
+  Twitter,
+  Instagram,
+  Youtube,
+} from "lucide-react";
+import { FaDiscord } from "react-icons/fa6";
 import {
   Select,
   SelectContent,
@@ -23,7 +25,38 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { toast } from "sonner";
-import { motion } from "framer-motion";
+
+const CONTACT = {
+  hotline: {
+    label: "Support Hotline",
+    value: "+234 805 848 3041",
+    href: "tel:+2348058483041",
+  },
+  telegram: {
+    label: "Telegram Group",
+    value: "@SecureRiseOfficial",
+    href: "https://t.me/SecureRiseOfficial",
+  },
+  email: {
+    label: "Email",
+    value: "shillmonger0@gmail.com",
+    href: "mailto:shillmonger0@gmail.com",
+  },
+};
+
+const SOCIALS = [
+  { label: "Telegram", href: "https://t.me/+2J3hQtWxTbVlZjVk", icon: Send },
+  { label: "Discord", href: "#", icon: FaDiscord },
+  { label: "Instagram", href: "#", icon: Instagram },
+  { label: "X (Twitter)", href: "#", icon: Twitter },
+  { label: "YouTube", href: "#", icon: Youtube },
+];
+
+const inputBase =
+  "w-full rounded-full border border-neutral-300 bg-white px-4 py-3 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15 dark:border-white/15 dark:bg-white/5 dark:text-white dark:placeholder:text-white/40 dark:focus:border-emerald-400 dark:focus:ring-emerald-500/20";
+
+const labelBase =
+  "mb-1.5 block text-xs font-semibold text-neutral-800 dark:text-white/90";
 
 export default function ContactUsPage() {
   const [formData, setFormData] = useState({
@@ -98,211 +131,210 @@ export default function ContactUsPage() {
       <GiveAway />
       <Header />
 
-      <div className="flex-1 pb-0 pt-35 sm:pb-10 lg:pt-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="flex-1 pt-28 sm:pt-32 pb-0">
+        <div className="mx-auto w-full max-w-[1500px] px-4 sm:px-4 lg:px-8">
+          <h2 className="text-center text-3xl font-extrabold tracking-tight text-neutral-900 dark:text-white sm:text-4xl md:text-4xl">
+            Contact <span className="text-emerald-600 dark:text-emerald-400">Us</span>
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-center text-xs leading-relaxed text-neutral-600 dark:text-white/70 sm:text-sm md:text-base">
+            Questions about a subscription plan, setup on MetaTrader 5, or how our
+            automated XAUUSD strategies work? Our team is here to help you get
+            started.
+          </p>
 
-          {/* Page Title */}
-          <div className="text-center mb-12">
-            <motion.h1
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-4 bg-gradient-to-b from-foreground to-foreground/40 bg-clip-text text-transparent"
-            >
-              Get in Touch
-            </motion.h1>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Ready to scale your wealth? Our SECURE RISE experts are here to assist with your trading and investment journey.
-            </p>
-          </div>
+          <div className="mt-8 grid gap-6 lg:mt-12 lg:grid-cols-[1fr_380px] lg:items-start lg:gap-8">
+            {/* ============ FORM CARD ============ */}
+            <div className="rounded-2xl border border-neutral-200 bg-white p-4 sm:rounded-[2rem] sm:p-8 lg:p-10 dark:border-emerald-500/20 dark:bg-white/5 dark:backdrop-blur-sm">
+              <h3 className="text-lg font-bold text-neutral-900 sm:text-xl lg:text-2xl dark:text-white">
+                Send us a message
+              </h3>
+              <p className="mt-1 max-w-md text-xs leading-relaxed text-neutral-600 sm:text-sm dark:text-white/70">
+                Tell us about your account size and trading goals — we'll help you
+                pick the right plan and get the bot running on your MT5 account.
+              </p>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-            {/* Contact Form */}
-            <div className="lg:col-span-2">
-              <Card className="shadow-sm border border-border bg-card rounded-[1.5rem] overflow-hidden">
-                <CardHeader className="p-5 md:p-8 pb-0">
-                  <CardTitle className="text-2xl font-bold">
-                    Connect with our Experts
-                  </CardTitle>
-                  <p className="text-muted-foreground mt-2">
-                    Have questions about your $20 bonus or trading cycles? Send us a message below.
-                  </p>
-                </CardHeader>
+              <form onSubmit={handleSubmit} className="mt-6 space-y-4 sm:space-y-5">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="firstName" className={labelBase}>
+                      First Name
+                    </label>
+                    <input
+                      id="firstName"
+                      name="firstName"
+                      type="text"
+                      required
+                      autoComplete="given-name"
+                      placeholder="First name"
+                      value={formData.firstName}
+                      onChange={handleInputChange}
+                      className={inputBase}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="lastName" className={labelBase}>
+                      Last Name
+                    </label>
+                    <input
+                      id="lastName"
+                      name="lastName"
+                      type="text"
+                      required
+                      autoComplete="family-name"
+                      placeholder="Last name"
+                      value={formData.lastName}
+                      onChange={handleInputChange}
+                      className={inputBase}
+                    />
+                  </div>
+                </div>
 
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="email" className={labelBase}>
+                      Email
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      required
+                      autoComplete="email"
+                      placeholder="Enter your email"
+                      value={formData.email}
+                      onChange={handleInputChange}
+                      className={inputBase}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="contactReason" className={labelBase}>
+                      Contact Details
+                    </label>
+                    <Select onValueChange={handleSelectChange} value={formData.contactReason}>
+                      <SelectTrigger className={`${inputBase} h-auto cursor-pointer py-5.5`}>
+                        <SelectValue placeholder="Select a reason" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="general" className="py-3 cursor-pointer">General Investment Inquiry</SelectItem>
+                        <SelectItem value="payout" className="py-3 cursor-pointer">Withdrawals & Payouts</SelectItem>
+                        <SelectItem value="trading" className="py-3 cursor-pointer">Trading Strategy Info</SelectItem>
+                        <SelectItem value="bonus" className="py-3 cursor-pointer">Bonus & Promotions</SelectItem>
+                        <SelectItem value="billing" className="py-3 cursor-pointer">Deposit & Verification</SelectItem>
+                        <SelectItem value="other" className="py-3 cursor-pointer">Others</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
 
-                <CardContent className="p-5 md:p-8">
-                  <form className="space-y-6" onSubmit={handleSubmit}>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="firstName" className="font-bold uppercase tracking-widest text-[10px] text-primary">
-                          First Name
-                        </Label>
-                        <Input
-                          id="firstName"
-                          name="firstName"
-                          value={formData.firstName}
-                          onChange={handleInputChange}
-                          placeholder="SECURE"
-                          className="h-12 bg-secondary/50 border-border focus:ring-primary rounded-xl"
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="lastName" className="font-bold uppercase tracking-widest text-[10px] text-primary">
-                          Last Name
-                        </Label>
-                        <Input
-                          id="lastName"
-                          name="lastName"
-                          value={formData.lastName}
-                          onChange={handleInputChange}
-                          placeholder="RISE"
-                          className="h-12 bg-secondary/50 border-border focus:ring-primary rounded-xl"
-                        />
-                      </div>
-                    </div>
+                <div>
+                  <label htmlFor="message" className={labelBase}>
+                    Message
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    required
+                    rows={4}
+                    placeholder="Tell us what you need help with..."
+                    value={formData.message}
+                    onChange={handleInputChange}
+                    className={`${inputBase} resize-none rounded-xl`}
+                  />
+                </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="email" className="font-bold uppercase tracking-widest text-[10px] text-primary">
-                          Email Address
-                        </Label>
-                        <Input
-                          id="email"
-                          type="email"
-                          name="email"
-                          value={formData.email}
-                          onChange={handleInputChange}
-                          placeholder="investor@securerise.com"
-                          className="h-12 bg-secondary/50 border-border focus:ring-primary rounded-xl w-full"
-                        />
-                      </div>
-
-                      <div className="space-y-2">
-                        <Label htmlFor="contactReason" className="font-bold uppercase tracking-widest text-[10px] text-primary">
-                          Inquiry Reason
-                        </Label>
-                        <Select onValueChange={handleSelectChange} value={formData.contactReason}>
-                          <SelectTrigger className="h-15 w-full px-5 py-6 bg-secondary/30 border-none rounded-xl focus:ring-1 focus:ring-[#229ED9] focus:ring-offset-0 cursor-pointer text-muted-foreground/70">
-                            <SelectValue placeholder="Select a reason" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="general" className="py-3 cursor-pointer">General Investment Inquiry</SelectItem>
-                            <SelectItem value="payout" className="py-3 cursor-pointer">Withdrawals & Payouts</SelectItem>
-                            <SelectItem value="trading" className="py-3 cursor-pointer">Trading Strategy Info</SelectItem>
-                            <SelectItem value="bonus" className="py-3 cursor-pointer">Bonus & Promotions</SelectItem>
-                            <SelectItem value="billing" className="py-3 cursor-pointer">Deposit & Verification</SelectItem>
-                            <SelectItem value="other" className="py-3 cursor-pointer">Others</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </div>
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="message" className="font-bold uppercase tracking-widest text-[10px] text-primary">
-                        Your Message
-                      </Label>
-                      <textarea
-                        id="message"
-                        name="message"
-                        rows={5}
-                        value={formData.message}
-                        onChange={handleInputChange}
-                        placeholder="Tell us how we can help you grow your portfolio..."
-                        className="w-full rounded-xl border border-border bg-secondary/50 p-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent resize-none"
-                        required
-                      />
-                    </div>
-
-                    <Button
-                      type="submit"
-                      className="w-full sm:w-auto px-10 py-6 bg-primary cursor-pointer text-primary-foreground hover:scale-105 transition-transform rounded-xl font-bold uppercase tracking-tighter  flex items-center gap-2"
-                    >
-                      <Send className="h-5 w-5" />
-                      Send Inquiry
-                    </Button>
-                  </form>
-                </CardContent>
-              </Card>
+                <div className="flex justify-end">
+                  <button
+                    type="submit"
+                    className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-emerald-700 px-6 py-3 text-xs font-semibold text-white transition-transform hover:scale-[1.02] hover:from-emerald-500 hover:to-emerald-600 active:scale-95 sm:px-8 sm:py-3.5 sm:text-sm"
+                  >
+                    Send a Message
+                    <Send className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                  </button>
+                </div>
+              </form>
             </div>
 
+            {/* ============ INFO CARD ============ */}
+            <aside className="relative overflow-hidden rounded-2xl border border-emerald-500/20 bg-gradient-to-br from-emerald-800 via-emerald-900 to-emerald-950 p-4 text-white shadow-[0_10px_40px_-12px_rgba(6,95,70,0.45)] sm:rounded-[2rem] sm:p-8">
+              <div className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-emerald-400/20 sm:h-44 sm:w-44" />
+              <div className="pointer-events-none absolute -bottom-12 -left-8 h-40 w-48 rotate-[-20deg] rounded-[50%] bg-emerald-300/20 sm:h-48 sm:w-56" />
 
+              <div className="relative">
+                <h3 className="text-base font-bold leading-snug sm:text-lg">
+                  Questions about the bot? We're always here to help.
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-white/70 sm:text-sm">
+                  Whether it's plan selection, MT5 setup, or strategy questions —
+                  reach out and we'll get back to you quickly.
+                </p>
 
+                <ul className="mt-4 space-y-2.5 sm:mt-6 sm:space-y-3">
+                  <InfoRow icon={Headphones} {...CONTACT.hotline} />
+                  <InfoRow icon={Send} {...CONTACT.telegram} />
+                  <InfoRow icon={Mail} {...CONTACT.email} />
+                </ul>
 
-            {/* Sidebar Info */}
-            <aside className="space-y-6">
-              <div className="bg-[#229ED9] p-6 sm:p-7 rounded-[1.5rem] text-white shadow-md space-y-8">
-                <div>
-                  <h3 className="text-2xl font-black uppercase tracking-tighter mb-4">
-                    Secure Support
-                  </h3>
-                  <p className="opacity-90 text-sm leading-relaxed">
-                    Our portfolio managers and technical team are available to ensure your assets are always working for you.
+                <div className="mt-6 border-t border-emerald-400/20 pt-5 sm:mt-8 sm:pt-6">
+                  <p className="text-xs font-semibold text-white/90">
+                    Connect with us
                   </p>
+                  <ul className="mt-3 flex flex-wrap items-center gap-2.5 sm:gap-3">
+                    {SOCIALS.map(({ label, href, icon: Icon }) => (
+                      <li key={label}>
+                        <a
+                          href={href}
+                          target={href.startsWith("http") ? "_blank" : undefined}
+                          rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                          aria-label={label}
+                          className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-400/25 bg-white/5 text-white transition-all duration-300 hover:scale-105 hover:border-emerald-400/60 hover:bg-emerald-500/20 hover:text-emerald-300"
+                        >
+                          <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-
-                <div className="space-y-6">
-                  {/* Group Admin Link */}
-                  <a
-                    href="https://t.me/SecureRiseOfficial"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-4 group transition-opacity hover:opacity-90"
-                  >
-                    <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center shrink-0 group-hover:bg-white/30 transition-colors">
-                      <Send className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <p className="text-[10px] uppercase font-bold tracking-widest opacity-70">Group Admin</p>
-                      <p className="font-bold border-b border-transparent group-hover:border-white/50 transition-colors inline-block">
-                        @SecureRiseOfficial
-                      </p>
-                    </div>
-                  </a>
-
-                  {/* Telegram Group/Channel Link */}
-                  <a
-                    href="https://t.me/+2J3hQtWxTbVlZjVk"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-4 group transition-opacity hover:opacity-90"
-                  >
-                    <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center shrink-0 group-hover:bg-white/30 transition-colors">
-                      <Send className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <p className="text-[10px] uppercase font-bold tracking-widest opacity-70">Telegram Group</p>
-                      <p className="font-bold border-b border-transparent group-hover:border-white/50 transition-colors inline-block text-sm sm:text-base break-all">
-                        Join Telegram Channel
-                      </p>
-                    </div>
-                  </a>
-                </div>
-              </div>
-
-
-
-
-
-              <div className="bg-card border border-border p-6 sm:p-7 rounded-[1.5rem]">
-                <h4 className="font-bold mb-2 flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-primary" />
-                  Transparency First
-                </h4>
-                <p className="text-sm text-muted-foreground mb-4">Learn how we use your investments in high-yield trading.</p>
-                <Link href="/landing-page/learn-more">
-                  <Button variant="link" className="p-0 text-primary font-bold uppercase tracking-tighter ">
-                    <Send className="h-5 w-5" /> Learn More About Us
-                  </Button>
-                </Link>
               </div>
             </aside>
           </div>
         </div>
       </div>
 
+      <FAQ />
       <ThemeAndScroll />
       <CookieConsent />
-      <FAQ />
       <Footer />
     </main>
+  );
+}
+
+function InfoRow({
+  icon: Icon,
+  label,
+  value,
+  href,
+}: {
+  icon: React.ComponentType<{ className?: string }>;
+  label: string;
+  value: string;
+  href: string;
+}) {
+  return (
+    <li>
+      <a
+        href={href}
+        target={href.startsWith("http") ? "_blank" : undefined}
+        rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+        className="flex items-center gap-3 rounded-xl border border-emerald-400/15 bg-white/5 px-3 py-2.5 backdrop-blur-sm transition hover:bg-emerald-500/20 sm:gap-4 sm:rounded-2xl sm:px-4 sm:py-3.5"
+      >
+        <Icon className="h-4 w-4 shrink-0 text-emerald-300 sm:h-5 sm:w-5" />
+        <span className="min-w-0 flex-1">
+          <span className="block text-[11px] font-bold sm:text-xs">{label}</span>
+          <span className="block truncate text-[11px] text-white/80 sm:text-xs">
+            {value}
+          </span>
+        </span>
+      </a>
+    </li>
   );
 }

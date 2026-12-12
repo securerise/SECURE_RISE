@@ -73,12 +73,10 @@ export default function FloatingSidebar() {
         hidden -translate-y-1/2 flex-col items-center
         rounded-full
         border border-border/70
-        bg-background/85
+        bg-background
         px-2.5 py-4
         shadow-[0_8px_40px_rgba(0,0,0,0.10)]
-        backdrop-blur-2xl
         transition-all duration-300
-        dark:bg-card/80
         dark:shadow-[0_8px_40px_rgba(0,0,0,0.35)]
         md:flex
       "

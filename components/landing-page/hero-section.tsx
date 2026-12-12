@@ -1,33 +1,30 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { Button } from "@/components/ui/button";
-import { Montserrat } from "next/font/google";
+import { motion } from "framer-motion";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
+import { Montserrat, IBM_Plex_Mono } from "next/font/google";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
   weight: ["700", "800", "900"],
 });
 
-const AVATARS = [
-  "https://github.com/shadcn.png",
-  "https://github.com/shadcn.png",
-  "https://github.com/shadcn.png",
-  "https://github.com/shadcn.png",
-];
+const plexMono = IBM_Plex_Mono({
+  weight: ["400", "500"],
+  subsets: ["latin"],
+  display: "swap",
+});
 
-const BOTTOM_STATS = [
-  {
-    label: "Stat Overview",
-    value: "Scale Rise",
-    sub: "New Opportunities",
-  },
-  { label: "#1 Platform", value: "Top Rated", sub: "Investment Platform" },
-  { label: "Trading Plans", value: "250+", sub: "Investment Options" },
-  { label: "Avg Daily ROI", value: "10%", sub: "Daily Returns" },
+// File lives in /public — change the name/case here if yours differs (case-sensitive on Vercel).
+const HERO_VIDEO = "/VIDEOS/MTR.mp4";
+
+const PILLS = ["AI Execution", "Volatility Index", "Gold", "5+ Markets"];
+
+const BULLETS = [
+  "Trade on Bitcoin, Gold, Oil, Apple, Tesla and 6,400+ other world-renowned markets.",
+  "Our institutional-grade platform ensures your capital scales with precision.",
 ];
 
 const Counter = ({ target }: { target: number }) => {
@@ -51,190 +48,128 @@ const Counter = ({ target }: { target: number }) => {
 };
 
 export default function HeroSection() {
-  const [isMounted, setIsMounted] = useState(false);
-  const [userAvatars, setUserAvatars] = useState(AVATARS);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
+  // Some browsers pause autoplay videos — nudge it
   useEffect(() => {
-    setIsMounted(true);
-    fetchRandomUsers();
+    videoRef.current?.play().catch(() => {});
   }, []);
 
-  const fetchRandomUsers = async () => {
-    try {
-      const response = await fetch("/api/users/random");
-      const data = await response.json();
-      if (data.success && data.users) {
-        const avatarUrls = data.users.map((user: any) => user.profileImage);
-        setUserAvatars(avatarUrls);
-      }
-    } catch (error) {
-      console.error("Failed to fetch random users:", error);
-    }
-  };
-
-  if (!isMounted) return <div className="min-h-screen lg:h-dvh bg-background" />;
-
   return (
-    <section className="relative w-full overflow-hidden bg-background flex flex-col min-h-screen lg:h-dvh lg:min-h-[680px] mb-10">
-      {/* Subtle Ambient Emerald Glows */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/3 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-emerald-600/10 blur-[140px]"
-      />
+    <section className="relative w-full overflow-x-clip lg:mb-30">
+      {/* ───────────── Full-screen video background ───────────── */}
+      <div className="relative h-[calc(100svh-2rem)] w-full overflow-hidden bg-emerald-950 lg:min-h-[630px]">
+        <video
+          ref={videoRef}
+          className="absolute inset-0 h-full w-full object-cover"
+          src={HERO_VIDEO}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        />
 
-      {/* MAIN CONTENT GRID */}
-      <div className="flex-1 min-h-0 relative z-10 mx-auto w-full max-w-[1500px] px-6 lg:px-10 flex flex-col lg:grid lg:grid-cols-12 gap-0 pt-20 lg:pt-14 items-center lg:items-stretch">
-        {/* LEFT COLUMN */}
-        <div className="lg:col-span-6 flex flex-col justify-center space-y-6 xl:space-y-7 lg:text-left z-20 py-13 lg:py-0">
-          <div className="space-y-4">
-            <h1
-              className={`${montserrat.className} text-4xl md:text-5xl xl:text-4xl font-black leading-[1.1] uppercase text-foreground`}
+        {/* Top-left platform pills */}
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className={`${plexMono.className} absolute left-4 top-20 z-10 flex flex-wrap items-center gap-2 md:left-8 lg:top-20`}
+        >
+          {PILLS.map((p, i) => (
+            <span
+              key={p}
+              className={`rounded-full px-4 py-1.5 text-[11px] font-medium tracking-wide backdrop-blur-md ${
+                i === 0
+                  ? "border border-emerald-400/40 bg-gradient-to-r from-emerald-600 via-emerald-700 to-emerald-900 text-emerald-50"
+                  : "border border-white/30 bg-white/15 text-white"
+              }`}
             >
-              We connect your funds to skilled traders.
-            </h1>
-            <p className="text-muted-foreground text-base md:text-lg max-w-xl mx-auto lg:mx-0">
-              Trade on Bitcoin, Gold, Oil, Apple, Tesla and 6,400+ other
-              world-renowned markets. Our institutional-grade platform ensures
-              your capital scales with precision.
-            </p>
-          </div>
+              {p}
+            </span>
+          ))}
+        </motion.div>
 
-          {/* CTA BUTTONS — Rounded-full with emerald palette */}
-          <div className="flex flex-col sm:flex-row gap-4">
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="w-full sm:w-auto px-8 py-6 cursor-pointer text-sm font-bold rounded-full border-emerald-500/35 bg-emerald-950/10 text-emerald-700 dark:text-emerald-300 backdrop-blur-md hover:border-emerald-400/70 hover:bg-emerald-500/15 hover:text-emerald-600 dark:hover:text-emerald-200 transition-all"
-            >
-              <Link href="/auth-page/login" className="flex items-center justify-center gap-2">
-                SIGN IN NOW
-              </Link>
-            </Button>
+        {/* Bottom-left: global traders + AI execution */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="absolute bottom-5 left-4 z-10 max-w-[260px] rounded-2xl border border-emerald-400/20 bg-emerald-950/50 p-4 text-white backdrop-blur-md md:bottom-8 md:left-8 md:max-w-xs md:p-5"
+        >
+          <h2
+            className={`${montserrat.className} text-3xl font-black md:text-4xl`}
+          >
+            <Counter target={10000} /> <span className="text-emerald-400">+</span>
+          </h2>
+          <p className="mt-1 text-xs font-bold uppercase tracking-widest text-emerald-400">
+            Global Traders
+          </p>
 
-            <Button
-              asChild
-              size="lg"
-              className="w-full sm:w-auto px-8 py-6 cursor-pointer text-sm font-extrabold rounded-full border border-emerald-400/40 bg-gradient-to-r from-emerald-600 via-emerald-700 to-emerald-900 text-emerald-50 shadow-lg shadow-emerald-950/30 hover:from-emerald-500 hover:via-emerald-600 hover:to-emerald-800 hover:shadow-emerald-500/25 hover:scale-[1.03] active:scale-[0.98] transition-all"
-            >
-              <Link
-                href="/auth-page/register"
-                className="flex items-center justify-center gap-2"
-              >
-                $20 ON SIGNUP
-                <ArrowUpRight className="h-4 w-4 text-emerald-200" />
-              </Link>
-            </Button>
-          </div>
-
-          {/* TRUST METRICS */}
-          <div className="flex items-center justify-start lg:justify-start gap-4 flex-wrap pt-1">
-            <div className="flex flex-col">
-              <span className="text-xl font-bold text-emerald-600 dark:text-emerald-400 leading-none mb-1">
-                10%
-              </span>
-              <span className="text-[9px] uppercase tracking-widest font-semibold text-muted-foreground">
-                Avg. Daily ROI
-              </span>
-            </div>
-            <div className="h-7 w-px bg-emerald-500/20" />
-            <div className="flex flex-col">
-              <span className="text-xl font-bold text-foreground leading-none mb-1">
-                256-bit
-              </span>
-              <span className="text-[9px] uppercase tracking-widest font-semibold text-muted-foreground">
-                AES Encryption
-              </span>
-            </div>
-            <div className="h-7 w-px bg-emerald-500/20" />
-            <div className="flex items-center gap-2.5">
-              <div className="flex -space-x-2.5">
-                {userAvatars.map((src, i) => (
-                  <div
-                    key={i}
-                    className="h-11 w-11 cursor-pointer rounded-full border-2 border-emerald-500 dark:border-emerald-400 bg-emerald-950 overflow-hidden"
-                  >
-                    <img
-                      src={src}
-                      alt="User"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                ))}
-              </div>
-              <div className="flex flex-col">
-                <span className="text-xl font-bold text-foreground leading-none mb-1">
-                  10.2K+
-                </span>
-                <span className="text-[9px] uppercase tracking-widest font-semibold text-muted-foreground">
-                  Realtime Users
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* CENTER COLUMN — Full-width on mobile, full-height on desktop */}
-        <div className="lg:col-span-4 flex justify-center pt-6 lg:pt-10 items-end w-[calc(100%+3rem)] -mx-6 sm:w-full sm:mx-0 lg:h-full relative overflow-visible">
-          <div className="relative w-full lg:w-[115%] lg:h-full flex items-end justify-center">
-            <Image
-              src="https://i.postimg.cc/QxmVCMZ7/phone-half.png"
-              alt="Trading Interface"
-              width={600}
-              height={1100}
-              sizes="(max-width: 1024px) 100vw, 520px"
-              className="w-[90%] max-w-[400px] sm:max-w-[500px] h-auto lg:w-auto lg:h-full lg:max-h-full object-contain object-bottom"
-            />
-          </div>
-        </div>
-
-        {/* RIGHT COLUMN */}
-        <div className="lg:col-span-2 flex flex-col justify-center space-y-8 py-8 lg:py-0 z-20 lg:text-left">
-          <div>
-            <h2
-              className={`${montserrat.className} text-4xl xl:text-4xl font-black text-foreground`}
-            >
-              <Counter target={10000} />{" "}
-              <span className="text-emerald-600 dark:text-emerald-400">+</span>
-            </h2>
-            <p className="text-emerald-600 dark:text-emerald-400 font-bold text-sm tracking-widest uppercase mt-2">
-              Global Traders
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold uppercase tracking-wider">
+          <div className="mt-4 border-t border-emerald-400/15 pt-3">
+            <div className="mb-1 inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
               <ShieldCheck className="h-3.5 w-3.5" />
               AI Execution
             </div>
-            <h3 className="text-base font-extrabold uppercase leading-tight text-foreground">
-              Advanced technology
-            </h3>
-            <p className="text-muted-foreground text-sm leading-relaxed mx-auto lg:mx-0">
+            <p className="text-xs leading-relaxed text-white/70">
               We are bringing the future of AI trading technology to companies
               worldwide.
             </p>
           </div>
-        </div>
+        </motion.div>
       </div>
 
-      {/* BOTTOM STATS BAR */}
-      <div className="relative z-30 shrink-0 border-t border-emerald-500/20 bg-background w-full">
-        <div className="mx-auto max-w-[1440px] px-0 lg:px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-0 divide-x divide-emerald-500/15">
-            {BOTTOM_STATS.map((item, i) => (
-              <div key={i} className="flex flex-col px-6 py-4 lg:py-5 space-y-1">
-                <span className="text-sm font-bold uppercase tracking-tighter text-foreground">
-                  {item.label}
-                </span>
-                <span className="text-sm text-emerald-700/80 dark:text-emerald-300/75 leading-none">
-                  {item.sub}
-                </span>
-              </div>
+      {/* ───────────── Overlapping content box (bottom-right) ───────────── */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.2 }}
+        className="relative z-20 w-full border-l-4 border-emerald-400 bg-gradient-to-br from-emerald-950 via-[#081a15] to-emerald-900 p-6 text-white md:p-12 lg:absolute lg:-bottom-20 lg:right-0 lg:w-[48%] lg:p-10 xl:w-[43%]"
+      >
+        {/* soft glow */}
+        <div className="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full bg-emerald-500/20 blur-[80px]" />
+
+        <div className="relative max-w-xl">
+          {/* Bullets */}
+          <ul className="mb-6 space-y-2">
+            {BULLETS.map((line) => (
+              <li
+                key={line}
+                className="flex items-start gap-2.5 text-xs font-medium leading-relaxed text-white/70 md:text-sm"
+              >
+                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
+                <span>{line}</span>
+              </li>
             ))}
+          </ul>
+
+          {/* Headline */}
+          <h1
+            className={`${montserrat.className} mb-8 text-3xl font-black uppercase leading-[1.1] tracking-tight md:text-[34px]`}
+          >
+            We connect your funds to skilled traders.
+          </h1>
+
+          {/* CTAs */}
+          <div className="flex flex-row items-stretch gap-3 sm:items-center sm:gap-4">
+            <Link
+              href="/auth-page/login"
+              className="inline-flex w-full items-center justify-center rounded-full border border-white/30 bg-white/10 px-7 py-3.5 text-xs font-bold uppercase tracking-widest text-white transition-all hover:border-white hover:bg-white hover:text-emerald-900 active:scale-95 sm:w-auto"
+            >
+              Sign in now
+            </Link>
+            <Link
+              href="/auth-page/register"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-emerald-400/40 bg-gradient-to-r from-emerald-600 via-emerald-700 to-emerald-900 px-7 py-3.5 text-xs font-extrabold uppercase tracking-widest text-emerald-50 transition-all hover:from-emerald-500 hover:via-emerald-600 hover:to-emerald-800 active:scale-95 sm:w-auto"
+            >
+              $20 on signup
+              <ArrowUpRight className="h-4 w-4 text-emerald-200" />
+            </Link>
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

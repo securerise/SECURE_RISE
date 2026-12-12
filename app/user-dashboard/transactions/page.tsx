@@ -17,15 +17,51 @@ import {
   TrendingUp,
   ArrowDownCircle,
   Coins,
-  Swords,
 } from "lucide-react";
-import UserHeader from "@/components/user-dashboard/UserHeader";
-import UserSidebar from "@/components/user-dashboard/UserSidebar";
-import UserNav from "@/components/user-dashboard/UserNav";
+
+// ─── Design tokens (same as Profile & Settings page) ─────────────────────────
+const CARD =
+  "relative overflow-hidden rounded-3xl border border-border bg-card " +
+  "dark:bg-[#070908] dark:border-white/[0.07] dark:border-t-emerald-400/25 " +
+  "dark:bg-[linear-gradient(180deg,rgba(16,185,129,0.11)_0%,rgba(16,185,129,0.03)_30%,rgba(0,0,0,0)_60%)]";
+
+const TILE =
+  "rounded-2xl border border-border bg-muted/30 " +
+  "dark:border-white/[0.08] dark:bg-[#0b0d0c] " +
+  "dark:bg-[linear-gradient(180deg,rgba(16,185,129,0.06)_0%,rgba(0,0,0,0)_55%)]";
+
+const ACCENT = "text-emerald-600 dark:text-emerald-300";
+
+const INPUT =
+  "w-full rounded-2xl border border-border bg-muted/30 text-foreground " +
+  "dark:border-white/10 dark:bg-white/[0.03] " +
+  "text-sm outline-none transition-colors placeholder:text-muted-foreground/60 " +
+  "focus:border-emerald-400/40 focus:ring-2 focus:ring-emerald-400/10";
+
+const PRIMARY_BTN =
+  "group flex cursor-pointer items-center justify-center gap-2 rounded-full " +
+  "border border-emerald-400/30 bg-[#0d3b2e] text-emerald-100 font-bold text-sm " +
+  "transition-all duration-300 hover:bg-[#11503d] hover:border-emerald-400/50 " +
+  "active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed";
+
+const SECONDARY_BTN =
+  "flex items-center justify-center gap-2 rounded-full border border-border bg-muted/40 " +
+  "text-foreground font-semibold text-sm cursor-pointer transition-all " +
+  "dark:border-white/15 dark:bg-white/[0.04] hover:bg-muted dark:hover:bg-white/[0.08] " +
+  "disabled:opacity-50 disabled:cursor-not-allowed";
+
+const SK = "bg-muted dark:bg-white/[0.06]";
+
+// Small pill used for status / type badges
+const BADGE =
+  "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase border";
+
+// Round icon tile in the table
+const ICON_TILE = "w-9 h-9 rounded-full border flex items-center justify-center";
 
 // ─── Data & Types ─────────────────────────────────────────────────────────────
 
-type TransactionType = "deposit" | "withdrawal" | "investment" | "roi" | "gift" | "gift_card" | "redeem_xp" | "prediction" | "other_withdrawal";
+type TransactionType = "deposit" | "withdrawal" | "investment" | "roi" | "gift" | "gift_card" | "redeem_xp" | "other_withdrawal";
 type TransactionStatus =
   | "completed"
   | "pending"
@@ -50,7 +86,7 @@ interface Transaction {
 const ITEMS_PER_PAGE = 50;
 
 export default function TransactionsPage() {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   const [filterType, setFilterType] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [transactions, setTransactions] = useState<Transaction[]>([]);
@@ -86,10 +122,6 @@ export default function TransactionsPage() {
 
         const redemptionsResponse = await fetch("/api/user-dashboard/redeem-xp/history");
         const redemptionsResult = await redemptionsResponse.json();
-
-        const predictionsResponse = await fetch("/api/user-dashboard/predictions/history");
-        const predictionsResult = await predictionsResponse.json();
-
 
         const otherWithdrawalsResponse = await fetch(
           `/api/user-dashboard/other-withdrawals?userId=${userResult.user.id}`
@@ -222,22 +254,6 @@ export default function TransactionsPage() {
           });
         }
 
-        if (predictionsResult.success && predictionsResult.predictions) {
-          predictionsResult.predictions.forEach((prediction: any) => {
-            allTransactions.push({
-              id: prediction._id,
-              type: "prediction",
-              amount: prediction.xpEarned,
-              method: `${prediction.pair} - ${prediction.direction} (${prediction.confidence})`,
-              status: prediction.status,
-              date: new Date(prediction.submittedAt).toLocaleDateString(),
-              timestamp: new Date(prediction.submittedAt).toLocaleTimeString(),
-              rawData: prediction,
-            });
-          });
-        }
-
-
         if (otherWithdrawalsResult.success && otherWithdrawalsResult.withdrawals) {
           otherWithdrawalsResult.withdrawals.forEach((otherWithdrawal: any) => {
             allTransactions.push({
@@ -310,55 +326,49 @@ export default function TransactionsPage() {
     switch (type) {
       case "deposit":
         return (
-          <div className="w-8 h-8 rounded-full bg-green-500/10 border border-green-500/20 flex items-center justify-center">
-            <ArrowDownCircle className="w-4 h-4 text-green-500" />
+          <div className={`${ICON_TILE} bg-emerald-500/10 border-emerald-500/20`}>
+            <ArrowDownCircle className="w-4 h-4 text-emerald-500 dark:text-emerald-300" />
           </div>
         );
       case "withdrawal":
         return (
-          <div className="w-8 h-8 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center">
+          <div className={`${ICON_TILE} bg-red-500/10 border-red-500/20`}>
             <ArrowUpRight className="w-4 h-4 text-red-500" />
           </div>
         );
       case "investment":
         return (
-          <div className="w-8 h-8 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
+          <div className={`${ICON_TILE} bg-blue-500/10 border-blue-500/20`}>
             <Gift className="w-4 h-4 text-blue-500" />
           </div>
         );
       case "roi":
         return (
-          <div className="w-8 h-8 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center">
+          <div className={`${ICON_TILE} bg-purple-500/10 border-purple-500/20`}>
             <TrendingUp className="w-4 h-4 text-purple-500" />
           </div>
         );
       case "gift_card":
         return (
-          <div className="w-8 h-8 rounded-full bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
+          <div className={`${ICON_TILE} bg-orange-500/10 border-orange-500/20`}>
             <Gift className="w-4 h-4 text-orange-500" />
           </div>
         );
       case "gift":
         return (
-          <div className="w-8 h-8 rounded-full bg-pink-500/10 border border-pink-500/20 flex items-center justify-center">
+          <div className={`${ICON_TILE} bg-pink-500/10 border-pink-500/20`}>
             <Gift className="w-4 h-4 text-pink-500" />
           </div>
         );
       case "redeem_xp":
         return (
-          <div className="w-8 h-8 rounded-full bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center">
+          <div className={`${ICON_TILE} bg-yellow-500/10 border-yellow-500/20`}>
             <Coins className="w-4 h-4 text-yellow-500" />
-          </div>
-        );
-      case "prediction":
-        return (
-          <div className="w-8 h-8 rounded-full bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center">
-            <Swords className="w-4 h-4 text-cyan-500" />
           </div>
         );
       case "other_withdrawal":
         return (
-          <div className="w-8 h-8 rounded-full bg-rose-500/10 border border-rose-500/20 flex items-center justify-center">
+          <div className={`${ICON_TILE} bg-rose-500/10 border-rose-500/20`}>
             <ArrowUpRight className="w-4 h-4 text-rose-500" />
           </div>
         );
@@ -366,62 +376,63 @@ export default function TransactionsPage() {
   };
 
   const getStatusBadge = (status: TransactionStatus) => {
+    const good = `text-emerald-600 dark:text-emerald-300 bg-emerald-500/10 border-emerald-500/20`;
+    const bad = `text-red-500 dark:text-red-400 bg-red-500/10 border-red-500/20`;
+
     const map: Record<
       TransactionStatus,
       { icon: React.ReactNode; cls: string; label: string }
     > = {
       completed: {
         icon: <CheckCircle2 className="w-3 h-3" />,
-        cls: "text-green-400 bg-green-500/10 border border-green-500/20",
+        cls: good,
         label: "Completed",
       },
       approved: {
         icon: <CheckCircle2 className="w-3 h-3" />,
-        cls: "text-green-400 bg-green-500/10 border border-green-500/20",
+        cls: good,
         label: "Approved",
       },
       pending: {
         icon: <Clock className="w-3 h-3" />,
-        cls: "text-amber-400 bg-amber-500/10 border border-amber-500/20",
+        cls: "text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20",
         label: "Pending",
       },
       failed: {
         icon: <XCircle className="w-3 h-3" />,
-        cls: "text-red-400 bg-red-500/10 border border-red-500/20",
+        cls: bad,
         label: "Failed",
       },
       rejected: {
         icon: <XCircle className="w-3 h-3" />,
-        cls: "text-red-400 bg-red-500/10 border border-red-500/20",
+        cls: bad,
         label: "Rejected",
       },
       active: {
         icon: <RefreshCcw className="w-3 h-3" />,
-        cls: "text-blue-400 bg-blue-500/10 border border-blue-500/20",
+        cls: "text-blue-600 dark:text-blue-400 bg-blue-500/10 border-blue-500/20",
         label: "Active",
       },
       won: {
         icon: <CheckCircle2 className="w-3 h-3" />,
-        cls: "text-green-400 bg-green-500/10 border border-green-500/20",
+        cls: good,
         label: "Won",
       },
       lost: {
         icon: <XCircle className="w-3 h-3" />,
-        cls: "text-red-400 bg-red-500/10 border border-red-500/20",
+        cls: bad,
         label: "Lost",
       },
     };
 
     const s = map[status] ?? {
       icon: <Clock className="w-3 h-3" />,
-      cls: "text-muted-foreground bg-muted border border-border",
+      cls: "text-muted-foreground bg-muted border-border",
       label: status,
     };
 
     return (
-      <span
-        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-widest ${s.cls}`}
-      >
+      <span className={`${BADGE} ${s.cls}`}>
         {s.icon}
         {s.label}
       </span>
@@ -432,64 +443,48 @@ export default function TransactionsPage() {
     const map: Record<TransactionType, { label: string; cls: string }> = {
       deposit: {
         label: "Deposit",
-        cls: "text-green-400 bg-green-500/10 border border-green-500/20",
+        cls: "text-emerald-600 dark:text-emerald-300 bg-emerald-500/10 border-emerald-500/20",
       },
       withdrawal: {
         label: "Withdrawal",
-        cls: "text-red-400 bg-red-500/10 border border-red-500/20",
+        cls: "text-red-500 dark:text-red-400 bg-red-500/10 border-red-500/20",
       },
       investment: {
         label: "Investment",
-        cls: "text-blue-400 bg-blue-500/10 border border-blue-500/20",
+        cls: "text-blue-600 dark:text-blue-400 bg-blue-500/10 border-blue-500/20",
       },
       roi: {
         label: "ROI",
-        cls: "text-purple-400 bg-purple-500/10 border border-purple-500/20",
+        cls: "text-purple-600 dark:text-purple-400 bg-purple-500/10 border-purple-500/20",
       },
       gift_card: {
         label: "Gift Card",
-        cls: "text-orange-400 bg-orange-500/10 border border-orange-500/20",
+        cls: "text-orange-600 dark:text-orange-400 bg-orange-500/10 border-orange-500/20",
       },
       gift: {
         label: "Gift",
-        cls: "text-pink-400 bg-pink-500/10 border border-pink-500/20",
+        cls: "text-pink-600 dark:text-pink-400 bg-pink-500/10 border-pink-500/20",
       },
       redeem_xp: {
         label: "XP Redemption",
-        cls: "text-yellow-400 bg-yellow-500/10 border border-yellow-500/20",
-      },
-      prediction: {
-        label: "Prediction",
-        cls: "text-cyan-400 bg-cyan-500/10 border border-cyan-500/20",
+        cls: "text-yellow-600 dark:text-yellow-400 bg-yellow-500/10 border-yellow-500/20",
       },
       other_withdrawal: {
         label: "Other Withdrawal",
-        cls: "text-rose-400 bg-rose-500/10 border border-rose-500/20",
+        cls: "text-rose-600 dark:text-rose-400 bg-rose-500/10 border-rose-500/20",
       },
     };
 
     const a = map[type];
-    return (
-      <span
-        className={`inline-flex items-center px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-widest ${a.cls}`}
-      >
-        {a.label}
-      </span>
-    );
+    return <span className={`${BADGE} ${a.cls}`}>{a.label}</span>;
   };
 
   const getAmountColor = (type: TransactionType, rawData?: any) => {
-    if (type === "deposit" || type === "roi" || type === "gift_card" || type === "redeem_xp") return "text-green-400";
-    if (type === "withdrawal" || type === "investment" || type === "other_withdrawal") return "text-red-400";
+    if (type === "deposit" || type === "roi" || type === "gift_card" || type === "redeem_xp") return "text-emerald-600 dark:text-emerald-300";
+    if (type === "withdrawal" || type === "investment" || type === "other_withdrawal") return "text-red-500 dark:text-red-400";
     if (type === "gift") {
       // For gifts, check if user is sender or receiver
-      return rawData?.isSender ? "text-red-400" : "text-green-400";
-    }
-    if (type === "prediction") {
-      // For predictions, green if won, red if lost, yellow if pending
-      if (rawData?.status === "won") return "text-green-400";
-      if (rawData?.status === "lost") return "text-red-400";
-      return "text-yellow-400";
+      return rawData?.isSender ? "text-red-500 dark:text-red-400" : "text-emerald-600 dark:text-emerald-300";
     }
     return "text-foreground";
   };
@@ -501,277 +496,251 @@ export default function TransactionsPage() {
       // For gifts, check if user is sender or receiver
       return rawData?.isSender ? "-" : "+";
     }
-    if (type === "prediction") {
-      // For predictions, show + if won, nothing if lost/pending
-      return rawData?.status === "won" ? "+" : "";
-    }
     return "";
   };
 
   // ─── Skeleton rows ───────────────────────────────────────────────────────────
   const SkeletonRow = () => (
-    <tr className="border-b border-border/40 animate-pulse">
+    <tr className="border-b border-border/40 dark:border-white/[0.05]">
       {[...Array(7)].map((_, i) => (
-        <td key={i} className="px-4 py-4">
-          <div className="h-4 bg-muted rounded w-3/4"></div>
+        <td key={i} className="px-5 py-4">
+          <div className={`h-4 ${SK} rounded-full w-3/4 animate-pulse`}></div>
         </td>
       ))}
     </tr>
   );
 
+  const th =
+    "px-5 py-4 text-xs font-semibold text-muted-foreground whitespace-nowrap";
+
   return (
-    <div className="flex h-screen overflow-hidden bg-background font-sans">
-      <UserSidebar
-        sidebarOpen={sidebarOpen}
-        setSidebarOpen={setSidebarOpen}
-      />
+    <div className="w-full pt-4 mb-5 md:pt-10">
+      <div className="max-w-7xl mx-auto space-y-6">
 
-      <div className="flex-1 flex flex-col overflow-hidden text-foreground">
-        <UserHeader
-          sidebarOpen={sidebarOpen}
-          setSidebarOpen={setSidebarOpen}
-        />
-
-        <main className="flex-1 overflow-y-auto pb-25 p-4 md:p-8">
-          <div className="max-w-7xl mx-auto space-y-6">
-
-            {/* ── Page Title ── */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div className="space-y-1">
-                <h1 className="text-2xl md:text-3xl font-black uppercase tracking-tighter  leading-none">
-                  TRS History
-                </h1>
-                <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">
-                  {loading
-                    ? "Loading transactions…"
-                    : `${filteredTransactions.length} transaction${filteredTransactions.length !== 1 ? "s" : ""}`}
-                </p>
-              </div>
-              <button className="hidden md:flex items-center gap-2 bg-foreground text-background px-6 py-3 rounded-lg text-[10px] font-black uppercase tracking-widest hover:opacity-90 transition-all">
-                <Download className="w-4 h-4" /> Export CSV
-              </button>
+        {/* ── Page Title ── */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="flex-1">
+            <h1 className="text-2xl font-extrabold tracking-tight text-foreground">
+              Transaction History
+            </h1>
+            <div className="flex items-center gap-4 mt-1">
+              <p className="text-muted-foreground text-sm whitespace-nowrap">
+                {loading
+                  ? "Loading transactions…"
+                  : `${filteredTransactions.length} transaction${filteredTransactions.length !== 1 ? "s" : ""}`}
+              </p>
+              <div className="h-[1px] flex-1 bg-border dark:bg-white/[0.07]" />
             </div>
+          </div>
+          <button className={`${PRIMARY_BTN} rounded-xl hidden md:flex px-4 py-3`}>
+            <Download className="w-4 h-4" /> Export CSV
+          </button>
+        </div>
 
-            {/* ── Filter Bar ── */}
-            <div className="bg-card border border-border rounded-xl p-4 lg:p-4 flex flex-wrap items-center gap-3">
-              {/* Search */}
-              <div className="flex-1 min-w-[180px] relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search ID or method…"
-                  className="w-full bg-muted/30 border border-border rounded-lg py-2.5 pl-10 pr-4 text-xs font-bold focus:outline-none focus:border-foreground transition-all"
-                />
-              </div>
+        {/* ── Filter Bar ── */}
+        <div className={`${CARD} p-4 flex flex-wrap items-center gap-3`}>
+          {/* Search */}
+          <div className="flex-1 min-w-[180px] relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search ID or method…"
+              className={`${INPUT} pl-10 pr-4 py-2.5`}
+            />
+          </div>
 
-              {/* Type filters */}
-              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar flex-wrap">
-                {["all", "deposit", "withdrawal", "investment", "roi", "gift", "gift_card", "redeem_xp", "prediction", "other_withdrawal"].map(
-                  (type) => (
-                    <button
-                      key={type}
-                      onClick={() => setFilterType(type)}
-                      className={`px-4 py-2.5 rounded-lg cursor-pointer text-[9px] font-black uppercase tracking-widest transition-all whitespace-nowrap border-2 ${
-                        filterType === type
-                          ? "bg-foreground text-background border-foreground shadow-lg"
-                          : "bg-background text-muted-foreground border-border hover:border-muted-foreground/50"
-                      }`}
+          {/* Type filters */}
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar flex-wrap">
+            {["all", "deposit", "withdrawal", "investment", "roi", "gift", "gift_card", "redeem_xp", "other_withdrawal"].map(
+              (type) => (
+                <button
+                  key={type}
+                  onClick={() => setFilterType(type)}
+                  className={`px-4 py-2 rounded-full cursor-pointer text-xs font-semibold capitalize transition-all whitespace-nowrap border ${
+                    filterType === type
+                      ? "bg-[#0d3b2e] text-emerald-100 border-emerald-400/40"
+                      : "bg-muted/40 text-muted-foreground border-border dark:border-white/15 dark:bg-white/[0.04] hover:text-foreground hover:bg-muted dark:hover:bg-white/[0.08]"
+                  }`}
+                >
+                  {type.replace(/_/g, " ")}
+                </button>
+              )
+            )}
+            <button className={`${SECONDARY_BTN} w-10 h-10 shrink-0`}>
+              <Calendar className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* ── Table Card ── */}
+        <div className={CARD}>
+          {/* Table with horizontal scrolling */}
+          <div className="overflow-x-auto">
+            <table className="w-full text-left">
+              <thead>
+                <tr className="border-b border-border dark:border-white/[0.07] bg-muted/20 dark:bg-white/[0.02]">
+                  <th className={th}>Icon</th>
+                  <th className={th}>Symbol / Method</th>
+                  <th className={th}>Transaction ID</th>
+                  <th className={th}>Date</th>
+                  <th className={th}>Status</th>
+                  <th className={`${th} text-right`}>Amount</th>
+                  <th className={`${th} text-center`}>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {loading ? (
+                  [...Array(10)].map((_, i) => <SkeletonRow key={i} />)
+                ) : paginatedTransactions.length === 0 ? (
+                  <tr>
+                    <td colSpan={7}>
+                      <div className="py-20 text-center space-y-3">
+                        <div className={`w-14 h-14 mx-auto rounded-full flex items-center justify-center ${TILE}`}>
+                          <Filter className={`w-6 h-6 ${ACCENT}`} />
+                        </div>
+                        <p className="text-sm font-semibold text-muted-foreground">
+                          No transactions found
+                        </p>
+                      </div>
+                    </td>
+                  </tr>
+                ) : (
+                  paginatedTransactions.map((txn) => (
+                    <tr
+                      key={txn.id || Math.random()}
+                      className="border-b border-border/40 dark:border-white/[0.05] hover:bg-emerald-500/[0.04] transition-colors group"
                     >
-                      {type}
-                    </button>
-                  )
+                      {/* Icon */}
+                      <td className="px-5 py-4 whitespace-nowrap">
+                        {getTypeIcon(txn.type)}
+                      </td>
+
+                      {/* Symbol / Method */}
+                      <td className="px-5 py-4 whitespace-nowrap">
+                        <p className="text-sm font-bold text-foreground">
+                          {txn.method}
+                        </p>
+                        <p className="text-xs text-muted-foreground capitalize mt-0.5">
+                          {txn.type.replace(/_/g, " ")}
+                        </p>
+                      </td>
+
+                      {/* ID */}
+                      <td className="px-5 py-4 whitespace-nowrap">
+                        <span className="text-xs font-mono text-muted-foreground">
+                          {truncateId(txn.id)}
+                        </span>
+                      </td>
+
+                      {/* Date */}
+                      <td className="px-5 py-4 whitespace-nowrap">
+                        <p className="text-xs font-semibold text-foreground">{txn.date}</p>
+                        <p className="text-[11px] text-muted-foreground mt-0.5">
+                          {txn.timestamp}
+                        </p>
+                      </td>
+
+                      {/* Status */}
+                      <td className="px-5 py-4 whitespace-nowrap">
+                        {getStatusBadge(txn.status)}
+                      </td>
+
+                      {/* Amount */}
+                      <td className="px-5 py-4 text-right whitespace-nowrap">
+                        <span
+                          className={`text-sm font-bold ${getAmountColor(txn.type, txn.rawData)}`}
+                        >
+                          {getAmountPrefix(txn.type, txn.rawData)}$
+                          {(txn.amount || 0).toLocaleString(undefined, {
+                            minimumFractionDigits: 2,
+                          })}
+                        </span>
+                      </td>
+
+                      {/* Action */}
+                      <td className="px-5 py-4 text-center whitespace-nowrap">
+                        {getActionBadge(txn.type)}
+                      </td>
+                    </tr>
+                  ))
                 )}
-                <button className="p-2.5 border border-border rounded-xl hover:bg-muted transition-all">
-                  <Calendar className="w-4 h-4" />
+              </tbody>
+            </table>
+          </div>
+
+          {/* ── Pagination ── */}
+          {!loading && filteredTransactions.length > 0 && (
+            <div className="border-t border-border dark:border-white/[0.07] px-5 py-4 flex items-center justify-between gap-4">
+              <p className="text-xs font-medium text-muted-foreground">
+                Page {currentPage} of {totalPages} &nbsp;·&nbsp;{" "}
+                {filteredTransactions.length} results
+              </p>
+
+              <div className="flex justify-end items-center gap-2">
+                <button
+                  onClick={() =>
+                    setCurrentPage((p) => Math.max(1, p - 1))
+                  }
+                  disabled={currentPage === 1}
+                  className={`${SECONDARY_BTN} w-9 h-9`}
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+
+                {/* Page number pills */}
+                {Array.from({ length: totalPages }, (_, i) => i + 1)
+                  .filter(
+                    (p) =>
+                      p === 1 ||
+                      p === totalPages ||
+                      Math.abs(p - currentPage) <= 1
+                  )
+                  .reduce<(number | "…")[]>((acc, p, idx, arr) => {
+                    if (idx > 0 && p - (arr[idx - 1] as number) > 1)
+                      acc.push("…");
+                    acc.push(p);
+                    return acc;
+                  }, [])
+                  .map((p, i) =>
+                    p === "…" ? (
+                      <span
+                        key={`ellipsis-${i}`}
+                        className="text-xs text-muted-foreground px-1"
+                      >
+                        …
+                      </span>
+                    ) : (
+                      <button
+                        key={p}
+                        onClick={() => setCurrentPage(p as number)}
+                        className={`w-9 h-9 rounded-full cursor-pointer border text-xs font-bold transition-all ${
+                          currentPage === p
+                            ? "bg-[#0d3b2e] text-emerald-100 border-emerald-400/40"
+                            : "border-border bg-muted/40 text-foreground dark:border-white/15 dark:bg-white/[0.04] hover:bg-muted dark:hover:bg-white/[0.08]"
+                        }`}
+                      >
+                        {p}
+                      </button>
+                    )
+                  )}
+
+                <button
+                  onClick={() =>
+                    setCurrentPage((p) => Math.min(totalPages, p + 1))
+                  }
+                  disabled={currentPage === totalPages}
+                  className={`${SECONDARY_BTN} w-9 h-9`}
+                >
+                  <ChevronRight className="w-4 h-4" />
                 </button>
               </div>
             </div>
+          )}
+        </div>
 
-            {/* ── Table Card ── */}
-            <div className="bg-card border border-border rounded-2xl overflow-hidden">
-              {/* Table with horizontal scrolling */}
-              <div className="overflow-x-auto">
-                <table className="w-full text-left">
-                  <thead>
-                    <tr className="border-b border-border/60 bg-muted/20">
-                      <th className="px-5 py-4 text-[12px] font-black uppercase tracking-[0.2em] text-muted-foreground whitespace-nowrap">
-                        Icon
-                      </th>
-                      <th className="px-5 py-4 text-[12px] font-black uppercase tracking-[0.2em] text-muted-foreground whitespace-nowrap">
-                        Symbol / Method
-                      </th>
-                      <th className="px-5 py-4 text-[12px] font-black uppercase tracking-[0.2em] text-muted-foreground whitespace-nowrap">
-                        Transaction ID
-                      </th>
-                      <th className="px-5 py-4 text-[12px] font-black uppercase tracking-[0.2em] text-muted-foreground whitespace-nowrap">
-                        Date
-                      </th>
-                      <th className="px-5 py-4 text-[12px] font-black uppercase tracking-[0.2em] text-muted-foreground whitespace-nowrap">
-                        Status
-                      </th>
-                      <th className="px-5 py-4 text-[12px] font-black uppercase tracking-[0.2em] text-muted-foreground text-right whitespace-nowrap">
-                        Amount
-                      </th>
-                      <th className="px-5 py-4 text-[12px] font-black uppercase tracking-[0.2em] text-muted-foreground text-center whitespace-nowrap">
-                        Action
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {loading ? (
-                      [...Array(10)].map((_, i) => <SkeletonRow key={i} />)
-                    ) : paginatedTransactions.length === 0 ? (
-                      <tr>
-                        <td colSpan={7}>
-                          <div className="py-20 text-center space-y-3 opacity-30">
-                            <Filter className="w-10 h-10 mx-auto" />
-                            <p className="text-[10px] font-black uppercase tracking-[0.3em]">
-                              No transactions found
-                            </p>
-                          </div>
-                        </td>
-                      </tr>
-                    ) : (
-                      paginatedTransactions.map((txn) => (
-                        <tr
-                          key={txn.id || Math.random()}
-                          className="border-b border-border/30 hover:bg-muted/10 transition-colors group"
-                        >
-                          {/* Icon */}
-                          <td className="px-5 py-4 whitespace-nowrap">
-                            {getTypeIcon(txn.type)}
-                          </td>
-
-                          {/* Symbol / Method */}
-                          <td className="px-5 py-4 whitespace-nowrap">
-                            <p className="text-sm font-black  uppercase tracking-tight">
-                              {txn.method}
-                            </p>
-                            <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mt-0.5">
-                              {txn.type}
-                            </p>
-                          </td>
-
-                          {/* ID */}
-                          <td className="px-5 py-4 whitespace-nowrap">
-                            <span className="text-[12px] font-mono font-bold text-muted-foreground">
-                              {truncateId(txn.id)}
-                            </span>
-                          </td>
-
-                          {/* Date */}
-                          <td className="px-5 py-4 whitespace-nowrap">
-                            <p className="text-xs font-bold">{txn.date}</p>
-                            <p className="text-[11px] text-muted-foreground mt-0.5">
-                              {txn.timestamp}
-                            </p>
-                          </td>
-
-                          {/* Status */}
-                          <td className="px-5 py-4 whitespace-nowrap">
-                            {getStatusBadge(txn.status)}
-                          </td>
-
-                          {/* Amount */}
-                          <td className="px-5 py-4 text-right whitespace-nowrap">
-                            <span
-                              className={`text-sm font-black  ${getAmountColor(txn.type, txn.rawData)}`}
-                            >
-                              {getAmountPrefix(txn.type, txn.rawData)}$
-                              {(txn.amount || 0).toLocaleString(undefined, {
-                                minimumFractionDigits: 2,
-                              })}
-                            </span>
-                          </td>
-
-                          {/* Action */}
-                          <td className="px-5 py-4 text-center whitespace-nowrap">
-                            {getActionBadge(txn.type)}
-                          </td>
-                        </tr>
-                      ))
-                    )}
-                  </tbody>
-                </table>
-              </div>
-
-
-              {/* ── Pagination ── */}
-              {!loading && filteredTransactions.length > 0 && (
-                <div className="border-t border-border/40 px-5 py-4 flex items-center justify-between gap-4">
-<p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest"> 
-                     Page {currentPage} of {totalPages} &nbsp;·&nbsp;{" "}
-                    {filteredTransactions.length} results
-                  </p>
-
-                  <div className="flex justify-end items-center gap-2">
-                    <button
-                      onClick={() =>
-                        setCurrentPage((p) => Math.max(1, p - 1))
-                      }
-                      disabled={currentPage === 1}
-                      className="w-9 h-9 rounded-xl cursor-pointer border border-border flex items-center justify-center hover:bg-foreground hover:text-background hover:border-foreground disabled:opacity-30 disabled:cursor-not-allowed transition-all"
-                    >
-                      <ChevronLeft className="w-4 h-4" />
-                    </button>
-
-                    {/* Page number pills */}
-                    {Array.from({ length: totalPages }, (_, i) => i + 1)
-                      .filter(
-                        (p) =>
-                          p === 1 ||
-                          p === totalPages ||
-                          Math.abs(p - currentPage) <= 1
-                      )
-                      .reduce<(number | "…")[]>((acc, p, idx, arr) => {
-                        if (idx > 0 && p - (arr[idx - 1] as number) > 1)
-                          acc.push("…");
-                        acc.push(p);
-                        return acc;
-                      }, [])
-                      .map((p, i) =>
-                        p === "…" ? (
-                          <span
-                            key={`ellipsis-${i}`}
-                            className="text-[10px] text-muted-foreground px-1"
-                          >
-                            …
-                          </span>
-                        ) : (
-                          <button
-                            key={p}
-                            onClick={() => setCurrentPage(p as number)}
-                            className={`w-9 h-9 rounded-xl cursor-pointer border text-[10px] font-black transition-all ${
-                              currentPage === p
-                                ? "bg-foreground text-background border-foreground"
-                                : "border-border hover:bg-muted"
-                            }`}
-                          >
-                            {p}
-                          </button>
-                        )
-                      )}
-
-                    <button
-                      onClick={() =>
-                        setCurrentPage((p) => Math.min(totalPages, p + 1))
-                      }
-                      disabled={currentPage === totalPages}
-                      className="w-9 h-9 rounded-xl cursor-pointer border border-border flex items-center justify-center hover:bg-foreground hover:text-background hover:border-foreground disabled:opacity-30 disabled:cursor-not-allowed transition-all"
-                    >
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-
-          </div>
-        </main>
       </div>
-      <UserNav />
     </div>
   );
 }

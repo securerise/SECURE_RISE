@@ -16,9 +16,7 @@ import {
   TrendingUp,
   Award,
 } from "lucide-react";
-import UserHeader from "@/components/user-dashboard/UserHeader";
-import UserSidebar from "@/components/user-dashboard/UserSidebar";
-import UserNav from "@/components/user-dashboard/UserNav";
+
 
 // ─── Mock Data ──────────────────────────────────────────────────────────────
 
@@ -67,7 +65,7 @@ const shortenLink = (link: string, start = 20, end = 10) => {
 };
 
 const ReferralPage = () => {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   const [copied, setCopied] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -87,13 +85,7 @@ const ReferralPage = () => {
   );
 
   return (
-    <div className="flex h-screen overflow-hidden bg-background font-sans">
-      <UserSidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
-
-      <div className="flex-1 flex flex-col overflow-hidden text-foreground">
-        <UserHeader sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
-
-        <main className="flex-1 overflow-y-auto pb-25 p-4 md:p-8">
+    <div className="w-full pt-4 md:pt-8">
           <div className="max-w-7xl mx-auto space-y-10">
             {/* Page Header */}
             <div className="space-y-2">
@@ -314,9 +306,7 @@ const ReferralPage = () => {
               </div>
             </div>
           </div>
-        </main>
-      </div>
-      <UserNav />
+
     </div>
   );
 };

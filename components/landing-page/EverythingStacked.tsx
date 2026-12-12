@@ -18,56 +18,56 @@ const ITEMS = [
     title: "Bot-Led Trading",
     desc: "No manual BUY or SELL tickets. Your bot manages the trades while you supervise and stay in control.",
     label: "Bot does the trading",
-    img: "https://images.unsplash.com/photo-1535320903710-d993d3d77d29?w=400&q=80&auto=format&fit=crop",
+    img: "/STACKED/Trading_robot_hovering_over_chart.jpg",
   },
   {
     highlight: "One",
     title: "Gold Market",
     desc: "A single XAUUSD-style Gold feed, clearly labelled as platform-simulated and identical for every user.",
     label: "Gold specialist",
-    img: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=400&q=80&auto=format&fit=crop",
+    img: "/STACKED/Gold_bars_and_trading.jpg",
   },
   {
     highlight: "Demo",
     title: "First, Always",
     desc: "Start with virtual funds. No deposits, no cash withdrawals and no real money at risk while you learn.",
     label: "Virtual funds only",
-    img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&q=80&auto=format&fit=crop",
+    img: "/STACKED/Holographic_trading_sandbox.jpg",
   },
   {
     highlight: "Your",
     title: "Risk Limits",
     desc: "Set max risk, Stop Loss, Take Profit and a daily loss limit. The bot cannot go beyond what you approve.",
     label: "You set the rules",
-    img: "https://images.unsplash.com/photo-1579532537598-459ecdaf39cc?w=400&q=80&auto=format&fit=crop",
+    img: "/STACKED/Glowing_emerald_shield_with_graph.jpg",
   },
   {
     highlight: "Live",
     title: "Chart & Activity",
     desc: "Watch candles, open positions, equity and a readable feed explaining every bot decision as it happens.",
     label: "Full visibility",
-    img: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=400&q=80&auto=format&fit=crop",
+    img: "/STACKED/Holographic_trading_charts.jpg",
   },
   {
     highlight: "Pause",
     title: "Or Stop Anytime",
     desc: "Pause new entries or stop the bot whenever you like, with a clearly disclosed policy for open positions.",
     label: "Always in control",
-    img: "https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=400&q=80&auto=format&fit=crop",
+    img: "/STACKED/Emerald_pause_button.jpg",
   },
   {
     highlight: "Flexible",
     title: "Bot Plans",
     desc: "Strategy, risk class, fees and version are shown before you subscribe, so you know what you are getting.",
     label: "Transparent plans",
-    img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&q=80&auto=format&fit=crop",
+    img: "/STACKED/Glassmorphism_pricing.jpg",
   },
   {
     highlight: "Full",
     title: "Trade History",
     desc: "Every quote, decision, order, fill and fee is recorded, with statements you can review at any time.",
     label: "Audit-ready records",
-    img: "https://images.unsplash.com/photo-1605792657660-596af9009e82?w=400&q=80&auto=format&fit=crop",
+    img: "/STACKED/Glowing_digital_ledger.jpg",
   },
 ];
 
@@ -276,7 +276,7 @@ export default function WhyShillmonger() {
       className="relative mx-auto max-w-[1500px] px-0 overflow-hidden bg-background py-16 md:pb-10 md:pt-15"
     >
       {/* Ambient glows */}
-      <div className="pointer-events-none absolute left-1/2 top-1/3 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-[130px]" />
+      <div className="pointer-events-none absolute left-1/2 top-1/3 h-80 w-80 -translate-x-1/2 rounded-full bg-emerald-500/5 blur-[100px]" />
 
       <div className="relative z-10 mx-auto max-w-[1500px] px-4 lg:px-8">
         {/* Header */}
@@ -334,7 +334,7 @@ export default function WhyShillmonger() {
               strokeWidth="3"
               strokeLinecap="round"
               strokeLinejoin="round"
-              style={{ filter: "drop-shadow(0 0 6px rgba(16,185,129,0.75))" }}
+              style={{ filter: "drop-shadow(0 0 4px rgba(16,185,129,0.4))" }}
             />
 
             {/* Leading dot */}
@@ -370,7 +370,7 @@ export default function WhyShillmonger() {
                 <div
                   className={`rounded-xl border bg-card p-3 transition-all duration-700 md:rounded-2xl md:p-5 ${
                     active
-                      ? "border-emerald-500/45 shadow-xl shadow-emerald-600/15"
+                      ? "border-emerald-500/45"
                       : "border-border shadow-none"
                   }`}
                 >
@@ -400,7 +400,7 @@ export default function WhyShillmonger() {
                 <div
                   className={`relative h-full w-full overflow-hidden rounded-3xl border-2 bg-card transition-all duration-700 ${
                     active
-                      ? "border-emerald-400 shadow-[0_0_0_4px_rgba(16,185,129,0.18),0_0_24px_rgba(16,185,129,0.45)]"
+                      ? "border-emerald-400 shadow-[0_0_0_3px_rgba(16,185,129,0.12)]"
                       : "border-border grayscale"
                   }`}
                 >
@@ -413,7 +413,7 @@ export default function WhyShillmonger() {
                   />
                 </div>
                 <span
-                  className={`${montserrat.className} absolute -bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-emerald-600 to-emerald-800 px-2 py-0.5 text-[7px] font-bold uppercase tracking-wider text-emerald-50 shadow-md shadow-emerald-900/35 md:px-2.5 md:text-[9px]`}
+                  className={`${montserrat.className} absolute -bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-emerald-600 to-emerald-800 px-2 py-0.5 text-[7px] font-bold uppercase tracking-wider text-emerald-50 md:px-2.5 md:text-[9px]`}
                 >
                   {item.label}
                 </span>

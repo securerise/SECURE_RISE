@@ -7,6 +7,7 @@ import GiveAway from "@/components/landing-page/GiveAway";
 import Header from "@/components/landing-page/Header";
 import ThemeAndScroll from "@/components/landing-page/ThemeAndScroll";
 import CookieConsent from "@/components/landing-page/CookieConsent";
+import FloatingSidebar from "@/components/landing-page/FloatingSidebar";
 import Footer from "@/components/landing-page/Footer";
 import Link from "next/link";
 
@@ -619,7 +620,7 @@ const faqs = [
 
 export default function FAQPage() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [showPopup, setShowPopup] = useState(false);
 
   useEffect(() => {
@@ -646,14 +647,14 @@ export default function FAQPage() {
       <Header />
 
       {/* ── Hero ──────────────────────────────────────────────────── */}
-      <section className="relative h-[30vh] min-h-[400px] w-full flex items-center justify-center overflow-hidden">
+      <section className="relative h-[40vh] min-h-[500px] w-full flex items-center justify-center overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage: "url('https://i.postimg.cc/MTCrwDhY/4.jpg')",
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/65 to-black/90" />
+        {/* <div className="absolute inset-0 bg-gradient-to-b from-emerald-950/85 via-emerald-900/70 to-emerald-950/90" /> */}
 
         {/* Subtle grid texture */}
         <div
@@ -666,24 +667,13 @@ export default function FAQPage() {
         />
 
         <div className="relative z-10 text-center text-white px-4 max-w-3xl mx-auto mt-20">
-          {/* Eyebrow badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/6 backdrop-blur-sm px-4 py-1.5 mb-6"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/70">
-              Support Center
-            </span>
-          </motion.div>
+        
 
           <motion.h1
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-5 text-white leading-none"
+            className="text-4xl md:text-5xl font-black uppercase tracking-tighter mb-5 text-white leading-none"
           >
             Frequently Asked Questions
           </motion.h1>
@@ -694,7 +684,7 @@ export default function FAQPage() {
             transition={{ duration: 0.55, delay: 0.22 }}
             className="text-sm md:text-base font-light tracking-wide text-white/60 max-w-lg mx-auto leading-relaxed"
           >
-            Find answers to common questions about SECURE RISE. From account setup to withdrawals, we've got you covered.
+            Find answers to common questions about SECURE RISE. From account setup to withdrawals, we&apos;ve got you covered.
           </motion.p>
 
           {/* Scroll cue */}
@@ -713,7 +703,7 @@ export default function FAQPage() {
       </section>
 
       {/* ── Search Section ──────────────────────────────────────────── */}
-      <section className="max-w-[1400px] mx-auto px-4 lg:px-8 py-12 w-full">
+      <section className="max-w-[1500px] mx-auto px-4 lg:px-8 py-12 w-full">
         <div className="max-w-2xl mx-auto">
           <div className="relative">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
@@ -722,14 +712,14 @@ export default function FAQPage() {
               placeholder="Search for questions..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-card border border-border rounded-2xl pl-12 pr-4 py-4 text-sm focus:ring-2 ring-primary/20 outline-none shadow-lg"
+              className="w-full bg-card border border-border rounded-2xl pl-12 pr-4 py-4 text-sm focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none shadow-lg transition-colors"
             />
           </div>
-          {searchQuery && (
-            <p className="text-center text-muted-foreground text-sm mt-3">
-              Found {filteredFAQs.length} {filteredFAQs.length === 1 ? 'result' : 'results'} for "{searchQuery}"
-            </p>
-          )}
+          <p className="text-center text-muted-foreground text-sm mt-3">
+            {searchQuery
+              ? `Found ${filteredFAQs.length} ${filteredFAQs.length === 1 ? 'result' : 'results'} for "${searchQuery}"`
+              : `${faqs.length} questions answered`}
+          </p>
         </div>
       </section>
 
@@ -742,7 +732,7 @@ export default function FAQPage() {
             <p className="text-muted-foreground">Try adjusting your search query</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {filteredFAQs.map((faq, index) => (
               <FAQItem
                 key={index}
@@ -756,13 +746,14 @@ export default function FAQPage() {
       </section>
 
       <ThemeAndScroll />
+      <FloatingSidebar />
       <CookieConsent />
       <Footer />
 
       {/* Contact Popup */}
       {showPopup && (
         <div className="fixed top-20 left-4 right-4 sm:left-auto sm:right-6 z-900 animate-in slide-in-from-right-8 fade-in duration-500">
-          <div className="relative bg-[#229ED9] rounded-2xl p-5 sm:p-6 shadow-2xl w-full sm:max-w-sm border border-white/10">
+          <div className="relative bg-gradient-to-br from-emerald-800 via-emerald-900 to-emerald-950 rounded-2xl p-5 sm:p-6 shadow-2xl w-full sm:max-w-sm border border-emerald-400/20">
             <button
               onClick={() => setShowPopup(false)}
               className="absolute top-3 right-3 p-1.5 hover:bg-white/20 rounded-lg transition-colors"
@@ -778,9 +769,9 @@ export default function FAQPage() {
                   </h3>
 
                   <p className="text-sm text-white/90 mt-2 leading-6">
-                    Can't find the answer you're looking for? Our support team is
+                    Can&apos;t find the answer you&apos;re looking for? Our support team is
                     ready to help with account questions or any technical issues you may
-                    encounter. Reach out anytime and we'll guide you every step of
+                    encounter. Reach out anytime and we&apos;ll guide you every step of
                     the way.
                   </p>
                 </div>
@@ -789,7 +780,7 @@ export default function FAQPage() {
               <div className="flex flex-wrap gap-3">
                 <Link
                   href="/landing-page/contact-us"
-                  className="inline-flex flex-1 items-center justify-center gap-2 bg-white text-[#229ED9] px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-white/90 transition-all hover:scale-[1.02] active:scale-100"
+                  className="inline-flex flex-1 items-center justify-center gap-2 bg-white text-emerald-800 px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-emerald-50 transition-all hover:scale-[1.02] active:scale-100"
                   onClick={() => setShowPopup(false)}
                 >
                   <Send className="w-4 h-4" />
@@ -815,7 +806,7 @@ export default function FAQPage() {
   );
 }
 
-function FAQItem({ faq, isOpen, onClick }: { faq: any; isOpen: boolean; onClick: () => void }) {
+function FAQItem({ faq, isOpen, onClick }: { faq: { question: string; answer: string }; isOpen: boolean; onClick: () => void }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
@@ -823,22 +814,22 @@ function FAQItem({ faq, isOpen, onClick }: { faq: any; isOpen: boolean; onClick:
       transition={{ duration: 0.3 }}
       className={`group transition-all duration-300 rounded-2xl border ${
         isOpen
-          ? "bg-card border-primary shadow-xl shadow-primary/5"
-          : "bg-card/40 border-primary/10 hover:border-primary/30"
+          ? "bg-card border-emerald-500/50 shadow-lg shadow-emerald-500/5"
+          : "bg-card/60 border-border hover:border-emerald-500/30 hover:bg-card"
       }`}
     >
       <button
         onClick={onClick}
-        className="w-full flex items-center cursor-pointer justify-between p-5 lg:p-6 text-left"
+        className="w-full flex items-center cursor-pointer justify-between px-4 py-3.5 lg:px-5 text-left"
       >
-        <span className={`text-sm md:text-base font-bold uppercase tracking-tight ${isOpen ? "text-primary" : "text-foreground"}`}>
+        <span className={`text-sm font-semibold tracking-tight ${isOpen ? "text-emerald-600 dark:text-emerald-400" : "text-foreground"}`}>
           {faq.question}
         </span>
-        <div className={`flex-shrink-0 ml-4 transition-transform duration-300 ${isOpen ? "rotate-0" : "rotate-0"}`}>
+        <div className={`flex-shrink-0 ml-4 h-8 w-8 flex items-center justify-center rounded-full border transition-all duration-300 ${isOpen ? "border-emerald-500/40 bg-emerald-500/10" : "border-border group-hover:border-emerald-500/30"}`}>
           {isOpen ? (
-            <X className="w-5 h-5 text-primary" />
+            <X className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
           ) : (
-            <Plus className="w-5 h-5 text-muted-foreground group-hover:text-primary" />
+            <Plus className="w-4 h-4 text-muted-foreground group-hover:text-emerald-500" />
           )}
         </div>
       </button>
@@ -850,9 +841,9 @@ function FAQItem({ faq, isOpen, onClick }: { faq: any; isOpen: boolean; onClick:
           exit={{ opacity: 0, height: 0 }}
           transition={{ duration: 0.3 }}
         >
-          <div className="px-6 pb-6">
-            <div className="h-px bg-primary/10 mb-4" />
-            <p className="text-muted-foreground text-sm leading-relaxed md:text-base">
+          <div className="px-5 pb-5">
+            <div className="h-px bg-emerald-500/15 mb-3" />
+            <p className="text-muted-foreground text-sm leading-relaxed">
               {faq.answer}
             </p>
           </div>

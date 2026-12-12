@@ -11,7 +11,7 @@ interface InvestmentModalProps {
     name: string;
     min: number;
     max: number | null;
-    roiPerDay: number;
+    roi: number;
     duration: number;
   };
   userBalance: number;
@@ -33,7 +33,7 @@ export default function InvestmentModal({
 
   const numericAmount =
     typeof amount === "string" ? (amount === "" ? 0 : Number(amount)) : amount;
-  const dailyEarnings = numericAmount * (plan.roiPerDay / 100);
+  const dailyEarnings = numericAmount * (plan.roi / 100);
   const totalProfit = dailyEarnings * plan.duration;
   const totalReturn = numericAmount + totalProfit;
 
@@ -131,7 +131,7 @@ export default function InvestmentModal({
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-100 flex items-center justify-center p-4" onClick={() => !isProcessing && onClose()}>
+    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-500 flex items-center justify-center p-4" onClick={() => !isProcessing && onClose()}>
       <div className="bg-card border border-border rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
         {/* Header */}
         <div className="p-6 border-b border-border">
@@ -193,7 +193,7 @@ export default function InvestmentModal({
             <div className="space-y-2">
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">Daily Earnings</span>
-                <span className="font-black text-primary">
+                <span className="font-black text-emerald-400">
                   +${dailyEarnings.toFixed(2)}
                 </span>
               </div>
@@ -203,14 +203,14 @@ export default function InvestmentModal({
               </div>
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">Total Profit</span>
-                <span className="font-black text-primary">
+                <span className="font-black text-emerald-400">
                   +${totalProfit.toFixed(2)}
                 </span>
               </div>
               <div className="h-px bg-border my-2" />
               <div className="flex justify-between text-base">
                 <span className="font-black">Total Return</span>
-                <span className="font-black text-primary">
+                <span className="font-black text-emerald-400">
                   ${totalReturn.toFixed(2)}
                 </span>
               </div>
@@ -218,11 +218,11 @@ export default function InvestmentModal({
           </div>
 
           {/* Plan Details */}
-          <div className="bg-foreground text-background rounded-2xl p-4 space-y-2">
+          <div className="bg-emerald-950 text-emerald-50 rounded-2xl p-4 space-y-2">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4" />
               <span className="text-[10px] font-black uppercase tracking-widest">
-                {plan.roiPerDay}% Daily ROI
+                {plan.roi}% Daily ROI
               </span>
             </div>
             <div className="flex items-center gap-2">
@@ -260,7 +260,7 @@ export default function InvestmentModal({
                 numericAmount > userBalance ||
                 numericAmount < plan.min
               }
-              className="py-3 px-4 bg-primary cursor-pointer text-primary-foreground rounded-xl text-[10px] font-black uppercase tracking-widest hover:opacity-90 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+              className="py-3 px-4 bg-gradient-to-r from-emerald-600 via-emerald-700 to-emerald-900 cursor-pointer text-emerald-50 rounded-xl text-[10px] font-black uppercase tracking-widest hover:opacity-90 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
             >
               {isProcessing ? (
                 <>

@@ -234,7 +234,7 @@ export default function RecentActivity({
               Once you deposit or invest, they will appear here
             </p>
             <Link
-              href="/user-dashboard/deposit"
+              href="/user-dashboard/FUND_ACCOUNT/deposit"
               className="inline-block bg-primary text-primary-foreground px-8 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all"
             >
               Get Started

@@ -16,9 +16,7 @@ import {
   ChevronDown,
   ChevronUp,
 } from "lucide-react";
-import UserHeader from "@/components/user-dashboard/UserHeader";
-import UserSidebar from "@/components/user-dashboard/UserSidebar";
-import UserNav from "@/components/user-dashboard/UserNav";
+
 
 // ─── Types ─────────────────────────────────────────────────────────────────────
 
@@ -197,7 +195,7 @@ const SkeletonCard = () => (
 // ─── Main Page ─────────────────────────────────────────────────────────────────
 
 const NotificationsPage = () => {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   const [activeTab, setActiveTab] = useState<"all" | "unread">("all");
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [loading, setLoading] = useState(true);
@@ -431,13 +429,7 @@ const NotificationsPage = () => {
   }, {} as Record<string, number>);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-background font-sans">
-      <UserSidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
-
-      <div className="flex-1 flex flex-col overflow-hidden text-foreground">
-        <UserHeader sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
-
-        <main className="flex-1 overflow-y-auto pb-25 p-4 md:p-6 lg:p-8">
+    <div className="w-full pt-4 md:pt-6 lg:pt-8">
           <div className="max-w-7xl mx-auto space-y-6">
 
             {/* ── Page Header ── */}
@@ -557,10 +549,7 @@ const NotificationsPage = () => {
               </div>
             )}
           </div>
-        </main>
-      </div>
 
-      <UserNav />
     </div>
   );
 };

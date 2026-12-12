@@ -2,9 +2,7 @@
 
 import React, { useState, useMemo, useEffect } from "react";
 import { ChevronLeft, Trophy, ChevronRight, Users, Wallet, DollarSign, BriefcaseBusiness } from "lucide-react";
-import UserHeader from "@/components/user-dashboard/UserHeader";
-import UserSidebar from "@/components/user-dashboard/UserSidebar";
-import UserNav from "@/components/user-dashboard/UserNav";
+
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import LeaderboardSkeleton from "@/components/LoadingSkeleton/LeaderboardSkeleton";
 
@@ -233,7 +231,7 @@ function PodiumCard({ player }: { player: TopThreeUser }) {
 // ─── Main Component ───────────────────────────────────────────────────────────
 
 export default function LeaderboardPage() {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   const [slideIdx, setSlideIdx] = useState(1);
   const [animKey, setAnimKey] = useState(0);
   const [slideDir, setSlideDir] = useState<"left" | "right">("left");
@@ -307,13 +305,7 @@ export default function LeaderboardPage() {
         .slide-enter-right { animation: slideInFromLeft  0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
       `}</style>
 
-      <div className="flex h-screen overflow-hidden bg-background">
-        <UserSidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
-
-        <div className="flex-1 flex flex-col overflow-hidden text-foreground">
-          <UserHeader sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
-
-          <main className="flex-1 overflow-y-auto pb-25 p-4 md:p-8">
+      <div className="w-full pt-4 md:pt-8">
             {/* Subtle background grid */}
             <div
               className="pointer-events-none fixed inset-0 z-0 opacity-[0.025]"
@@ -688,10 +680,7 @@ export default function LeaderboardPage() {
                 </div>
               )}
             </div>
-          </main>
-        </div>
 
-        <UserNav />
       </div>
     </>
   );

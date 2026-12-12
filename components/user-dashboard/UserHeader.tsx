@@ -6,11 +6,8 @@ import {
   X,
   Bell,
   CheckCircle,
-  Circle,
   LogOut,
   Plus,
-  Settings,
-  Loader2,         
   Trash2,
   Trash,
   Sun,
@@ -25,6 +22,35 @@ import { useTheme } from "../custom-theme-provider";
 import { useMounted } from "@/hooks/useMounted";
 import CurrencyDropdown from "./CurrencyDropdown";
 import { useCurrency } from "@/contexts/CurrencyContext";
+
+// ─── DESIGN TOKENS (near-black + dark-green glow from the top edge) ──────────
+// Header bar: near-black in dark mode, faint green glow fading from the top
+const HEADER_SURFACE =
+  "bg-background/80 border-border " +
+  "dark:bg-[#070908]/95 dark:border-white/[0.07] " +
+  "dark:bg-[linear-gradient(180deg,rgba(16,185,129,0.08)_0%,rgba(0,0,0,0)_100%)]";
+
+// Dropdown card: black with a green-tinted top edge and soft fade
+const CARD =
+  "bg-card border border-border " +
+  "dark:bg-[#070908] dark:border-white/[0.07] dark:border-t-emerald-400/25 " +
+  "dark:bg-[linear-gradient(180deg,rgba(16,185,129,0.11)_0%,rgba(16,185,129,0.03)_30%,rgba(0,0,0,0)_60%)]";
+
+// Mint accent text (like "View all", "5 days remaining")
+const ACCENT = "text-emerald-600 dark:text-emerald-300";
+
+// Divider lines
+const DIVIDER = "border-border dark:border-white/[0.07]";
+
+// Active row: dark green fill, thin mint border
+const ROW_ACTIVE =
+  "border border-emerald-500/30 bg-emerald-900/10 " +
+  "dark:border-emerald-400/30 dark:bg-[#0d3b2e]";
+
+// Icon buttons in the header (theme, bell, menu)
+const ICON_BTN =
+  "p-2 rounded-full cursor-pointer transition-colors text-foreground " +
+  "hover:bg-emerald-500/10 dark:hover:bg-white/[0.06] hover:text-emerald-600 dark:hover:text-emerald-300";
 
 interface HeaderProps {
   sidebarOpen: boolean;
@@ -54,7 +80,7 @@ export default function UserHeader({
   setSidebarOpen,
 }: HeaderProps) {
   const { currency, exchangeRate } = useCurrency();
-  
+
   // Fetch user data from backend
   const [user, setUser] = useState<UserData>({
     name: "Loading...",
@@ -66,8 +92,6 @@ export default function UserHeader({
   // Notification count replaces cart item count
   const [notificationCount, setNotificationCount] = useState(0);
   const [notificationLoading, setNotificationLoading] = useState(true);
-  const [accountBalance, setAccountBalance] = useState(0);
-  const [balanceLoading, setBalanceLoading] = useState(true);
 
   // Dropdown state
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -414,9 +438,6 @@ export default function UserHeader({
 
           // Fetch notification count
           await fetchNotificationCount(userData.id);
-
-          // Fetch account balance
-          await fetchAccountBalance();
         } else {
           console.error("Failed to fetch user data:", data.error);
           // Keep default values if fetch fails
@@ -427,20 +448,6 @@ export default function UserHeader({
       } finally {
         setIsLoading(false);
         setNotificationLoading(false);
-        setBalanceLoading(false);
-      }
-    };
-
-    const fetchAccountBalance = async () => {
-      try {
-        const response = await fetch("/api/user-dashboard/financial-data");
-        const data = await response.json();
-
-        if (data.success) {
-          setAccountBalance(data.financialData.accountBalance);
-        }
-      } catch (error) {
-        console.error("Error fetching account balance:", error);
       }
     };
 
@@ -553,10 +560,12 @@ export default function UserHeader({
 
   return (
     <>
-      <header className="h-15 lg:h-15 border-b border-border flex items-center justify-between gap-4 px-4 sm:px-10 bg-background/80 backdrop-blur-md sticky top-0 z-50">
+      <header
+        className={`h-15 lg:h-15 border-b flex items-center justify-between gap-4 px-4 sm:px-10 backdrop-blur-md sticky top-0 z-50 ${HEADER_SURFACE}`}
+      >
         <div className="flex items-center gap-3 flex-shrink-0">
           <button
-            className="lg:hidden p-2 rounded-xl hover:bg-secondary transition-colors"
+            className={`lg:hidden ${ICON_BTN}`}
             onClick={() => setSidebarOpen(!sidebarOpen)}
           >
             {sidebarOpen ? (
@@ -567,20 +576,20 @@ export default function UserHeader({
           </button>
 
           <div className="space-y-0.5">
-            <p className="text-[8px] md:text-xs text-muted-foreground font-medium uppercase tracking-widest hidden xs:block">
-              Member Experience
+            <p className="text-[10px] md:text-sm text-muted-foreground font-semibold hidden xs:block">
+              Member <span className={ACCENT}>Experience</span>
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 sm-gap-4">
+        <div className="flex items-center gap-2 sm:gap-4">
           {/* Currency Dropdown */}
           {/* <CurrencyDropdown /> */}
 
           {/* Theme toggle — icon only, white on dark / black on light */}
           <button
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            className="p-2 rounded-xl cursor-pointer hover:bg-secondary transition-colors"
+            className={ICON_BTN}
             title="Toggle theme"
           >
             {mounted &&
@@ -594,54 +603,37 @@ export default function UserHeader({
           {/* Notification Bell replaced the Cart Icon */}
           <Link
             href="/user-dashboard/notifications"
-            className="p-2 hover:bg-secondary rounded-full relative cursor-pointer"
+            className={`relative ${ICON_BTN}`}
           >
             <Bell className="h-5 w-5" />
 
             {!notificationLoading && notificationCount > 0 && (
-              <span className="absolute top-0 right-0 bg-red-500 text-white text-[9px] font-black rounded-full min-w-[16px] h-4 px-1 flex items-center justify-center border-2 border-background leading-none">
+              <span className="absolute top-0 right-0 bg-[#0d3b2e] text-emerald-200 text-[9px] font-bold rounded-full min-w-[16px] h-4 px-1 flex items-center justify-center border border-emerald-400/40 leading-none">
                 {notificationCount > 9 ? "9+" : notificationCount}
               </span>
             )}
           </Link>
 
-          {/* Account Balance - Desktop Only */}
-          <div className="hidden lg:flex items-center gap-2 px-3 py-2 bg-primary/10 border border-primary/20 rounded-lg">
-            <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">
-              Bal:
-            </span>
-            <span className="text-xs font-black text-primary">
-              {balanceLoading ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
-                `$${accountBalance.toLocaleString(undefined, {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2,
-                })}`
-              )}
-            </span>
-          </div>
-
           {/* User Profile Dropdown */}
           <div className="relative" ref={dropdownRef}>
             <button
               onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-              className="flex items-center gap-3 pl-4 border-l border-border transition-colors cursor-pointer"
+              className={`flex items-center gap-3 pl-4 border-l transition-colors cursor-pointer ${DIVIDER}`}
             >
               <div className="text-right hidden lg:block">
-                <p className="text-xs font-black uppercase tracking-tight leading-none text-foreground">
+                <p className="text-sm font-semibold leading-none text-foreground">
                   {isLoading ? "Loading..." : user.name}
                 </p>
-                <p className="text-[9px] text-muted-foreground font-bold uppercase tracking-tighter mt-1">
+                <p className="text-[11px] text-muted-foreground mt-1">
                   {isLoading ? "" : user.email}
                 </p>
               </div>
-              <Avatar className="h-10 w-10 border-2 border-foreground/20 rounded-xl p-0.5">
+              <Avatar className="h-10 w-10 border-2 border-emerald-500/40 rounded-full p-0.5">
                 <AvatarImage
                   src={user.profileImage || defaultProfileImage}
-                  className="rounded-lg object-cover"
+                  className="rounded-full object-cover"
                 />
-                <AvatarFallback className="rounded-lg font-bold">
+                <AvatarFallback className="rounded-full font-bold bg-[#0d3b2e] text-emerald-100">
                   {isLoading ? "" : user.name.charAt(0) || "U"}
                 </AvatarFallback>
               </Avatar>
@@ -649,15 +641,17 @@ export default function UserHeader({
 
             {/* Dropdown Menu */}
             {isDropdownOpen && (
-              <div className="absolute right-0 top-full w-[260px] sm:w-80 overflow-hidden rounded-xl lg:rounded-2xl border border-border bg-background p-2 shadow-xl z-50">
+              <div
+                className={`absolute right-0 top-full mt-2 w-[260px] sm:w-80 overflow-hidden rounded-3xl p-2 z-50 ${CARD}`}
+              >
                 {/* User Profiles Section */}
                 <div className="p-2">
                   <div className="mb-2 py-1">
-                    <h3 className="text-[12px] font-black uppercase tracking-tighter leading-none text-muted-foreground">
+                    <h3 className="text-sm font-bold leading-none text-foreground">
                       User Profiles
                     </h3>
 
-                    <p className="mt-1 text-[9px] font-medium uppercase tracking-tighter text-muted-foreground leading-none">
+                    <p className="mt-1.5 text-[11px] text-muted-foreground leading-none">
                       Switch between your connected accounts
                     </p>
                   </div>
@@ -668,20 +662,20 @@ export default function UserHeader({
                       <>
                         {/* Loading Skeleton */}
                         <div className="flex items-center gap-3 p-3">
-                          <div className="h-10 w-10 rounded-lg bg-secondary animate-pulse"></div>
+                          <div className="h-10 w-10 rounded-full bg-muted dark:bg-white/[0.06] animate-pulse"></div>
 
                           <div className="flex-1 space-y-1">
-                            <div className="h-3 w-3/4 rounded bg-secondary animate-pulse"></div>
-                            <div className="h-2 w-1/2 rounded bg-secondary animate-pulse"></div>
+                            <div className="h-3 w-3/4 rounded bg-muted dark:bg-white/[0.06] animate-pulse"></div>
+                            <div className="h-2 w-1/2 rounded bg-muted dark:bg-white/[0.06] animate-pulse"></div>
                           </div>
                         </div>
 
                         <div className="flex items-center gap-3 p-3">
-                          <div className="h-10 w-10 rounded-lg bg-secondary animate-pulse"></div>
+                          <div className="h-10 w-10 rounded-full bg-muted dark:bg-white/[0.06] animate-pulse"></div>
 
                           <div className="flex-1 space-y-1">
-                            <div className="h-3 w-2/3 rounded bg-secondary animate-pulse"></div>
-                            <div className="h-2 w-1/3 rounded bg-secondary animate-pulse"></div>
+                            <div className="h-3 w-2/3 rounded bg-muted dark:bg-white/[0.06] animate-pulse"></div>
+                            <div className="h-2 w-1/3 rounded bg-muted dark:bg-white/[0.06] animate-pulse"></div>
                           </div>
                         </div>
                       </>
@@ -692,20 +686,20 @@ export default function UserHeader({
                           onClick={() =>
                             !account.isActive && handleSwitchAccount(account.id)
                           }
-                          className={`flex items-center gap-3 rounded-lg px-3 py-2 transition-all ${
+                          className={`flex items-center gap-3 rounded-2xl px-3 py-2 transition-all ${
                             account.isActive
-                              ? "border border-primary/20 bg-primary/10"
-                              : "cursor-pointer hover:bg-secondary"
+                              ? ROW_ACTIVE
+                              : "border border-transparent cursor-pointer hover:bg-emerald-500/[0.06] dark:hover:bg-white/[0.04]"
                           }`}
                         >
                           {/* Avatar */}
-                          <Avatar className="h-10 w-10 rounded-lg shrink-0">
+                          <Avatar className="h-10 w-10 rounded-full shrink-0 border-2 border-emerald-500/40">
                             <AvatarImage
                               src={account.profileImage || defaultProfileImage}
-                              className="rounded-lg object-cover"
+                              className="rounded-full object-cover"
                             />
 
-                            <AvatarFallback className="rounded-lg text-sm font-bold">
+                            <AvatarFallback className="rounded-full text-sm font-bold bg-[#0d3b2e] text-emerald-100">
                               {(account.fullName || account.username || "U")
                                 .charAt(0)
                                 .toUpperCase()}
@@ -716,13 +710,13 @@ export default function UserHeader({
                           <div className="flex flex-1 items-center justify-between min-w-0">
                             {/* Name + Username */}
                             <div className="flex flex-col justify-center leading-[1] gap-[5px] min-w-0">
-                              <span className="truncate text-[10px] font-black uppercase tracking-tight text-foreground">
+                              <span className="truncate text-xs font-semibold text-foreground">
                                 {account.fullName ||
                                   account.username ||
                                   "Unknown User"}
                               </span>
 
-                              <span className="truncate text-[9px] font-bold uppercase tracking-tighter text-muted-foreground">
+                              <span className="truncate text-[11px] text-muted-foreground">
                                 @
                                 {account.email ||
                                   (account.username
@@ -734,29 +728,23 @@ export default function UserHeader({
                             {/* Status Icon + Remove Button */}
                             <div className="flex items-center gap-2 shrink-0">
                               {account.isActive ? (
-                                <CheckCircle className="h-4 w-4 text-green-500" />
+                                <CheckCircle className={`h-4 w-4 ${ACCENT}`} />
                               ) : (
-                                <>
-                                  {/* {accountNotifications[account.id] > 0 && (
-                      <Circle className="h-2.5 w-2.5 fill-blue-500 text-blue-500" />
-                    )} */}
-
-                                  <button
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      handleRemoveAccount(
-                                        account.id,
-                                        account.fullName ||
-                                          account.username ||
-                                          "Unknown User",
-                                      );
-                                    }}
-                                    className="p-1 hover:bg-red-50 cursor-pointer rounded transition-colors group"
-                                    title="Remove account"
-                                  >
-                                    <Trash2 className="h-3 w-3 text-red-500 opacity-60 group-hover:opacity-100 transition-opacity" />
-                                  </button>
-                                </>
+                                <button
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleRemoveAccount(
+                                      account.id,
+                                      account.fullName ||
+                                        account.username ||
+                                        "Unknown User",
+                                    );
+                                  }}
+                                  className="p-1 hover:bg-red-500/10 cursor-pointer rounded-full transition-colors group"
+                                  title="Remove account"
+                                >
+                                  <Trash2 className="h-3 w-3 text-red-500 opacity-60 group-hover:opacity-100 transition-opacity" />
+                                </button>
                               )}
                             </div>
                           </div>
@@ -767,7 +755,7 @@ export default function UserHeader({
                 </div>
 
                 {/* Divider */}
-                <div className="border-t border-border" />
+                <div className={`border-t ${DIVIDER}`} />
 
                 {/* Account Management Section */}
                 <div className="p-2">
@@ -778,11 +766,11 @@ export default function UserHeader({
                         setIsModalOpen(true);
                         setIsDropdownOpen(false);
                       }}
-                      className="flex w-full items-center gap-3 rounded-lg p-3 text-left transition-colors hover:bg-secondary cursor-pointer"
+                      className="group flex w-full items-center gap-3 rounded-2xl p-3 text-left transition-colors hover:bg-emerald-500/[0.06] dark:hover:bg-white/[0.04] cursor-pointer"
                     >
-                      <Plus className="h-4 w-4 shrink-0" />
+                      <Plus className={`h-4 w-4 shrink-0 ${ACCENT}`} />
 
-                      <span className="text-[11px] font-black uppercase tracking-tight leading-none text-foreground">
+                      <span className="text-xs font-semibold leading-none text-foreground">
                         Add an existing account
                       </span>
                     </button>
@@ -792,11 +780,11 @@ export default function UserHeader({
                       onClick={() => {
                         handleClearAccounts();
                       }}
-                      className="flex w-full items-center gap-3 rounded-lg p-3 text-left transition-colors hover:bg-red-50 cursor-pointer group"
+                      className="flex w-full items-center gap-3 rounded-2xl p-3 text-left transition-colors hover:bg-red-500/10 cursor-pointer group"
                     >
                       <Trash className="h-4 w-4 shrink-0 text-red-500 group-hover:text-red-600" />
 
-                      <span className="text-[11px] font-black uppercase tracking-tight leading-none text-red-500 group-hover:text-red-600">
+                      <span className="text-xs font-semibold leading-none text-red-500 group-hover:text-red-600">
                         Clear existing accounts
                       </span>
                     </button>
@@ -806,11 +794,11 @@ export default function UserHeader({
                       onClick={() => {
                         window.location.href = "/auth-page/login";
                       }}
-                      className="flex w-full items-center gap-3 rounded-lg p-3 text-left transition-colors hover:bg-secondary cursor-pointer"
+                      className="flex w-full items-center gap-3 rounded-2xl p-3 text-left transition-colors hover:bg-red-500/10 cursor-pointer"
                     >
                       <LogOut className="h-4 w-4 shrink-0 text-red-500" />
 
-                      <span className="text-[11px] font-black uppercase tracking-tight leading-none text-red-500">
+                      <span className="text-xs font-semibold leading-none text-red-500">
                         Log out @{isLoading ? "" : user.email.split("@")[0]}
                       </span>
                     </button>

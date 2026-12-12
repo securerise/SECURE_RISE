@@ -26,6 +26,8 @@ export interface User {
   email: string;
   password: string;
   accountBalance: number;
+  demoTradingBalance: number;
+  liveTradingBalance: number;
   welcomeBonus: number;
   totalProfits: number;
   totalWithdrawal: number;
@@ -55,6 +57,8 @@ export const createDefaultUser = (userData: {
     email: userData.email,
     password: userData.password,
     accountBalance: 20, // Welcome bonus
+    demoTradingBalance: 10000,
+    liveTradingBalance: 0,
     welcomeBonus: 20,
     totalProfits: 0,
     totalWithdrawal: 0,

@@ -27,9 +27,6 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { getGreeting } from "@/lib/utils";
-import UserHeader from "@/components/user-dashboard/UserHeader";
-import UserSidebar from "@/components/user-dashboard/UserSidebar";
-import UserNav from "@/components/user-dashboard/UserNav";
 import RecentActivity from "@/components/user-dashboard/RecentActivity";
 import PortfolioValue from "@/components/user-dashboard/PortfolioValue";
 import LiveMarkets from "@/components/user-dashboard/LiveMarkets";
@@ -51,7 +48,6 @@ const formatNumber = (num: number): string => {
 
 export default function UserOverviewPage() {
   const { currency, exchangeRate, loading: currencyLoading } = useCurrency();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [totalDeposit, setTotalDeposit] = useState(0);
 
@@ -573,12 +569,7 @@ export default function UserOverviewPage() {
   }, []);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-background">
-      <UserSidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
-      <div className="flex-1 flex flex-col overflow-hidden text-foreground">
-        <UserHeader sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
-        <main className="flex-1 overflow-y-auto pb-25 p-4 md:p-8">
-          <div className="max-w-7xl mx-auto space-y-10">
+    <div className="max-w-7xl mx-auto space-y-10 pt-4 md:pt-8">
 
             {/* Welcome & Investment Snapshot */}
             <section className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
@@ -706,7 +697,7 @@ export default function UserOverviewPage() {
                     </p>
                     <div className="grid grid-cols-2 gap-2 mt-4">
                       <Link
-                        href="/user-dashboard/redeem-xp"
+                        href="/user-dashboard/FREE_USD/redeem-xp"
                         className="bg-[#229ED9] text-white text-center py-2.5 rounded-lg text-[9px] font-black uppercase tracking-widest hover:opacity-90"
                       >
                         Redeem XP
@@ -764,12 +755,6 @@ export default function UserOverviewPage() {
               marketLoading={marketLoading}
               formattedTime={formattedTime}
             />
-          </div>
-        </main>
-      </div>
-
-      {/* Mobile Bottom Nav */}
-      <UserNav />
     </div>
   );
 }

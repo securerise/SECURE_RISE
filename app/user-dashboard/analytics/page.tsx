@@ -17,9 +17,7 @@ import {
   Gift,
 } from "lucide-react";
 import { useTheme } from "next-themes"; // Assuming you use next-themes
-import UserHeader from "@/components/user-dashboard/UserHeader";
-import UserSidebar from "@/components/user-dashboard/UserSidebar";
-import UserNav from "@/components/user-dashboard/UserNav";
+
 
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -219,7 +217,7 @@ function BarCol({
 // ─── main page ────────────────────────────────────────────────────────────────
 export default function UserAnalyticsPage() {
   const { theme } = useTheme();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   const [timeRange, setTimeRange] = useState("5m");
   const [refreshing, setRefreshing] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -472,18 +470,11 @@ export default function UserAnalyticsPage() {
   const sparkData = profitHistory.slice(0, 7).map((profit: any) => profit.amount || 0);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-background text-foreground">
-      <UserSidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
-
-      <div className="flex-1 flex flex-col overflow-hidden relative">
-        {/* Ambient glows (opacity reduced for light mode) */}
-        <div className="pointer-events-none absolute top-[-15%] left-[10%] w-[45%] h-[45%] rounded-full bg-blue-500/10 dark:bg-blue-700/8 blur-[140px]" />
-        <div className="pointer-events-none absolute bottom-[-10%] right-[5%] w-[30%] h-[40%] rounded-full bg-emerald-500/10 dark:bg-emerald-600/6 blur-[130px]" />
-
-        <UserHeader sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
-
-        <main className="flex-1 overflow-y-auto p-4 md:p-8 relative z-10 pb-25">
-          <div className="max-w-7xl mx-auto space-y-6">
+    <div className="relative w-full pt-4 md:pt-8">
+      {/* Ambient glows (opacity reduced for light mode) */}
+      <div className="pointer-events-none absolute top-[-15%] left-[10%] w-[45%] h-[45%] rounded-full bg-blue-500/10 dark:bg-blue-700/8 blur-[140px]" />
+      <div className="pointer-events-none absolute bottom-[-10%] right-[5%] w-[30%] h-[40%] rounded-full bg-emerald-500/10 dark:bg-emerald-600/6 blur-[130px]" />
+          <div className="relative max-w-7xl mx-auto space-y-6">
 
             {/* ── PAGE HEADER ───────────────────────────────────────────── */}
             <header className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-border pb-6">
@@ -779,10 +770,7 @@ export default function UserAnalyticsPage() {
             </div>
 
           </div>
-        </main>
-      </div>
 
-      <UserNav />
     </div>
   );
 }

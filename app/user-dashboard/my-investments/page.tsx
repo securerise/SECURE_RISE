@@ -19,13 +19,48 @@ import {
   X,
 } from "lucide-react";
 import { toast } from "sonner";
-import UserHeader from "@/components/user-dashboard/UserHeader";
-import UserSidebar from "@/components/user-dashboard/UserSidebar";
-import UserNav from "@/components/user-dashboard/UserNav";
-import TradingView from "@/components/landing-page/trading-view-slide";
+
 import { InvestmentSlidePanel } from "@/components/user-dashboard/InvestmentSlidePanel";
 
 import Link from "next/link";
+
+// ─── Design tokens (same as Profile & Settings page) ─────────────────────────
+const CARD =
+  "relative overflow-hidden rounded-3xl border border-border bg-card " +
+  "dark:bg-[#070908] dark:border-white/[0.07] dark:border-t-emerald-400/25 " +
+  "dark:bg-[linear-gradient(180deg,rgba(16,185,129,0.11)_0%,rgba(16,185,129,0.03)_30%,rgba(0,0,0,0)_60%)]";
+
+const TILE =
+  "rounded-2xl border border-border bg-muted/30 " +
+  "dark:border-white/[0.08] dark:bg-[#0b0d0c] " +
+  "dark:bg-[linear-gradient(180deg,rgba(16,185,129,0.06)_0%,rgba(0,0,0,0)_55%)]";
+
+const ACCENT = "text-emerald-600 dark:text-emerald-300";
+
+const GREEN_TILE =
+  "bg-emerald-900/10 dark:bg-[#0d3b2e] border border-emerald-500/20 dark:border-emerald-400/20";
+
+const PRIMARY_BTN =
+  "group flex cursor-pointer items-center justify-center gap-2 rounded-full " +
+  "border border-emerald-400/30 bg-[#0d3b2e] text-emerald-100 font-bold text-sm " +
+  "transition-all duration-300 hover:bg-[#11503d] hover:border-emerald-400/50 " +
+  "active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed";
+
+const SECONDARY_BTN =
+  "flex items-center justify-center gap-2 rounded-full border border-border bg-muted/40 " +
+  "text-foreground font-semibold text-sm cursor-pointer transition-all " +
+  "dark:border-white/15 dark:bg-white/[0.04] hover:bg-muted dark:hover:bg-white/[0.08] " +
+  "disabled:opacity-50 disabled:cursor-not-allowed";
+
+const DANGER_BTN =
+  "flex items-center justify-center gap-2 rounded-full bg-destructive text-white " +
+  "font-bold text-sm cursor-pointer transition-all hover:bg-destructive/90 " +
+  "disabled:opacity-50 disabled:cursor-not-allowed";
+
+const CARD_TITLE =
+  "text-base font-bold tracking-tight flex items-center gap-2 text-foreground";
+
+const LABEL = "text-xs font-semibold text-muted-foreground";
 
 // ─── Image Constants ───────────────────────────────────────────────────────
 const IMAGES = [
@@ -95,7 +130,7 @@ function InvestmentCard({ inv, index, onDelete, onRefresh }: { inv: Investment; 
   };
 
   const statusColors = {
-    active: "bg-green-500",
+    active: "bg-emerald-400",
     completed: "bg-blue-500",
     expired: "bg-red-500",
   };
@@ -152,7 +187,7 @@ function InvestmentCard({ inv, index, onDelete, onRefresh }: { inv: Investment; 
   };
 
   return (
-    <div className="bg-card border border-border rounded-2xl overflow-hidden flex flex-col hover:shadow-2xl hover:border-primary/30 transition-all duration-500 group">
+    <div className={`${CARD} flex flex-col hover:border-emerald-400/30 transition-all duration-500 group`}>
       {/* Header */}
       <div
         className="px-4 py-10 lg:px-5 lg:py-5 text-background flex justify-between items-center relative overflow-hidden"
@@ -163,27 +198,26 @@ function InvestmentCard({ inv, index, onDelete, onRefresh }: { inv: Investment; 
           backgroundRepeat: 'no-repeat'
         }}
       >
-        {/* Dark overlay for better text visibility */}
-        <div className="absolute inset-0 bg-black/40" />
-        <div className="absolute top-0 right-0 w-40 h-40 bg-white/5 -rotate-45 translate-x-16 -translate-y-16" />
+        {/* Dark overlay for better text visibility, fading into the card */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/45 to-black/65" />
         <div className="relative z-10">
           <div className="flex items-center gap-2 mb-1">
             <span
               className={`w-2 h-2 rounded-full animate-pulse ${statusColors[inv.status]}`}
             />
-            <p className="text-[10px] font-black text-white uppercase tracking-[0.2em] opacity-70">
+            <p className="text-xs font-semibold text-white/80 capitalize">
               {inv.status}
             </p>
           </div>
-          <h3 className="text-xl md:text-2xl font-black text-white uppercase tracking-tighter leading-none">
+          <h3 className="text-xl md:text-2xl font-extrabold text-white tracking-tight leading-none">
             {inv.planName}
           </h3>
         </div>
         <div className="text-right relative z-10">
-          <p className="text-[10px] font-black text-white uppercase opacity-60 mb-1">
+          <p className="text-[11px] font-medium text-white/70 mb-1">
             Yield Rate
           </p>
-          <div className="bg-primary text-primary-foreground px-3 py-1 rounded-lg text-xs font-black ">
+          <div className="bg-[#0d3b2e] border border-emerald-400/40 text-emerald-100 px-3 py-1 rounded-full text-xs font-bold">
             {inv.roiRate}% ROI
           </div>
         </div>
@@ -191,28 +225,28 @@ function InvestmentCard({ inv, index, onDelete, onRefresh }: { inv: Investment; 
 
       <div className="p-4 md:p-6 space-y-5">
         {/* Core Stats Grid */}
-        <div className="grid grid-cols-3 gap-4">
+        <div className={`grid grid-cols-3 gap-4 ${TILE} p-4`}>
           <div className="space-y-1">
-            <span className="text-[9px] font-black text-muted-foreground uppercase tracking-widest block">
+            <span className={`${LABEL} block`}>
               Principal
             </span>
-            <p className="text-lg font-black text-blue-500 tracking-tighter text-indigo-500">
+            <p className="text-lg font-bold tracking-tight text-foreground">
               ${inv.investmentAmount.toLocaleString()}
             </p>
           </div>
-          <div className="space-y-1 border-x border-border px-4">
-            <span className="text-[9px] font-black text-muted-foreground uppercase tracking-widest block">
+          <div className="space-y-1 border-x border-border dark:border-white/[0.07] px-4">
+            <span className={`${LABEL} block`}>
               Profit
             </span>
-            <p className="text-lg font-black tracking-tighter text-green-500">
+            <p className={`text-lg font-bold tracking-tight ${ACCENT}`}>
               ${inv.profitEarned.toLocaleString()}
             </p>
           </div>
           <div className="space-y-1 text-right">
-            <span className="text-[9px] font-black text-muted-foreground uppercase tracking-widest block">
+            <span className={`${LABEL} block`}>
               Timeline
             </span>
-            <p className="text-lg font-black tracking-tighter text-amber-500">
+            <p className="text-lg font-bold tracking-tight text-foreground">
               {inv.daysPassed}/{inv.durationDays}d
             </p>
           </div>
@@ -221,16 +255,16 @@ function InvestmentCard({ inv, index, onDelete, onRefresh }: { inv: Investment; 
         {/* Progress Bar */}
         <div className="space-y-2">
           <div className="flex justify-between items-end">
-            <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+            <span className={LABEL}>
               Maturity Progress
             </span>
-            <span className="text-xs font-black ">
+            <span className={`text-xs font-bold ${ACCENT}`}>
               {Math.round(inv.completionPercentage)}%
             </span>
           </div>
-          <div className="h-2 w-full bg-muted rounded-full overflow-hidden border border-border">
+          <div className="h-2 w-full bg-muted dark:bg-white/[0.06] rounded-full overflow-hidden border border-border dark:border-white/[0.07]">
             <div
-              className="h-full bg-foreground rounded-full transition-all duration-1000"
+              className="h-full bg-gradient-to-r from-emerald-600 to-emerald-300 rounded-full transition-all duration-1000"
               style={{ width: `${inv.completionPercentage}%` }}
             />
           </div>
@@ -241,22 +275,22 @@ function InvestmentCard({ inv, index, onDelete, onRefresh }: { inv: Investment; 
         <div className="flex gap-2">
           <button
             onClick={() => setShowDetailsModal(true)}
-            className="cursor-pointer flex-1 bg-muted hover:bg-muted/80 text-foreground py-3 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2"
+            className={`${SECONDARY_BTN} flex-1 py-3`}
           >
             View ROI History
           </button>
           <Link
-  href="/user-dashboard/invest"
-  className="cursor-pointer bg-primary text-primary-foreground hover:opacity-90 rounded-lg transition-all flex items-center justify-center gap-2 h-10 w-10 sm:h-auto sm:w-auto sm:px-4 py-3"
->
-  <PlusCircle className="w-4 h-4 shrink-0" />
-  <span className="hidden sm:inline text-[10px] font-black uppercase tracking-widest">
-    Reinvest
-  </span>
-</Link>
+            href="/user-dashboard/invest"
+            className={`${PRIMARY_BTN} h-10 w-10 sm:h-auto sm:w-auto sm:px-5 py-3`}
+          >
+            <PlusCircle className="w-4 h-4 shrink-0" />
+            <span className="hidden sm:inline">
+              Reinvest
+            </span>
+          </Link>
           <button
             onClick={() => setShowDeleteModal(true)}
-            className="cursor-pointer px-3 bg-[#229ED9] text-white py-3 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2"
+            className={`${SECONDARY_BTN} w-10 h-10 sm:h-auto sm:w-auto sm:px-3 py-3 hover:text-destructive`}
             title="Delete investment"
           >
             <EllipsisVertical className="w-4 h-4" />
@@ -266,14 +300,14 @@ function InvestmentCard({ inv, index, onDelete, onRefresh }: { inv: Investment; 
 
       {/* Profit Distribution Log Modal */}
       {showDetailsModal && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-500 p-4">
-          <div className="bg-card border border-border rounded-2xl p-6 max-w-2xl w-full shadow-2xl max-h-[80vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-500 p-4">
+          <div className={`${CARD} p-6 max-w-2xl w-full shadow-2xl max-h-[80vh] overflow-y-auto`}>
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
-                <div className="hidden lg:block p-2 bg-blue-500/10 rounded-lg">
-                  <History className="w-5 h-5 text-blue-500" />
+                <div className={`hidden lg:flex w-10 h-10 rounded-full items-center justify-center ${GREEN_TILE}`}>
+                  <History className={`w-5 h-5 ${ACCENT}`} />
                 </div>
-                <h3 className="text-lg font-black uppercase tracking-tighter">
+                <h3 className="text-lg font-bold tracking-tight text-foreground">
                   Profit Distribution Log
                 </h3>
               </div>
@@ -287,39 +321,39 @@ function InvestmentCard({ inv, index, onDelete, onRefresh }: { inv: Investment; 
 
             <div className="mb-4">
               <p className="text-sm text-muted-foreground">
-                <span className="font-semibold">{inv.planName}</span> - ${inv.investmentAmount.toLocaleString()}
+                <span className="font-semibold text-foreground">{inv.planName}</span> - ${inv.investmentAmount.toLocaleString()}
               </p>
             </div>
 
-            <div className="rounded-xl border border-border overflow-hidden bg-muted/20">
+            <div className={`${TILE} overflow-hidden`}>
               <table className="w-full text-left border-collapse">
-                <thead className="bg-muted/50 border-b border-border">
+                <thead className="bg-muted/40 dark:bg-white/[0.03] border-b border-border dark:border-white/[0.07]">
                   <tr>
-                    <th className="p-3 text-[9px] font-black uppercase tracking-widest text-muted-foreground">
+                    <th className="p-3 text-xs font-semibold text-muted-foreground">
                       Date
                     </th>
-                    <th className="p-3 text-[9px] font-black uppercase tracking-widest text-muted-foreground">
+                    <th className="p-3 text-xs font-semibold text-muted-foreground">
                       Rate
                     </th>
-                    <th className="p-3 text-[9px] font-black uppercase tracking-widest text-muted-foreground text-right">
+                    <th className="p-3 text-xs font-semibold text-muted-foreground text-right">
                       Amount
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border/50">
+                <tbody className="divide-y divide-border/50 dark:divide-white/[0.05]">
                   {inv.profitHistory.length > 0 ? (
                     inv.profitHistory.map((log, idx) => (
                       <tr
                         key={`${inv.id}-log-${idx}`}
-                        className="hover:bg-background/50 transition-colors"
+                        className="hover:bg-emerald-500/[0.04] transition-colors"
                       >
-                        <td className="p-3 text-[10px] font-medium text-foreground">
+                        <td className="p-3 text-xs font-medium text-foreground">
                           {log.date}
                         </td>
-                        <td className="p-3 text-[10px] font-black text-emerald-500">
+                        <td className={`p-3 text-xs font-bold ${ACCENT}`}>
                           +{log.rate}%
                         </td>
-                        <td className="p-3 text-[10px] font-black text-right text-cyan-500">
+                        <td className={`p-3 text-xs font-bold text-right ${ACCENT}`}>
                           +${log.amount.toFixed(2)}
                         </td>
                       </tr>
@@ -328,7 +362,7 @@ function InvestmentCard({ inv, index, onDelete, onRefresh }: { inv: Investment; 
                     <tr>
                       <td
                         colSpan={3}
-                        className="p-8 text-center text-[10px] font-black uppercase text-muted-foreground "
+                        className="p-8 text-center text-sm font-medium text-muted-foreground"
                       >
                         No transactions recorded yet
                       </td>
@@ -341,7 +375,7 @@ function InvestmentCard({ inv, index, onDelete, onRefresh }: { inv: Investment; 
             <div className="mt-6 flex justify-end">
               <button
                 onClick={() => setShowDetailsModal(false)}
-                className="px-6 py-3 bg-foreground text-background rounded-lg text-[10px] font-black uppercase tracking-widest hover:opacity-90 transition-all cursor-pointer"
+                className={`${PRIMARY_BTN} px-8 py-3`}
               >
                 Close
               </button>
@@ -352,17 +386,20 @@ function InvestmentCard({ inv, index, onDelete, onRefresh }: { inv: Investment; 
 
       {/* Delete Confirmation Modal */}
       {showDeleteModal && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-card border border-border rounded-2xl p-6 max-w-md w-full shadow-2xl">
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className={`${CARD} p-6 max-w-md w-full shadow-2xl`}>
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-2 bg-red-500/10 rounded-lg">
-                <Trash2 className="w-5 h-5 text-red-500" />
+              <div className="w-12 h-12 rounded-full bg-destructive/10 border border-destructive/20 flex items-center justify-center">
+                <Trash2 className="w-6 h-6 text-destructive" />
               </div>
-              <h3 className="text-lg font-black uppercase tracking-tighter">
-                Delete Investment
-              </h3>
+              <div>
+                <h3 className="text-lg font-bold tracking-tight text-foreground">
+                  Delete Investment
+                </h3>
+                <p className="text-sm text-muted-foreground">This action cannot be undone</p>
+              </div>
             </div>
-            
+
             <p className="text-sm text-muted-foreground mb-6">
               Are you sure you want to delete this investment? This action cannot be undone and will permanently remove all investment data including profit history.
             </p>
@@ -372,7 +409,7 @@ function InvestmentCard({ inv, index, onDelete, onRefresh }: { inv: Investment; 
                 <button
                   onClick={() => setShowDeleteModal(false)}
                   disabled={isDeleting}
-                  className="flex-1 bg-muted hover:bg-muted/80 text-foreground py-3 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all cursor-pointer"
+                  className={`${SECONDARY_BTN} flex-1 py-3`}
                 >
                   Cancel
                 </button>
@@ -380,7 +417,7 @@ function InvestmentCard({ inv, index, onDelete, onRefresh }: { inv: Investment; 
                   <button
                     onClick={handleResume}
                     disabled={isResuming || isDeleting}
-                    className="flex-1 bg-green-500 hover:bg-green-600 text-white py-3 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    className={`${PRIMARY_BTN} flex-1 py-3`}
                   >
                     {isResuming ? (
                       <>
@@ -395,7 +432,7 @@ function InvestmentCard({ inv, index, onDelete, onRefresh }: { inv: Investment; 
                 <button
                   onClick={handleDelete}
                   disabled={isDeleting}
-                  className="flex-1 bg-red-500 hover:bg-red-600 text-white py-3 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className={`${DANGER_BTN} flex-1 py-3`}
                 >
                   {isDeleting ? (
                     <>
@@ -415,14 +452,14 @@ function InvestmentCard({ inv, index, onDelete, onRefresh }: { inv: Investment; 
                 <button
                   onClick={() => setShowDeleteModal(false)}
                   disabled={isDeleting}
-                  className="flex-1 bg-muted hover:bg-muted/80 text-foreground py-3 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all cursor-pointer"
+                  className={`${SECONDARY_BTN} flex-1 py-3`}
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleDelete}
                   disabled={isDeleting}
-                  className="flex-1 bg-red-500 hover:bg-red-600 text-white py-3 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className={`${DANGER_BTN} flex-1 py-3`}
                 >
                   {isDeleting ? (
                     <>
@@ -448,7 +485,7 @@ function InvestmentCard({ inv, index, onDelete, onRefresh }: { inv: Investment; 
 // ─── Main Page ────────────────────────────────────────────────────────────────
 
 export default function MyInvestmentsPage() {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   const [activeTab, setActiveTab] = useState<InvestmentStatus | "all">("all");
   const [investments, setInvestments] = useState<Investment[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -492,28 +529,16 @@ export default function MyInvestmentsPage() {
       label: "Total Invested",
       value: `$${formatCompactNumber(investments.reduce((sum, inv) => sum + inv.investmentAmount, 0))}`,
       icon: Briefcase,
-      color: "text-blue-500",
-      iconBg: "bg-blue-500/10",
-      hoverBg: "group-hover:bg-blue-500/20",
-      hoverColor: "group-hover:text-blue-500",
     },
     {
       label: "Cumulative ROI",
       value: `$${formatCompactNumber(investments.reduce((sum, inv) => sum + inv.profitEarned, 0))}`,
       icon: TrendingUp,
-      color: "text-green-500",
-      iconBg: "bg-green-500/10",
-      hoverBg: "group-hover:bg-green-500/20",
-      hoverColor: "group-hover:text-green-500",
     },
     {
       label: "Active Nodes",
       value: investments.filter((i) => i.status === "active").length.toString(),
       icon: ShieldCheck,
-      color: "text-orange-500",
-      iconBg: "bg-orange-500/10",
-      hoverBg: "group-hover:bg-orange-500/20",
-      hoverColor: "group-hover:text-orange-500",
     },
     {
       label: "Completed",
@@ -521,147 +546,137 @@ export default function MyInvestmentsPage() {
         .filter((i) => i.status === "completed")
         .length.toString(),
       icon: ArrowUpRight,
-      color: "text-purple-500",
-      iconBg: "bg-purple-500/10",
-      hoverBg: "group-hover:bg-purple-500/20",
-      hoverColor: "group-hover:text-purple-500",
     },
   ];
 
   return (
-    <div className="flex h-screen overflow-hidden bg-background">
-      <UserSidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
-
-      <div className="flex-1 flex flex-col overflow-hidden">
-        <UserHeader sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
-
-        <main className="flex-1 overflow-y-auto pb-25 p-4 md:p-8">
-          <div className="max-w-7xl mx-auto space-y-8 lg:space-y-9">
-            {/* Page Header */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div>
-                <h1 className="text-2xl md:text-3xl font-black uppercase tracking-tighter ">
-                  Live Investments
-                </h1>
-                <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.3em] mt-1">
-                  Manage your high-yield assets
-                </p>
-              </div>
-
-        <div className="flex items-center gap-3">
-  {/* Tab Switcher */}
-  <div className="inline-flex flex-1 sm:flex-none bg-muted/50 p-1 rounded-xl border border-border">
-    {["all", "active", "completed"].map((tab) => (
-      <button
-        key={tab}
-        onClick={() => setActiveTab(tab as any)}
-        className={`cursor-pointer flex-1 sm:flex-none px-3 sm:px-5 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all text-center ${
-          activeTab === tab
-            ? "bg-foreground text-background shadow-md"
-            : "text-muted-foreground hover:text-foreground"
-        }`}
-      >
-        {tab}
-      </button>
-    ))}
-  </div>
-
-  {/* Toggle Button */}
-  <button
-    onClick={() => setShowSlidePanel(true)}
-    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-muted/50 transition-colors hover:bg-muted cursor-pointer"
-  >
-    <TextAlignJustify className="h-4 w-4" />
-  </button>
-</div>
+    <div className="w-full pt-4 mb-5 md:pt-10">
+      <div className="max-w-7xl mx-auto space-y-6">
+        {/* Page Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="flex-1">
+            <h1 className="text-2xl font-extrabold tracking-tight text-foreground">
+              Live Investments
+            </h1>
+            <div className="flex items-center gap-4 mt-1">
+              <p className="text-muted-foreground text-sm whitespace-nowrap">
+                Manage your high-yield assets
+              </p>
+              <div className="h-[1px] flex-1 bg-border dark:bg-white/[0.07]" />
             </div>
+          </div>
 
-            {/* Quick Stats */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              {stats.map((stat, i) => (
-                <div
-                  key={i}
-                  className={`bg-card border border-border px-5 py-3 cursor-pointer rounded-2xl hover:border-primary/50 transition-colors group ${stat.hoverBg} ${stat.hoverColor}`}
+          <div className="flex items-center gap-3">
+            {/* Tab Switcher */}
+            <div className="inline-flex flex-1 sm:flex-none rounded-full border border-border bg-muted/40 p-1 dark:border-white/15 dark:bg-white/[0.04]">
+              {["all", "active", "completed"].map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => setActiveTab(tab as any)}
+                  className={`cursor-pointer flex-1 sm:flex-none px-3 sm:px-5 py-2 rounded-full text-xs font-semibold capitalize transition-all text-center border ${
+                    activeTab === tab
+                      ? "bg-[#0d3b2e] text-emerald-100 border-emerald-400/40"
+                      : "border-transparent text-muted-foreground hover:text-foreground"
+                  }`}
                 >
-                  {/* Icon container */}
-                  <div
-                    className={`inline-flex w-fit p-2 ${stat.iconBg} rounded-lg transition-colors`}
-                  >
-                    <stat.icon className={`w-5 h-5 ${stat.color}`} />
-                  </div>
-
-                  <p className="text-2xl font-black tracking-tighter mt-2">
-                    {stat.value}
-                  </p>
-
-                  <p className="text-[9px] font-black uppercase text-muted-foreground tracking-widest">
-                    {stat.label}
-                  </p>
-                </div>
+                  {tab}
+                </button>
               ))}
             </div>
 
-            {/* <TradingView /> */}
-
-
-            {/* Main Display */}
-            {isLoading ? (
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {[1, 2, 3, 4].map((i) => (
-                  <div
-                    key={i}
-                    className="bg-card border border-border rounded-2xl p-6 animate-pulse"
-                  >
-                    {/* Header */}
-                    <div className="flex justify-between items-start mb-6">
-                      <div className="space-y-2">
-                        <div className="h-6 bg-muted rounded w-32" />
-                        <div className="h-4 bg-muted rounded w-24" />
-                      </div>
-                      <div className="w-2 h-2 bg-muted rounded-full" />
-                    </div>
-
-                    {/* Stats */}
-                    <div className="grid grid-cols-2 gap-4 mb-6">
-                      <div className="space-y-2">
-                        <div className="h-3 bg-muted rounded w-16" />
-                        <div className="h-8 bg-muted rounded w-20" />
-                      </div>
-                      <div className="space-y-2">
-                        <div className="h-3 bg-muted rounded w-16" />
-                        <div className="h-8 bg-muted rounded w-20" />
-                      </div>
-                    </div>
-
-                    {/* Progress */}
-                    <div className="space-y-2">
-                      <div className="h-3 bg-muted rounded w-24" />
-                      <div className="h-2 bg-muted rounded-full w-full" />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ) : filteredInvestments.length > 0 ? (
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {filteredInvestments.map((inv, index) => (
-                  <InvestmentCard key={inv.id} inv={inv} index={index} onDelete={handleDeleteInvestment} onRefresh={fetchInvestments} />
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-20 border border-dashed border-border rounded-2xl">
-                <BarChart2 className="w-12 h-12 text-muted-foreground mx-auto mb-4 opacity-20" />
-                <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">
-                  Empty Portfolio Segment
-                </p>
-              </div>
-            )}
+            {/* Toggle Button */}
+            <button
+              onClick={() => setShowSlidePanel(true)}
+              className={`${SECONDARY_BTN} h-10 w-10 shrink-0`}
+            >
+              <TextAlignJustify className="h-4 w-4" />
+            </button>
           </div>
-          {/* <TradingView /> */}
-        </main>
+        </div>
+
+        {/* Quick Stats */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {stats.map((stat, i) => (
+            <div
+              key={i}
+              className={`${CARD} px-5 py-3 cursor-pointer hover:border-emerald-400/40 transition-colors group`}
+            >
+              {/* Icon container */}
+              <div
+                className={`inline-flex w-fit p-2 rounded-xl ${GREEN_TILE} transition-colors group-hover:border-emerald-400/50`}
+              >
+                <stat.icon className={`w-5 h-5 ${ACCENT}`} />
+              </div>
+
+              <p className="text-2xl font-extrabold tracking-tight text-foreground mt-1">
+                {stat.value}
+              </p>
+
+              <p className="text-xs font-medium text-muted-foreground">
+                {stat.label}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* <TradingView /> */}
 
 
+        {/* Main Display */}
+        {isLoading ? (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {[1, 2, 3, 4].map((i) => (
+              <div
+                key={i}
+                className={`${CARD} p-6 animate-pulse`}
+              >
+                {/* Header */}
+                <div className="flex justify-between items-start mb-6">
+                  <div className="space-y-2">
+                    <div className="h-6 bg-muted dark:bg-white/[0.06] rounded-full w-32" />
+                    <div className="h-4 bg-muted dark:bg-white/[0.06] rounded-full w-24" />
+                  </div>
+                  <div className="w-2 h-2 bg-muted dark:bg-white/[0.06] rounded-full" />
+                </div>
+
+                {/* Stats */}
+                <div className="grid grid-cols-2 gap-4 mb-6">
+                  <div className="space-y-2">
+                    <div className="h-3 bg-muted dark:bg-white/[0.06] rounded-full w-16" />
+                    <div className="h-8 bg-muted dark:bg-white/[0.06] rounded-2xl w-20" />
+                  </div>
+                  <div className="space-y-2">
+                    <div className="h-3 bg-muted dark:bg-white/[0.06] rounded-full w-16" />
+                    <div className="h-8 bg-muted dark:bg-white/[0.06] rounded-2xl w-20" />
+                  </div>
+                </div>
+
+                {/* Progress */}
+                <div className="space-y-2">
+                  <div className="h-3 bg-muted dark:bg-white/[0.06] rounded-full w-24" />
+                  <div className="h-2 bg-muted dark:bg-white/[0.06] rounded-full w-full" />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : filteredInvestments.length > 0 ? (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {filteredInvestments.map((inv, index) => (
+              <InvestmentCard key={inv.id} inv={inv} index={index} onDelete={handleDeleteInvestment} onRefresh={fetchInvestments} />
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-20 border border-dashed border-border dark:border-white/15 rounded-3xl">
+            <div className={`w-14 h-14 mx-auto mb-4 rounded-full flex items-center justify-center ${TILE}`}>
+              <BarChart2 className={`w-6 h-6 ${ACCENT}`} />
+            </div>
+            <p className="text-sm font-semibold text-muted-foreground">
+              Empty Portfolio Segment
+            </p>
+          </div>
+        )}
       </div>
-      <UserNav />
+
 
       {/* Investment Slide Panel */}
       <InvestmentSlidePanel

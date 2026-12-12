@@ -14,7 +14,6 @@ import {
   renderGiftCardNotificationEmail,
   renderXPRedemptionEmail,
   renderContactFormEmail,
-  renderPredictionResultEmail,
   renderInvestmentResumeEmail,
   renderCheapPlanActivationEmail
 } from './email-renderer';
@@ -400,7 +399,7 @@ export const sendWithdrawalStatusEmail = async (userEmail: string, withdrawalDat
           </p>
         ` : ''}
 
-        <a href="${process.env.NEXT_PUBLIC_APP_URL}/user-dashboard/withdraw" class="cta-button">
+        <a href="${process.env.NEXT_PUBLIC_APP_URL}/user-dashboard/PAYOUT/withdraw" class="cta-button">
           View Withdrawal History
         </a>
 
@@ -692,38 +691,6 @@ export const sendContactFormNotificationToAdmins = async (contactData: {
   });
 
   await Promise.all(emailPromises);
-};
-
-export const sendPredictionResultEmail = async (userEmail: string, username: string, predictionData: {
-  pair: string;
-  direction: 'BUY' | 'SELL';
-  entryPrice: number;
-  closePrice: number;
-  confidence: 'Low' | 'Medium' | 'High';
-  status: 'won' | 'lost';
-  xpEarned: number;
-  submissionDate: string;
-}) => {
-  const htmlContent = await renderPredictionResultEmail({
-    userEmail,
-    username,
-    ...predictionData
-  });
-
-  const mailOptions = {
-    from: process.env.EMAIL_FROM,
-    to: userEmail,
-    subject: `Prediction Result: ${predictionData.status === 'won' ? 'Won' : 'Lost'} - ${predictionData.pair}`,
-    html: htmlContent,
-  };
-
-  try {
-    await transporter.sendMail(mailOptions);
-    console.log(`Prediction result email sent to ${userEmail}`);
-  } catch (error) {
-    console.error('Error sending prediction result email:', error);
-    throw error;
-  }
 };
 
 export const sendInvestmentResumeEmail = async (userEmail: string, resumeData: {

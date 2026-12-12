@@ -71,20 +71,13 @@ export default function Header() {
 
           {/* DESKTOP NAVIGATION */}
           <nav className="hidden md:flex items-center">
+
+            <MegaMenu isOpen={megaOpen} onToggle={toggleMegaMenu} onClose={closeMegaMenu} />
             <Link
               href="/landing-page/investment-plan"
               className={desktopLinkStyles("/landing-page/investment-plan")}
             >
-              Trading Plans
-            </Link>
-
-            <MegaMenu isOpen={megaOpen} onToggle={toggleMegaMenu} onClose={closeMegaMenu} />
-
-            <Link
-              href="/landing-page/learn-more"
-              className={desktopLinkStyles("/landing-page/learn-more")}
-            >
-              Learn More
+              Investment Plans
             </Link>
 
             <Link
@@ -93,6 +86,13 @@ export default function Header() {
               className={desktopLinkStyles("/landing-page/faq")}
             >
               F&Q
+            </Link>
+            <Link
+              href="/landing-page/contact-us"
+              onClick={closeMobileMenu}
+              className={desktopLinkStyles("/landing-page/contact-us")}
+            >
+              Contact US
             </Link>
           </nav>
 
@@ -113,8 +113,7 @@ export default function Header() {
                 className={`px-6 py-5 text-[14px] font-extrabold ${primaryBtn}`}
               >
                 <Link href="/auth-page/register" className="flex items-center gap-1.5">
-                  Start Investing
-                  <ArrowUpRight className="h-4 w-4 text-emerald-200 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  Start Trading
                 </Link>
               </Button>
             </div>

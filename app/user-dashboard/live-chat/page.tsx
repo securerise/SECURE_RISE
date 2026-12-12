@@ -22,9 +22,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
-import UserHeader from "@/components/user-dashboard/UserHeader";
-import UserSidebar from "@/components/user-dashboard/UserSidebar";
-import UserNav from "@/components/user-dashboard/UserNav";
+
 
 // ─── Constants ──────────────────────────────────────────────────────────────
 
@@ -343,7 +341,7 @@ function TypingIndicator() {
 // ─── Main page ───────────────────────────────────────────────────────────────
 
 export default function SupportChatPage() {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   const [loading, setLoading] = useState(true);
 
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -444,18 +442,7 @@ export default function SupportChatPage() {
   };
 
   return (
-    <div className="flex h-screen overflow-hidden bg-background">
-      <UserSidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
-
-      <div className="flex-1 flex flex-col overflow-hidden text-foreground">
-        <div className="hidden lg:block">
-  <UserHeader
-    sidebarOpen={sidebarOpen}
-    setSidebarOpen={setSidebarOpen}
-  />
-</div>
-
-        <main className="flex-1 overflow-y-auto p-4 md:p-8 pb-25">
+    <div className="w-full pt-4 md:pt-8">
           <div className="max-w-4xl mx-auto h-full flex flex-col">
             <AnimatePresence mode="wait">
               {!hasStarted ? (
@@ -555,10 +542,7 @@ export default function SupportChatPage() {
               )}
             </AnimatePresence>
           </div>
-        </main>
-      </div>
 
-      <UserNav />
     </div>
   );
 }

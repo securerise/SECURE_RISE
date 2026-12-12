@@ -10,18 +10,19 @@ import {
   BadgeCheck,
   Package,
   Brain,
+  Dices,
   MessagesSquare,
+  ChartCandlestick,
+  Bot,
   ChartColumnBig,
   Landmark,
   ArrowRightLeft,
   Trophy,
-  TrendingUpDown,
   BanknoteArrowUp,
-  Swords,
   TrendingUp,
   ChartSpline,
   Smile,
-  CalendarDays,
+  WalletMinimal,
   ChartNoAxesCombined,
   Award,
   CandlestickChart,
@@ -48,6 +49,49 @@ import {
   X,
 } from "lucide-react";
 
+// ─── DESIGN TOKENS (near-black + dark-green glow from the top edge) ──────────
+// Sidebar surface: near-black in dark mode, faint green glow fading from the top
+const SIDEBAR_SURFACE =
+  "bg-background border-border " +
+  "dark:bg-[#070908] dark:border-white/[0.07] " +
+  "dark:bg-[linear-gradient(180deg,rgba(16,185,129,0.09)_0%,rgba(16,185,129,0.02)_25%,rgba(0,0,0,0)_50%)]";
+
+// Mint accent text (like "View all", "5 days remaining")
+const ACCENT = "text-emerald-600 dark:text-emerald-300";
+
+// Divider lines
+const DIVIDER = "border-border dark:border-white/[0.07]";
+
+// Active nav item: dark green fill, thin mint border, mint text
+const NAV_ACTIVE =
+  "bg-emerald-900/10 border border-emerald-500/30 text-emerald-700 " +
+  "dark:bg-[#0d3b2e] dark:border-emerald-400/30 dark:text-emerald-100";
+
+// Idle nav item
+const NAV_IDLE =
+  "border border-transparent text-muted-foreground " +
+  "hover:bg-emerald-500/[0.06] hover:text-emerald-600 dark:hover:bg-white/[0.04] dark:hover:text-emerald-300";
+
+// Group header that contains the active child
+const GROUP_ACTIVE =
+  "border border-transparent bg-emerald-500/[0.06] dark:bg-white/[0.04] " + ACCENT;
+
+// Secondary pill button (like "Tap In" / "Vote")
+const SECONDARY_BTN =
+  "flex-1 px-6 py-3 rounded-full border border-border bg-muted/40 text-foreground font-semibold text-sm cursor-pointer transition-all " +
+  "dark:border-white/15 dark:bg-white/[0.04] hover:bg-muted dark:hover:bg-white/[0.08]";
+
+// Primary pill button: dark green fill, mint text
+const PRIMARY_BTN =
+  "flex-1 px-6 py-3 rounded-full border border-emerald-400/30 bg-[#0d3b2e] text-emerald-100 font-bold text-sm cursor-pointer " +
+  "transition-all duration-200 hover:bg-[#11503d] hover:border-emerald-400/50 active:scale-[0.98]";
+
+// Main card (used by the logout modal)
+const CARD =
+  "bg-card border border-border rounded-3xl " +
+  "dark:bg-[#070908] dark:border-white/[0.07] dark:border-t-emerald-400/25 " +
+  "dark:bg-[linear-gradient(180deg,rgba(16,185,129,0.11)_0%,rgba(16,185,129,0.03)_30%,rgba(0,0,0,0)_60%)]";
+
 interface SidebarProps {
   sidebarOpen: boolean;
   setSidebarOpen: (open: boolean) => void;
@@ -73,11 +117,12 @@ export default function UserSidebar({
   const [unreadCount, setUnreadCount] = useState(0);
 
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
-    "Fund Account": true,
-    "Earn Free USDT": true,
-    Account: true,
-    Withdrawals: true,
-    Community: true,
+    "Fund Account": false,
+    "Earn Free USDT": false,
+    "Options Trading": true,
+    Account: false,
+    Withdrawals: false,
+    Community: false,
   });
 
   const basePath = "/user-dashboard";
@@ -143,74 +188,89 @@ export default function UserSidebar({
       {
         name: "Crypto Deposit",
         icon: BadgeDollarSign,
-        href: `${basePath}/deposit`,
+        href: `${basePath}/FUND_ACCOUNT/deposit`,
       },
       {
         name: "Gift Card Deposit",
         icon: Gift,
-        href: `${basePath}/gift-card`,
+        href: `${basePath}/FUND_ACCOUNT/gift-card`,
       },
     ],
   },
 
   { name: "Start Investing", icon: BarChart3, href: `${basePath}/invest` },
+  { name: "Gift a Member", icon: Smile, href: `${basePath}/gift-member` },
+
+
+   {
+    name: "Options Trading",
+    icon: Dices,
+    children: [
+      {
+        name: "Get Trading Bot",
+        icon: Bot,
+        href: `${basePath}/OPTIONS_TRADING/bot`,
+      },
+      {
+        name: "Trading Terminal",
+        icon: ChartCandlestick ,
+        href: `${basePath}/OPTIONS_TRADING/terminal`,
+      },
+      {
+        name: "Trading Portfolio",
+        icon: WalletMinimal  ,
+        href: `${basePath}/OPTIONS_TRADING/portfolio`,
+      },
+    ],
+  },
 
   {
-    name: "My Portfolio",
+    name: "Investment Portfolio",
     icon: Package,
     href: `${basePath}/my-investments`,
   },
 
   {
-    name: "Withdrawals",
+    name: "Request Payout",
     icon: ArrowUpRight,
     children: [
       {
-        name: "Crypto Withdrawal",
+        name: "Crypto Payouts",
         icon: Wallet,
-        href: `${basePath}/withdraw`,
+        href: `${basePath}/PAYOUT/withdraw`,
       },
       {
-        name: "Other Withdrawals",
+        name: "Other Payouts",
         icon: Landmark,
-        href: `${basePath}/other-withdrawals`,
+        href: `${basePath}/PAYOUT/other-withdrawals`,
       },
     ],
   },
 
 
-  { name: "Transactions", icon: History, href: `${basePath}/transactions` },
+  { name: "All Transactions", icon: History, href: `${basePath}/transactions` },
 
   { name: "Trade Analytics", icon: PieChart, href: `${basePath}/analytics` },
 
   {
     name: "Earn Free USDT",
-    icon: ChartNoAxesCombined,
+    icon: ChartColumnBig,
     children: [
       {
-        name: "daily streak",
+        name: "Daily Streak",
         icon: PartyPopper,
-        href: `${basePath}/daily-streak`,
+        href: `${basePath}/FREE_USD/daily-streak`,
       },
-      { name: "Achievements", icon: Gem, href: `${basePath}/achievements` },
+      { name: "Achievements", icon: Gem, href: `${basePath}/FREE_USD/achievements` },
       {
-        name: "Predict Market",
-        icon: ChartColumnBig,
-        href: `${basePath}/predict`,
+        name: "Redeem Earned XP",
+        icon: ArrowRightLeft,
+        href: `${basePath}/FREE_USD/redeem-xp`,
       },
     ],
   },
-
   {
-    name: "Redeem XP",
-    icon: ArrowRightLeft,
-    href: `${basePath}/redeem-xp`,
-  },
-
-  { name: "Gift Members", icon: Smile, href: `${basePath}/gift-member` },
-
-  {
-    name: "Community",
+    name: "Community Center",
     icon: Users,
     children: [
       { name: "Chat with Agent", icon: MessagesSquare, href: `${basePath}/live-chat` },
@@ -220,7 +280,7 @@ export default function UserSidebar({
   },
 
   {
-    name: "Account",
+    name: "Account Management",
     icon: Settings,
     children: [
       {
@@ -265,21 +325,21 @@ export default function UserSidebar({
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className="hidden md:flex w-70 border-r h-screen sticky top-0 bg-background flex-col shadow-xl">
+      <aside className={`hidden md:flex w-65 border-r h-screen sticky top-0 flex-col ${SIDEBAR_SURFACE}`}>
         {/* Header */}
-        <div className="flex-shrink-0 flex items-center justify-between h-15 px-6 border-b border-border">
+        <div className={`flex-shrink-0 flex items-center justify-between h-15 px-6 border-b ${DIVIDER}`}>
           <div className="flex flex-col">
-            <h1 className="text-xl font-black uppercase tracking-tighter text-foreground">
-              SECURE<span className="text-[#229ED9]"> RISE</span>
+            <h1 className="text-xl font-extrabold uppercase tracking-tight text-foreground">
+              TRADING <span className={ACCENT}> BROKER</span>
             </h1>
-            <p className="text-[8px] font-bold tracking-[0.2em] text-muted-foreground uppercase">
+            <p className="text-[8px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
               Your Investments, Our Traders
             </p>
           </div>
         </div>
 
         {/* Nav */}
-        <nav className="flex-1 min-h-0 overflow-y-auto px-4 py-5 space-y-1 scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent">
+        <nav className="flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-0 scrollbar-hide">
           {navItems.map((item) => {
             if ("href" in item) {
               const active = pathname === item.href;
@@ -287,18 +347,16 @@ export default function UserSidebar({
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`group flex items-center px-4 py-2.5 rounded-sm transition-all duration-200 ${
-                    active
-                      ? "bg-foreground text-background shadow-lg shadow-black/10"
-                      : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                  className={`group flex items-center px-3 py-2 rounded-xl transition-all duration-200 ${
+                    active ? NAV_ACTIVE : NAV_IDLE
                   }`}
                 >
                   <item.icon
-                    className={`w-5 h-5 mr-5 transition-transform ${
+                    className={`w-4 h-4 mr-3 transition-transform ${
                       active ? "scale-110" : "group-hover:scale-110"
                     }`}
                   />
-                  <span className="text-[12px] font-black uppercase tracking-widest">
+                  <span className="text-[13px] font-semibold">
                     {item.name}
                   </span>
                 </Link>
@@ -314,18 +372,16 @@ export default function UserSidebar({
               <div key={item.name} className="flex flex-col">
                 <button
                   onClick={() => toggleGroup(item.name)}
-                  className={`group w-full flex items-center px-4 py-2.5 rounded-sm transition-all duration-200 cursor-pointer ${
-                    hasActiveChild
-                      ? "text-foreground"
-                      : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                  className={`group w-full flex items-center px-3 py-2 rounded-xl transition-all duration-200 cursor-pointer ${
+                    hasActiveChild ? GROUP_ACTIVE : NAV_IDLE
                   }`}
                 >
                   <item.icon
-                    className={`w-5 h-5 mr-5 transition-transform ${
+                    className={`w-4 h-4 mr-3 transition-transform ${
                       hasActiveChild ? "scale-110" : "group-hover:scale-110"
                     }`}
                   />
-                  <span className="flex-1 text-left text-[12px] font-black uppercase tracking-widest">
+                  <span className="flex-1 text-left text-[13px] font-semibold">
                     {item.name}
                   </span>
                   <ChevronDown
@@ -338,7 +394,7 @@ export default function UserSidebar({
                 <div
                   className={`${isOpen ? "block" : "hidden"} transition-all duration-300 ease-in-out`}
                 >
-                  <div className="ml-4 mt-1 mb-1 pl-4 border-l border-border space-y-0.5">
+                  <div className="ml-4 mt-1 mb-1 pl-3 border-l border-border dark:border-white/10">
                     {item.children.map((child) => {
                       const childActive = pathname === child.href;
                       const isChatWithAgent = child.name === "Chat with Agent";
@@ -346,10 +402,8 @@ export default function UserSidebar({
                         <Link
                           key={child.name}
                           href={child.href}
-                          className={`group flex items-center gap-3 px-3 py-2 rounded-sm transition-all duration-200 ${
-                            childActive
-                              ? "bg-foreground text-background shadow-lg shadow-black/10"
-                              : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                          className={`group flex items-center gap-3 px-3 py-2 rounded-xl transition-all duration-200 ${
+                            childActive ? NAV_ACTIVE : NAV_IDLE
                           }`}
                         >
                           <child.icon
@@ -359,11 +413,11 @@ export default function UserSidebar({
                                 : "group-hover:scale-110"
                             }`}
                           />
-                          <span className="text-[11px] font-black uppercase tracking-widest">
+                          <span className="text-[12.5px] font-semibold">
                             {child.name}
                           </span>
                           {isChatWithAgent && unreadCount > 0 && (
-                            <span className="ml-auto min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-primary-foreground text-[9px] font-black flex items-center justify-center">
+                            <span className="ml-auto min-w-[18px] h-[18px] px-1 rounded-full bg-[#0d3b2e] border border-emerald-400/30 text-emerald-200 text-[9px] font-bold flex items-center justify-center">
                               {unreadCount}
                             </span>
                           )}
@@ -378,13 +432,13 @@ export default function UserSidebar({
         </nav>
 
         {/* Logout */}
-        <div className="flex-shrink-0 border-t border-border px-4 py-2">
+        <div className={`flex-shrink-0 border-t ${DIVIDER} px-4 py-2`}>
           <button
             onClick={() => setShowLogoutConfirm(true)}
-            className="flex items-center cursor-pointer w-full px-4 py-3 text-red-500 hover:bg-red-500/10 transition-all rounded-sm group"
+            className="flex items-center cursor-pointer w-full px-3 py-3 text-red-500 hover:bg-red-500/10 transition-all rounded-xl group"
           >
             <LogOut className="w-5 h-5 mr-3 group-hover:-translate-x-1 transition-transform" />
-            <span className="text-xs font-black uppercase tracking-widest">
+            <span className="text-sm font-semibold">
               Logout My Account
             </span>
           </button>
@@ -395,24 +449,24 @@ export default function UserSidebar({
       {sidebarOpen && (
         <>
           <div
-            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden transition-opacity"
+            className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden transition-opacity"
             onClick={() => setSidebarOpen(false)}
           />
           <aside
-            className="fixed top-0 left-0 w-full h-full bg-background z-100 flex flex-col shadow-2xl lg:hidden"
+            className={`fixed top-0 left-0 w-full h-full z-100 flex flex-col lg:hidden ${SIDEBAR_SURFACE}`}
           >
             {/* Mobile Header */}
-            <div className="flex-shrink-0 flex items-center justify-between h-15 px-6 border-b border-border">
+            <div className={`flex-shrink-0 flex items-center justify-between h-15 px-6 border-b ${DIVIDER}`}>
               <div className="flex flex-col">
-                <h1 className="text-xl font-black uppercase tracking-tighter text-foreground">
-                  SECURE<span className="text-[#229ED9]"> RISE</span>
+                <h1 className="text-xl font-extrabold uppercase tracking-tight text-foreground">
+                  SECURE<span className={ACCENT}> TRADING BROKER</span>
                 </h1>
-                <p className="text-[8px] font-bold tracking-[0.2em] text-muted-foreground uppercase">
+                <p className="text-[8px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
                   Your Investments, Our Traders
                 </p>
               </div>
               <button
-                className="rounded-lg text-foreground"
+                className="rounded-full p-1.5 text-foreground hover:bg-muted dark:hover:bg-white/[0.06] transition-colors"
                 onClick={() => setSidebarOpen(false)}
               >
                 <X className="w-5 h-5" />
@@ -420,7 +474,7 @@ export default function UserSidebar({
             </div>
 
             {/* Mobile Nav */}
-            <nav className="flex-1 min-h-0 overflow-y-auto px-4 py-5 space-y-1 scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent">
+            <nav className="flex-1 min-h-0 overflow-y-auto px-4 py-5 space-y-1 scrollbar-hide">
               {navItems.map((item) => {
                 if ("href" in item) {
                   const active = pathname === item.href;
@@ -428,10 +482,8 @@ export default function UserSidebar({
                     <Link
                       key={item.name}
                       href={item.href}
-                      className={`group flex items-center px-4 py-2.5 rounded-sm transition-all duration-200 ${
-                        active
-                          ? "bg-foreground text-background shadow-lg shadow-black/10"
-                          : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                      className={`group flex items-center px-4 py-2.5 rounded-xl transition-all duration-200 ${
+                        active ? NAV_ACTIVE : NAV_IDLE
                       }`}
                       onClick={() => setSidebarOpen(false)}
                     >
@@ -440,7 +492,7 @@ export default function UserSidebar({
                           active ? "scale-110" : "group-hover:scale-110"
                         }`}
                       />
-                      <span className="text-[12px] font-black uppercase tracking-widest">
+                      <span className="text-sm font-semibold">
                         {item.name}
                       </span>
                     </Link>
@@ -456,10 +508,8 @@ export default function UserSidebar({
                   <div key={item.name} className="flex flex-col">
                     <button
                       onClick={() => toggleGroup(item.name)}
-                      className={`group w-full flex items-center px-4 py-2.5 rounded-sm transition-all duration-200 cursor-pointer ${
-                        hasActiveChild
-                          ? "text-foreground"
-                          : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                      className={`group w-full flex items-center px-4 py-2.5 rounded-xl transition-all duration-200 cursor-pointer ${
+                        hasActiveChild ? GROUP_ACTIVE : NAV_IDLE
                       }`}
                     >
                       <item.icon
@@ -467,7 +517,7 @@ export default function UserSidebar({
                           hasActiveChild ? "scale-110" : "group-hover:scale-110"
                         }`}
                       />
-                      <span className="flex-1 text-left text-[12px] font-black uppercase tracking-widest">
+                      <span className="flex-1 text-left text-sm font-semibold">
                         {item.name}
                       </span>
                       <ChevronDown
@@ -480,7 +530,7 @@ export default function UserSidebar({
                     <div
                       className={`${isOpen ? "block" : "hidden"} transition-all duration-300 ease-in-out`}
                     >
-                      <div className="ml-4 mt-1 mb-1 pl-4 border-l border-border space-y-0.5">
+                      <div className="ml-4 mt-1 mb-1 pl-4 border-l border-border dark:border-white/10 space-y-0.5">
                         {item.children.map((child) => {
                           const childActive = pathname === child.href;
                           const isChatWithAgent = child.name === "Chat with Agent";
@@ -488,10 +538,8 @@ export default function UserSidebar({
                             <Link
                               key={child.name}
                               href={child.href}
-                              className={`group flex items-center gap-3 px-3 py-2 rounded-sm transition-all duration-200 ${
-                                childActive
-                                  ? "bg-foreground text-background shadow-lg shadow-black/10"
-                                  : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                              className={`group flex items-center gap-3 px-3 py-2 rounded-xl transition-all duration-200 ${
+                                childActive ? NAV_ACTIVE : NAV_IDLE
                               }`}
                               onClick={() => setSidebarOpen(false)}
                             >
@@ -502,11 +550,11 @@ export default function UserSidebar({
                                     : "group-hover:scale-110"
                                 }`}
                               />
-                              <span className="text-[11px] font-black uppercase tracking-widest">
+                              <span className="text-[13px] font-semibold">
                                 {child.name}
                               </span>
                               {isChatWithAgent && unreadCount > 0 && (
-                                <span className="ml-auto min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-primary-foreground text-[9px] font-black flex items-center justify-center">
+                                <span className="ml-auto min-w-[18px] h-[18px] px-1 rounded-full bg-[#0d3b2e] border border-emerald-400/30 text-emerald-200 text-[9px] font-bold flex items-center justify-center">
                                   {unreadCount}
                                 </span>
                               )}
@@ -521,16 +569,16 @@ export default function UserSidebar({
             </nav>
 
             {/* Mobile Logout */}
-            <div className="flex-shrink-0 border-t border-border px-4 py-2">
+            <div className={`flex-shrink-0 border-t ${DIVIDER} px-4 py-2`}>
               <button
                 onClick={() => {
                   setSidebarOpen(false);
                   setShowLogoutConfirm(true);
                 }}
-                className="flex items-center cursor-pointer w-full px-4 py-3 text-red-500 hover:bg-red-500/10 transition-all rounded-sm group"
+                className="flex items-center cursor-pointer w-full px-4 py-3 text-red-500 hover:bg-red-500/10 transition-all rounded-xl group"
               >
                 <LogOut className="w-5 h-5 mr-3 group-hover:-translate-x-1 transition-transform" />
-                <span className="text-xs font-black uppercase tracking-widest">
+                <span className="text-sm font-semibold">
                   Logout My Account
                 </span>
               </button>
@@ -542,14 +590,17 @@ export default function UserSidebar({
       {/* Logout Modal */}
       {showLogoutConfirm && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
           onClick={() => setShowLogoutConfirm(false)}
         >
           <div
-            className="bg-background/95 border border-border rounded-[1.5rem] shadow-2xl w-full max-w-sm p-8 text-center"
+            className={`${CARD} w-full max-w-sm p-8 text-center`}
             onClick={(e) => e.stopPropagation()}
           >
-            <h2 className="text-xl font-black uppercase tracking-tighter text-foreground mb-2">
+            <div className="mx-auto mb-4 h-14 w-14 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center">
+              <LogOut className="w-6 h-6 text-red-500" />
+            </div>
+            <h2 className="text-xl font-extrabold tracking-tight text-foreground mb-2">
               Logout?
             </h2>
             <p className="text-sm text-muted-foreground mb-4">
@@ -561,11 +612,11 @@ export default function UserSidebar({
             <div className="mb-6">
               <div className="flex justify-between text-xs text-muted-foreground mb-2">
                 <span>Auto-closing in...</span>
-                <span>{countdown}s</span>
+                <span className={`${ACCENT} font-semibold`}>{countdown}s</span>
               </div>
-              <div className="w-full bg-secondary rounded-full h-2">
+              <div className="w-full bg-muted dark:bg-white/[0.06] rounded-full h-2">
                 <div
-                  className="bg-foreground h-2 rounded-full transition-all duration-1000 ease-linear"
+                  className="bg-emerald-400 h-2 rounded-full transition-all duration-1000 ease-linear"
                   style={{ width: `${(countdown / 10) * 100}%` }}
                 />
               </div>
@@ -577,7 +628,7 @@ export default function UserSidebar({
                   setShowLogoutConfirm(false);
                   setCountdown(10);
                 }}
-                className="flex-1 px-6 py-3 rounded-lg bg-secondary cursor-pointer text-foreground font-bold text-xs uppercase tracking-widest"
+                className={SECONDARY_BTN}
               >
                 Stay
               </button>
@@ -588,7 +639,7 @@ export default function UserSidebar({
                   setShowLogoutConfirm(false);
                   setCountdown(10);
                 }}
-                className="flex-1 px-6 py-3 rounded-lg bg-foreground cursor-pointer text-background font-bold text-xs uppercase tracking-widest hover:bg-foreground/90 transition-colors"
+                className={PRIMARY_BTN}
               >
                 Exit
               </button>

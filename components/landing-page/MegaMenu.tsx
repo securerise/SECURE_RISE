@@ -54,8 +54,8 @@ const BANNER_IMAGES = [
   },
   {
     src: "https://i.postimg.cc/gjdjZXBs/Banner-5.jpg",
-    caption: "Predict. Earn. Rise.",
-    sub: "Earn daily XP rewards for accurate predictions",
+    caption: "Earn. Grow. Rise.",
+    sub: "Earn daily XP rewards and grow your capital",
   },
   {
     src: "https://i.postimg.cc/Zqd5sFG6/Banner-6.jpg",

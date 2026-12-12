@@ -546,7 +546,7 @@ export default function InvestPage() {
         {/* Fixed Calculator Button */}
         <button
           onClick={scrollToCalc}
-          className="fixed bottom-13 lg:bottom-6 right-1 lg:right-8 z-50 flex items-center justify-center w-12 h-12 rounded-xl border border-emerald-400/40 bg-[#0d3b2e] text-emerald-100 shadow-xl shadow-black/30 hover:bg-[#11503d] hover:scale-110 transition-all duration-300 cursor-pointer"
+          className="fixed bottom-15 lg:bottom-6 right-1 lg:right-8 z-50 flex items-center justify-center w-12 h-12 rounded-xl border border-emerald-400/40 bg-[#0d3b2e] text-emerald-100 shadow-xl shadow-black/30 hover:bg-[#11503d] hover:scale-110 transition-all duration-300 cursor-pointer"
         >
           <Calculator className="w-5 h-5" />
         </button>
@@ -569,13 +569,13 @@ export default function InvestPage() {
         </div>
 
         {/* Trust strip */}
-        <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <section className="grid grid-cols-2 sm:grid-cols-2 gap-4">
           {[
             { icon: ShieldCheck,  title: "Safe & Protected",  desc: "All investments are insured and secured" },
             { icon: Zap,          title: "Instant Activation",   desc: "Here, Plans activate immediately after deposit" },
             // { icon: CheckCircle2, title: "Daily Withdrawals",    desc: "Withdraw your earnings every 7 days" },
           ].map((t, i) => (
-            <div key={i} className={`${CARD} p-3 flex flex-col items-center gap-2 text-center`}>
+            <div key={i} className={`${CARD} p-5 flex flex-col items-center gap-2 text-center`}>
               <div className={`w-11 h-11 rounded-full flex items-center justify-center ${GREEN_TILE}`}>
                 <t.icon className={`w-5 h-5 ${ACCENT}`} />
               </div>

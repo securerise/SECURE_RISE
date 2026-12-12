@@ -111,7 +111,7 @@ export default function FeaturesSection() {
         }}
       >
         <h2
-          className={`${montserrat.className} text-4xl mb-1 md:text-4xl xl:text-3xl font-black uppercase tracking-tight text-foreground`}
+          className={`${montserrat.className} text-2xl mb-1 md:text-3xl xl:text-3xl font-black uppercase tracking-tight text-foreground`}
         >
           Core Capabilities
         </h2>

@@ -552,7 +552,7 @@ export default function UserSettingsPage() {
   };
 
   return (
-    <div className="w-full pt-4 mb-5 md:pt-10">
+    <div className="w-full pt-4 mb-5 lg:mb-0 md:pt-10">
       <div className="max-w-5xl mx-auto">
         <div className="mb-5">
           <h1 className="text-2xl font-extrabold tracking-tight text-foreground">

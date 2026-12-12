@@ -160,7 +160,7 @@ const DepositPage = () => {
 
   return (
     <div className="w-full pt-4 md:pt-8">
-      <div className="max-w-7xl mx-auto space-y-10">
+      <div className="max-w-5xl mx-auto space-y-10 mb-5 lg:mb-0">
         {/* Page Title */}
         <section className="space-y-1.5">
           <h1 className="text-2xl md:text-2xl font-extrabold tracking-tight leading-none flex items-center gap-4 text-foreground">

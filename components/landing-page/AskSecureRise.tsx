@@ -40,7 +40,7 @@ export default function AskShillmonger({ onChatClick, onTalkClick }: AskShillmon
                 {/* Header */}
                 <div className="mb-5 md:mb-5">
                     <h2
-                        className={`${montserrat.className} text-4xl font-extrabold tracking-tight md:text-5xl`}
+                        className={`${montserrat.className} text-3xl font-extrabold tracking-tight md:text-4xl`}
                     >
                         Ask Me{" "}
                         <span className="bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 bg-clip-text text-transparent dark:from-emerald-400 dark:via-emerald-300 dark:to-teal-300">

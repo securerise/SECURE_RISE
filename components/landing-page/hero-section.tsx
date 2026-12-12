@@ -20,7 +20,7 @@ const plexMono = IBM_Plex_Mono({
 // File lives in /public — change the name/case here if yours differs (case-sensitive on Vercel).
 const HERO_VIDEO = "/VIDEOS/MTR.mp4";
 
-const PILLS = ["AI Execution", "Volatility Index", "Gold", "5+ Markets"];
+const PILLS = ["AI Execution", "Volatility Index", "5+ Markets"];
 
 const BULLETS = [
   "Trade on Bitcoin, Gold, Oil, Apple, Tesla and 6,400+ other world-renowned markets.",
@@ -76,7 +76,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className={`${plexMono.className} absolute left-4 top-20 z-10 flex flex-wrap items-center gap-2 md:left-8 lg:top-20`}
+          className={`${plexMono.className} absolute left-4 top-25 z-10 flex flex-wrap items-center gap-2 md:left-8 lg:top-20`}
         >
           {PILLS.map((p, i) => (
             <span
@@ -165,7 +165,7 @@ export default function HeroSection() {
               className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-emerald-400/40 bg-gradient-to-r from-emerald-600 via-emerald-700 to-emerald-900 px-7 py-3.5 text-xs font-extrabold uppercase tracking-widest text-emerald-50 transition-all hover:from-emerald-500 hover:via-emerald-600 hover:to-emerald-800 active:scale-95 sm:w-auto"
             >
               $20 on signup
-              <ArrowUpRight className="h-4 w-4 text-emerald-200" />
+              <ArrowUpRight className="hidden h-4 w-4 text-emerald-200 sm:block lg:block" />
             </Link>
           </div>
         </div>

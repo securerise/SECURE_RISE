@@ -22,6 +22,38 @@ import {
   ChevronRight,
 } from "lucide-react";
 
+// ─── DESIGN TOKENS (near-black cards + dark-green glow from the top edge) ────
+const CARD =
+  "bg-card border border-border rounded-3xl " +
+  "dark:bg-[#070908] dark:border-white/[0.07] dark:border-t-emerald-400/25 " +
+  "dark:bg-[linear-gradient(180deg,rgba(16,185,129,0.11)_0%,rgba(16,185,129,0.03)_30%,rgba(0,0,0,0)_60%)]";
+
+const TILE =
+  "rounded-2xl border border-border bg-muted/30 " +
+  "dark:border-white/[0.08] dark:bg-[#0b0d0c] " +
+  "dark:bg-[linear-gradient(180deg,rgba(16,185,129,0.06)_0%,rgba(0,0,0,0)_55%)]";
+
+const ACCENT = "text-emerald-600 dark:text-emerald-300";
+
+const GREEN_TILE =
+  "bg-emerald-900/10 dark:bg-[#0d3b2e] border border-emerald-500/20 dark:border-emerald-400/20";
+
+const PRIMARY_BTN =
+  "flex items-center justify-center gap-2 rounded-full border border-emerald-400/30 " +
+  "bg-[#0d3b2e] text-emerald-100 font-bold text-sm transition-all duration-200 cursor-pointer " +
+  "hover:bg-[#11503d] hover:border-emerald-400/50 active:scale-[0.98] " +
+  "disabled:opacity-50 disabled:cursor-not-allowed";
+
+const SECONDARY_BTN =
+  "flex items-center justify-center gap-2 rounded-full border border-border bg-muted/40 " +
+  "text-foreground font-semibold text-sm cursor-pointer transition-all " +
+  "dark:border-white/15 dark:bg-white/[0.04] hover:bg-muted dark:hover:bg-white/[0.08] " +
+  "disabled:opacity-50 disabled:cursor-not-allowed";
+
+const INPUT =
+  "w-full rounded-2xl border border-border bg-muted/30 text-foreground outline-none transition-all " +
+  "dark:border-white/10 dark:bg-white/[0.03] " +
+  "placeholder:text-muted-foreground/60 focus:border-emerald-400/40 focus:ring-2 focus:ring-emerald-400/10";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface GiftCardRecord {
@@ -152,13 +184,13 @@ const GiftCardPage = () => {
   const getStatusStyles = (status: string) => {
     switch (status) {
       case "approved":
-        return { icon: <CheckCircle2 className="w-3 h-3 text-green-500" />, text: "text-green-500", label: "Approved" };
+        return { icon: <CheckCircle2 className="w-3 h-3 text-emerald-500" />, text: "text-emerald-500", label: "Approved" };
       case "rejected":
         return { icon: <XCircle className="w-3 h-3 text-red-500" />, text: "text-red-500", label: "Rejected" };
       case "processing":
         return { icon: <Loader2 className="w-3 h-3 text-blue-500 animate-spin" />, text: "text-blue-500", label: "Processing" };
       default:
-        return { icon: <Clock className="w-3 h-3 text-orange-400" />, text: "text-orange-400", label: "Pending" };
+        return { icon: <Clock className="w-3 h-3 text-amber-500" />, text: "text-amber-500", label: "Pending" };
     }
   };
 
@@ -189,24 +221,21 @@ const GiftCardPage = () => {
 
   return (
     <div className="w-full pt-4 md:pt-8">
-          <div className="max-w-7xl mx-auto space-y-6">
+          <div className="max-w-7xl mx-auto space-y-6 mb-5 lg:mb-0">
 
             {/* ── Page Header ─────────────────────────────────────────── */}
-            <div className="flex items-center justify-between">
-              <div className="space-y-1">
-                <h1 className="text-xl md:text-2xl font-black uppercase tracking-tighter leading-none flex items-center gap-2">
-                  {/* <Gift className="w-5 h-5 text-primary" /> */}
-                  Gift Card Deposit
-                </h1>
-                <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] flex items-center gap-1.5">
-                  <Gift className="w-3 h-3 text-primary" />
-                  Secure gift card verification system
-                </p>
-              </div>
-            </div>
+            <section className="space-y-1.5">
+              <h1 className="text-2xl md:text-2xl font-extrabold tracking-tight leading-none flex items-center gap-4 text-foreground">
+                Gift Card Deposit
+              </h1>
+              <p className="text-sm text-muted-foreground flex items-center gap-2">
+                <Gift className={`w-4 h-4 ${ACCENT}`} />
+                Secure gift card verification system
+              </p>
+            </section>
 
             {/* ── Progress Bar ─────────────────────────────────────────── */}
-            <div className="bg-card border border-border rounded-[1rem] p-4 md:p-5">
+            <div className={`${CARD} p-5`}>
               <div className="flex items-center">
                 {STEP_LABELS.map((label, i) => {
                   const step = i + 1;
@@ -216,21 +245,21 @@ const GiftCardPage = () => {
                     <React.Fragment key={step}>
                       <div className="flex flex-col items-center gap-1.5 min-w-0">
                         <div className={`w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-black transition-all shrink-0 ${
-                          isDone ? "bg-green-500 text-white" :
-                          isActive ? "bg-foreground text-background ring-4 ring-foreground/20" :
+                          isDone ? "bg-emerald-500 text-white" :
+                          isActive ? "bg-[#0d3b2e] text-emerald-100 ring-4 ring-emerald-400/20" :
                           "bg-muted text-muted-foreground"
                         }`}>
                           {isDone ? <CheckCircle2 className="w-3.5 h-3.5" /> : step}
                         </div>
                         <p className={`text-[9px] font-black uppercase tracking-widest hidden sm:block ${
-                          isActive ? "text-foreground" : isDone ? "text-green-500" : "text-muted-foreground"
+                          isActive ? "text-foreground" : isDone ? ACCENT : "text-muted-foreground"
                         }`}>
                           {label}
                         </p>
                       </div>
                       {step < 5 && (
                         <div className={`flex-1 h-0.5 mx-2 mb-3 sm:mb-[1.2rem] transition-all ${
-                          currentStep > step ? "bg-green-500" : "bg-muted"
+                          currentStep > step ? "bg-emerald-500" : "bg-muted"
                         }`} />
                       )}
                     </React.Fragment>
@@ -244,11 +273,11 @@ const GiftCardPage = () => {
 
               {/* Left: Step Form */}
               <div className="flex-1">
-                <div className="bg-card border border-border rounded-[1rem] px-4 py-5 md:p-6 shadow-sm">
+                <div className={`${CARD} p-5 md:p-7`}>
 
                   {/* Step header pill */}
-                  <div className="inline-flex items-center gap-2 bg-foreground/5 border border-border rounded-full px-3 py-1.5 mb-5">
-                    <div className="w-4 h-4 rounded-full bg-foreground text-background text-[9px] font-black flex items-center justify-center">
+                  <div className={`${TILE} inline-flex items-center gap-2 px-3 py-1.5 mb-5`}>
+                    <div className="w-4 h-4 rounded-full bg-[#0d3b2e] text-emerald-100 text-[9px] font-black flex items-center justify-center">
                       {currentStep}
                     </div>
                     <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
@@ -268,10 +297,10 @@ const GiftCardPage = () => {
       <button
         key={card.name}
         onClick={() => setSelectedCardType(card.name)}
-        className={`relative flex items-center justify-between gap-3 overflow-hidden cursor-pointer px-4 py-2 rounded-lg border-2 transition-all duration-200 ${
+        className={`relative flex items-center justify-between gap-3 overflow-hidden cursor-pointer px-4 py-2 rounded-xl border transition-all duration-200 ${
           isSelected
-            ? "bg-foreground border-transparent shadow-xl"
-            : "bg-background border-border hover:border-foreground/30"
+            ? "border-emerald-500/40 bg-emerald-900/10 ring-1 ring-emerald-400/20 dark:border-emerald-400/30 dark:bg-[#0d3b2e]"
+            : "border-border bg-muted/20 hover:border-emerald-400/30 hover:bg-emerald-500/5 dark:border-white/[0.08] dark:bg-white/[0.02]"
         }`}
       >
         {/* Left Content */}
@@ -294,7 +323,7 @@ const GiftCardPage = () => {
           {/* Name */}
           <p
             className={`text-xs font-black uppercase tracking-tight text-left leading-tight ${
-              isSelected ? "text-background" : "text-foreground"
+              isSelected ? ACCENT : "text-foreground"
             }`}
           >
             {card.name}
@@ -303,7 +332,7 @@ const GiftCardPage = () => {
 
         {/* Check */}
         {isSelected && (
-          <CheckCircle2 className="w-4 h-4 text-background/70 shrink-0" />
+          <CheckCircle2 className={`w-4 h-4 shrink-0 ${ACCENT}`} />
         )}
       </button>
     );
@@ -323,24 +352,24 @@ const GiftCardPage = () => {
                             <button
                               key={country.name}
                               onClick={() => setSelectedCountry(country.name)}
-                              className={`flex items-center justify-between cursor-pointer px-4 py-3.5 rounded-xl border-2 transition-all duration-200 ${
+                              className={`flex items-center justify-between cursor-pointer px-4 py-3.5 rounded-2xl border transition-all duration-200 ${
                                 isSelected
-                                  ? "bg-foreground border-transparent shadow-xl"
-                                  : "bg-background border-none hover:border-foreground/30"
+                                  ? "border-emerald-500/40 bg-emerald-900/10 ring-1 ring-emerald-400/20 dark:border-emerald-400/30 dark:bg-[#0d3b2e]"
+                                  : "border-border bg-muted/20 hover:border-emerald-400/30 hover:bg-emerald-500/5 dark:border-white/[0.08] dark:bg-white/[0.02]"
                               }`}
                             >
                               <div className="flex items-center gap-3">
                                 <span className="text-xl">{country.flag}</span>
                                 <div className="text-left">
-                                  <p className={`text-[10px] font-black uppercase tracking-widest ${isSelected ? "text-background/60" : "text-muted-foreground"}`}>
+                                  <p className={`text-[10px] font-black uppercase tracking-widest ${isSelected ? ACCENT : "text-muted-foreground"}`}>
                                     {country.currency}
                                   </p>
-                                  <p className={`text-xs font-black uppercase tracking-tight ${isSelected ? "text-background" : "text-foreground"}`}>
+                                  <p className={`text-xs font-black uppercase tracking-tight ${isSelected ? ACCENT : "text-foreground"}`}>
                                     {country.name}
                                   </p>
                                 </div>
                               </div>
-                              {isSelected && <CheckCircle2 className="w-3.5 h-3.5 text-background/70 shrink-0" />}
+                              {isSelected && <CheckCircle2 className={`w-3.5 h-3.5 ${ACCENT} shrink-0`} />}
                             </button>
                           );
                         })}
@@ -360,25 +389,25 @@ const GiftCardPage = () => {
                           type="number"
                           value={amount}
                           onChange={(e) => setAmount(e.target.value)}
-                          className="w-full bg-muted/30 border-2 border-border rounded-xl p-3 pl-14 text-sm font-black tracking-tight focus:border-foreground focus:outline-none transition-all placeholder:text-muted-foreground/50"
+                          className={`${INPUT} p-3 pl-14 text-sm font-black tracking-tight`}
                           placeholder="0.00"
                         />
                       </div>
-                      
+
                       {/* USD Conversion Display */}
                       {usdAmount && (
-                        <div className="bg-primary/10 border border-primary/20 rounded-xl p-3 flex items-center justify-between">
+                        <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-3 flex items-center justify-between">
                           <div className="flex items-center gap-2">
-                            <DollarSign className="w-4 h-4 text-primary" />
+                            <DollarSign className={`w-4 h-4 ${ACCENT}`} />
                             <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
                               USD Value
                             </span>
                           </div>
                           <div className="text-right">
                             {converting ? (
-                              <Loader2 className="w-4 h-4 text-primary animate-spin" />
+                              <Loader2 className={`w-4 h-4 ${ACCENT} animate-spin`} />
                             ) : (
-                              <span className="text-sm font-black text-green-500">
+                              <span className={`text-sm font-black ${ACCENT}`}>
                                 ${usdAmount.toFixed(2)}
                               </span>
                             )}
@@ -403,8 +432,8 @@ const GiftCardPage = () => {
                         <div className="flex-1">
                           <input type="file" id="frontImage" accept="image/*" onChange={handleFrontImageUpload} className="hidden" />
                           <label htmlFor="frontImage" className="cursor-pointer block">
-                            <div className={`border-2 border-dashed rounded-xl overflow-hidden transition-all h-40 ${
-                              frontImage ? "border-primary bg-primary/5" : "border-border bg-muted/10 hover:border-foreground/30"
+                            <div className={`border-2 border-dashed rounded-2xl overflow-hidden transition-all h-40 ${
+                              frontImage ? "border-emerald-400/50 bg-emerald-500/5" : "border-border bg-muted/10 hover:border-emerald-400/40 hover:bg-emerald-500/5"
                             }`}>
                               {frontImage ? (
                                 <div className="w-full h-full relative">
@@ -414,7 +443,7 @@ const GiftCardPage = () => {
                                     className="w-full h-full object-cover"
                                   />
                                   <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center gap-2 opacity-0 hover:opacity-100 transition-opacity">
-                                    <CheckCircle2 className="w-6 h-6 text-primary" />
+                                    <CheckCircle2 className="w-6 h-6 text-emerald-300" />
                                     <p className="text-[10px] font-black text-white">Front Uploaded</p>
                                   </div>
                                 </div>
@@ -437,8 +466,8 @@ const GiftCardPage = () => {
                         <div className="flex-1">
                           <input type="file" id="backImage" accept="image/*" onChange={handleBackImageUpload} className="hidden" />
                           <label htmlFor="backImage" className="cursor-pointer block">
-                            <div className={`border-2 border-dashed rounded-xl overflow-hidden transition-all h-40 ${
-                              backImage ? "border-primary bg-primary/5" : "border-border bg-muted/10 hover:border-foreground/30"
+                            <div className={`border-2 border-dashed rounded-2xl overflow-hidden transition-all h-40 ${
+                              backImage ? "border-emerald-400/50 bg-emerald-500/5" : "border-border bg-muted/10 hover:border-emerald-400/40 hover:bg-emerald-500/5"
                             }`}>
                               {backImage ? (
                                 <div className="w-full h-full relative">
@@ -448,7 +477,7 @@ const GiftCardPage = () => {
                                     className="w-full h-full object-cover"
                                   />
                                   <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center gap-2 opacity-0 hover:opacity-100 transition-opacity">
-                                    <CheckCircle2 className="w-6 h-6 text-primary" />
+                                    <CheckCircle2 className="w-6 h-6 text-emerald-300" />
                                     <p className="text-[10px] font-black text-white">Back Uploaded</p>
                                   </div>
                                 </div>
@@ -470,7 +499,7 @@ const GiftCardPage = () => {
 
                       <div className="grid grid-cols-2 gap-2">
                         {["Full card visible", "readable code", "No blur or crop", "Good lighting"].map((req) => (
-                          <div key={req} className="flex items-center gap-1.5 bg-muted/30 border border-border/50 rounded-lg px-3 py-2">
+                          <div key={req} className={`${TILE} flex items-center gap-1.5 px-3 py-2`}>
                             <CheckCircle2 className="w-3 h-3 text-muted-foreground shrink-0" />
                             <span className="text-[10px] font-black uppercase tracking-tight text-muted-foreground">{req}</span>
                           </div>
@@ -487,7 +516,7 @@ const GiftCardPage = () => {
                         type="text"
                         value={cardCode}
                         onChange={(e) => setCardCode(e.target.value.toUpperCase())}
-                        className="w-full bg-muted/30 border-2 border-border rounded-xl p-3 text-sm font-black tracking-[0.2em] focus:border-foreground focus:outline-none transition-all text-center placeholder:text-muted-foreground/50 placeholder:tracking-normal"
+                        className={`${INPUT} p-3 text-sm font-black tracking-[0.2em] text-center`}
                         placeholder="XXXX-XXXX-XXXX"
                         maxLength={19}
                       />
@@ -496,17 +525,17 @@ const GiftCardPage = () => {
                       </p>
 
                       {/* Review summary */}
-                      <div className="bg-foreground text-background rounded-[1rem] p-4 space-y-2.5 relative overflow-hidden">
-                        <Gift className="absolute -right-4 -top-4 w-16 h-16 opacity-10" />
-                        <p className="text-[9px] font-black uppercase tracking-[0.2em] opacity-60 mb-2">Submission Summary</p>
+                      <div className="bg-[#0d3b2e] text-emerald-50 rounded-3xl p-4 space-y-2.5 relative overflow-hidden border border-emerald-400/20">
+                        <Gift className="absolute -right-4 -top-4 w-16 h-16 text-emerald-300 opacity-10" />
+                        <p className="text-[9px] font-black uppercase tracking-[0.2em] text-emerald-200/60 mb-2">Submission Summary</p>
                         {[
                           { label: "Card Type", value: selectedCardType },
                           { label: "Region", value: `${selectedCountry} · ${getSelectedCountryData()?.currency}` },
                           { label: "Amount", value: `${getSelectedCountryData()?.currency} ${amount}` },
                           { label: "Code", value: cardCode || "—" },
                         ].map(({ label, value }) => (
-                          <div key={label} className="flex items-center justify-between border-b border-background/10 pb-2 last:border-0 last:pb-0">
-                            <span className="text-[10px] font-black uppercase tracking-widest opacity-50">{label}</span>
+                          <div key={label} className="flex items-center justify-between border-b border-emerald-400/15 pb-2 last:border-0 last:pb-0">
+                            <span className="text-[10px] font-black uppercase tracking-widest text-emerald-200/50">{label}</span>
                             <span className="text-xs font-black tracking-tight">{value}</span>
                           </div>
                         ))}
@@ -519,7 +548,7 @@ const GiftCardPage = () => {
                     {currentStep > 1 && (
                       <button
                         onClick={prevStep}
-                        className="flex-1 bg-muted text-foreground py-3 rounded-lg font-black uppercase tracking-widest text-xs flex items-center justify-center gap-2 hover:bg-muted/70 transition-all cursor-pointer"
+                        className={`${SECONDARY_BTN} flex-1 py-3`}
                       >
                         Back
                       </button>
@@ -528,11 +557,7 @@ const GiftCardPage = () => {
                       <button
                         onClick={nextStep}
                         disabled={!canProceed()}
-                        className={`flex-1 py-3 rounded-lg font-black uppercase tracking-widest text-xs flex items-center justify-center gap-2 transition-all ${
-                          canProceed()
-                            ? "bg-foreground text-background cursor-pointer hover:opacity-90 shadow-xl"
-                            : "bg-muted text-muted-foreground cursor-not-allowed"
-                        }`}
+                        className={`${PRIMARY_BTN} flex-1 py-3`}
                       >
                         {converting && currentStep === 3 ? (
                           <>
@@ -584,11 +609,7 @@ const GiftCardPage = () => {
                           router.push(`/user-dashboard/FUND_ACCOUNT/gift-card/submit?${params.toString()}`);
                         }}
                         disabled={!canProceed()}
-                        className={`flex-1 py-3 rounded-xl font-black uppercase tracking-widest text-xs flex items-center justify-center gap-2 transition-all ${
-                          canProceed()
-                            ? "bg-foreground text-background cursor-pointer hover:opacity-90 shadow-xl"
-                            : "bg-muted text-muted-foreground cursor-not-allowed"
-                        }`}
+                        className={`${PRIMARY_BTN} flex-1 py-3.5`}
                       >
                         Submit <ChevronRight className="w-3.5 h-3.5" />
                       </button>
@@ -601,36 +622,38 @@ const GiftCardPage = () => {
               <div className="w-full lg:w-[340px] space-y-4">
 
                 {/* Total Value Card */}
-                <div className="bg-foreground text-background p-5 rounded-[1rem] relative overflow-hidden">
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.06),transparent_50%)]" />
-                  <Gift className="absolute -right-4 -top-4 w-20 h-20 opacity-10" />
-                  <p className="text-[9px] font-black uppercase tracking-[0.2em] opacity-50 mb-1.5 relative z-10">
+                <div className={`${CARD} p-5 relative overflow-hidden group`}>
+                  <Gift className="absolute -right-4 -top-4 w-20 h-20 text-emerald-400 opacity-[0.06]" />
+                  <div className={`inline-flex w-fit rounded-full p-2.5 mb-3 ${GREEN_TILE}`}>
+                    <Gift className={`w-5 h-5 ${ACCENT}`} />
+                  </div>
+                  <p className="text-xs font-medium text-muted-foreground mb-1 relative z-10">
                     Total Approved Value
                   </p>
-                  <h3 className="text-2xl font-black tracking-tighter relative z-10">
+                  <h3 className={`text-3xl font-extrabold tracking-tight ${ACCENT} relative z-10`}>
                     {getSelectedCountryData()?.currency || "$"}
                     {totalApproved.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                   </h3>
-                  <p className="text-[9px] font-black uppercase tracking-widest opacity-40 mt-1 relative z-10">
+                  <p className="text-[10px] font-semibold text-muted-foreground mt-1 relative z-10">
                     Lifetime approved deposits
                   </p>
                 </div>
 
                 {/* History */}
-                <div className="bg-card border border-border rounded-[1rem] p-4 space-y-3">
+                <div className={`${CARD} p-4 md:p-5 space-y-4`}>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Gift className="w-3.5 h-3.5 text-muted-foreground" />
-                      <p className="text-[10px] font-black uppercase tracking-widest">
+                      <Gift className={`w-4 h-4 ${ACCENT}`} />
+                      <p className="text-sm font-bold text-foreground">
                         Card History
                       </p>
                     </div>
                     {giftCards.length > 5 && (
                       <Link
                         href="/user-dashboard/FUND_ACCOUNT/gift-card/history"
-                        className="text-[9px] font-black uppercase text-primary hover:opacity-80 transition-opacity"
+                        className={`text-xs font-semibold ${ACCENT} hover:underline`}
                       >
-                        View All
+                        View all
                       </Link>
                     )}
                   </div>
@@ -643,10 +666,10 @@ const GiftCardPage = () => {
                       </div>
                     ) : giftCards.length === 0 ? (
                       <div className="text-center py-8 text-muted-foreground">
-                        <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center mx-auto mb-2">
-                          <Gift className="w-4 h-4 opacity-40" />
+                        <div className={`mx-auto mb-3 h-12 w-12 rounded-full ${GREEN_TILE} flex items-center justify-center`}>
+                          <Gift className="w-5 h-5 text-muted-foreground" />
                         </div>
-                        <p className="text-[10px] font-black uppercase tracking-widest opacity-50">No submissions yet</p>
+                        <p className="text-xs">No submissions yet</p>
                       </div>
                     ) : (
                       giftCards.map((card, index) => {
@@ -661,28 +684,28 @@ const GiftCardPage = () => {
                         return (
                           <div
                             key={card._id}
-                            className={`flex bg-muted/30 border border-border/50 px-3 py-2.5 rounded-xl items-center justify-between hover:border-foreground/20 transition-all ${isHiddenOnDesktop ? 'lg:hidden' : ''}`}
+                            className={`${TILE} ${isHiddenOnDesktop ? 'lg:hidden' : ''} flex px-4 py-3 items-center justify-between hover:border-emerald-400/30 transition-all`}
                           >
-                            <div className="flex items-center gap-2.5">
-                              <div className="p-1.5 bg-background rounded-lg shrink-0">
-                                <Gift className="w-3.5 h-3.5 text-muted-foreground" />
+                            <div className="flex items-center gap-3">
+                              <div className={`p-2 rounded-full ${GREEN_TILE} shrink-0`}>
+                                <Gift className={`w-4 h-4 ${ACCENT}`} />
                               </div>
                               <div>
-                                <p className="text-[11px] font-black uppercase tracking-tight">
+                                <p className="text-xs font-semibold text-foreground">
                                   {card.cardType}
                                 </p>
-                                <p className="text-[9px] font-black uppercase text-muted-foreground">
+                                <p className="text-[11px] text-muted-foreground">
                                   {formattedDate}
                                 </p>
                               </div>
                             </div>
                             <div className="text-right">
-                              <p className="text-xs font-black tracking-tighter">
+                              <p className={`text-sm font-black tracking-tight ${ACCENT}`}>
                                 +{card.currency} {card.amount.toLocaleString()}
                               </p>
                               <div className="flex items-center justify-end gap-1 mt-0.5">
                                 {style.icon}
-                                <p className={`text-[8px] font-black uppercase tracking-widest ${style.text}`}>
+                                <p className={`text-[10px] font-bold uppercase tracking-wider ${style.text}`}>
                                   {style.label}
                                 </p>
                               </div>

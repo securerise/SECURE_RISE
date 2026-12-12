@@ -373,7 +373,7 @@ export default function BrokerBotArchitecture() {
           <div className="max-w-2xl">
 
             <h2
-              className={`${montserrat.className} text-3xl font-black leading-[1.1] uppercase tracking-tight text-foreground md:text-3xl`}
+              className={`${montserrat.className} text-2xl font-black leading-[1.1] uppercase tracking-tight text-foreground md:text-3xl`}
             >
               How Our Broker Bot Works &amp; What It&apos;s Trained With.
             </h2>

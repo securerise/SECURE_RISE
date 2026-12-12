@@ -53,7 +53,7 @@ export default function TradingPlatforms() {
         {/* Header */}
         <div className="mb-12 text-center md:mb-10">
           <h2
-            className={`${montserrat.className} text-3xl font-black uppercase leading-tight tracking-tight text-foreground md:text-3xl`}
+            className={`${montserrat.className} text-2xl font-black uppercase leading-tight tracking-tight text-foreground md:text-3xl`}
           >
             Available Trading Platforms
           </h2>

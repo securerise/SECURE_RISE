@@ -187,7 +187,7 @@ const MakePaymentPage = () => {
 
   return (
     <div className="w-full pt-4 md:pt-8">
-      <div className="max-w-7xl mx-auto space-y-6">
+      <div className="max-w-7xl mx-auto space-y-6 mb-5 lg:mb-0">
 
         {/* Nav Header */}
         <div className="flex items-center justify-between">

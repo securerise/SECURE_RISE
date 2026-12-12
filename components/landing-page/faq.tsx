@@ -77,7 +77,7 @@ export default function FAQSection() {
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
         {/* LEFT — stays fixed while the right side scrolls */}
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <h2 className="mb-1 text-4xl font-black uppercase leading-[0.95] tracking-tighter md:text-4xl">
+          <h2 className="mb-1 text-2xl font-black uppercase leading-[0.95] tracking-tighter md:text-3xl">
             Questions ?
           </h2>
 

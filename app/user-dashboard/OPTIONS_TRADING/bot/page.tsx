@@ -422,15 +422,17 @@ export default function TradingBotsPage() {
             )}
           </div>
 
-          {/* Live execution notice */}
-          <div className={`${TILE} flex gap-3 border-amber-500/20 p-4`}>
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
-            <p className="text-xs leading-relaxed text-muted-foreground">
-              <span className="font-semibold text-foreground">Live bot execution is not yet enabled.</span>{" "}
-              Live subscriptions can be purchased now, but real-money trading is not active yet. The free Demo
-              Bot trades on virtual demo funds only.
-            </p>
-          </div>
+          {/* Live execution notice — hidden once a live plan is active */}
+          {!liveActive && (
+            <div className={`${TILE} flex gap-3 border-amber-500/20 p-4`}>
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                <span className="font-semibold text-foreground">Live bot execution is not yet enabled.</span>{" "}
+                Live subscriptions can be purchased now, but real-money trading is not active yet. The free Demo
+                Bot trades on virtual demo funds only.
+              </p>
+            </div>
+          )}
 
           {/* Plans */}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">

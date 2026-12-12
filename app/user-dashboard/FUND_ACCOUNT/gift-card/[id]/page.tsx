@@ -24,6 +24,38 @@ import {
   X,
 } from "lucide-react";
 
+// ─── DESIGN TOKENS (near-black cards + dark-green glow from the top edge) ────
+const CARD =
+  "bg-card border border-border rounded-3xl " +
+  "dark:bg-[#070908] dark:border-white/[0.07] dark:border-t-emerald-400/25 " +
+  "dark:bg-[linear-gradient(180deg,rgba(16,185,129,0.11)_0%,rgba(16,185,129,0.03)_30%,rgba(0,0,0,0)_60%)]";
+
+const TILE =
+  "rounded-2xl border border-border bg-muted/30 " +
+  "dark:border-white/[0.08] dark:bg-[#0b0d0c] " +
+  "dark:bg-[linear-gradient(180deg,rgba(16,185,129,0.06)_0%,rgba(0,0,0,0)_55%)]";
+
+const ACCENT = "text-emerald-600 dark:text-emerald-300";
+
+const GREEN_TILE =
+  "bg-emerald-900/10 dark:bg-[#0d3b2e] border border-emerald-500/20 dark:border-emerald-400/20";
+
+const PRIMARY_BTN =
+  "flex items-center justify-center gap-2 rounded-full border border-emerald-400/30 " +
+  "bg-[#0d3b2e] text-emerald-100 font-bold text-sm transition-all duration-200 cursor-pointer " +
+  "hover:bg-[#11503d] hover:border-emerald-400/50 active:scale-[0.98] " +
+  "disabled:opacity-50 disabled:cursor-not-allowed";
+
+const SECONDARY_BTN =
+  "flex items-center justify-center gap-2 rounded-full border border-border bg-muted/40 " +
+  "text-foreground font-semibold text-sm cursor-pointer transition-all " +
+  "dark:border-white/15 dark:bg-white/[0.04] hover:bg-muted dark:hover:bg-white/[0.08] " +
+  "disabled:opacity-50 disabled:cursor-not-allowed";
+
+const INPUT =
+  "w-full rounded-2xl border border-border bg-muted/30 text-foreground outline-none transition-all " +
+  "dark:border-white/10 dark:bg-white/[0.03] " +
+  "placeholder:text-muted-foreground/60 focus:border-emerald-400/40 focus:ring-2 focus:ring-emerald-400/10";
 
 const GiftCardSubmitPage = () => {
 
@@ -190,33 +222,32 @@ const GiftCardSubmitPage = () => {
 
   return (
     <div className="w-full pt-4 md:pt-8">
-          <div className="max-w-7xl mx-auto space-y-6">
+          <div className="max-w-7xl mx-auto space-y-6 mb-5 lg:mb-0">
 
             {/* Nav Header */}
-            <div className="flex items-center justify-between">
-              <div className="space-y-1">
-                <h1 className="text-2xl md:text-3xl font-black uppercase tracking-tighter">
+            <section className="flex items-center justify-between">
+              <div className="space-y-1.5">
+                <h1 className="text-2xl md:text-2xl font-extrabold tracking-tight leading-none flex items-center gap-4 text-foreground">
                   Checkout
                 </h1>
-                <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground flex items-center gap-2">
-                  <ShieldCheck className="w-3 h-3 text-primary" /> Secure Gift
-                  Card Verification
+                <p className="text-sm text-muted-foreground flex items-center gap-2">
+                  <ShieldCheck className={`w-4 h-4 ${ACCENT}`} /> Secure Gift Card Verification
                 </p>
               </div>
               <Link href="/user-dashboard/FUND_ACCOUNT/gift-card">
-                <button className="flex items-center gap-2 hover:bg-muted p-2 px-3 cursor-pointer rounded-lg text-[10px] font-black uppercase tracking-widest transition-all">
+                <button className={`${SECONDARY_BTN} px-4 py-2.5`}>
                   <ArrowLeft className="w-4 h-4" /> Cancel
                 </button>
               </Link>
-            </div>
+            </section>
 
             {/* Main card */}
-            <div className="flex flex-col lg:flex-row gap-7 lg:10">
-              <div className="bg-card border border-border rounded-[1rem] overflow-hidden shadow-2xl lg:w-[70%]">
+            <div className="flex flex-col lg:flex-row gap-7 lg:gap-10">
+              <div className={`${CARD} overflow-hidden lg:w-[70%]`}>
                 {/* Method Indicator Bar */}
-                <div className="bg-foreground p-3 py-2 sm:px-4 sm:py-1 text-background flex justify-between flex-wrap items-center gap-1 sm:gap-4">
+                <div className="bg-[#0d3b2e] p-3 py-2 sm:px-4 sm:py-3 text-emerald-50 flex justify-between flex-wrap items-center gap-1 sm:gap-4 border-b border-emerald-400/20">
                   <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-                    <div className="bg-primary/20 p-2 sm:p-3 rounded-xl flex items-center justify-center">
+                    <div className={`p-2 sm:p-3 rounded-xl flex items-center justify-center ${GREEN_TILE}`}>
                       {getCardImage(cardType) ? (
                         <img
                           src={getCardImage(cardType)}
@@ -228,7 +259,7 @@ const GiftCardSubmitPage = () => {
                       )}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest opacity-60">
+                      <p className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-emerald-200/60">
                         Gift Card Type
                       </p>
                       <p className="text-sm sm:text-xl font-black uppercase tracking-tight flex items-center gap-1 sm:gap-2 truncate">
@@ -238,10 +269,10 @@ const GiftCardSubmitPage = () => {
                     </div>
                   </div>
                   <div className="flex sm:block items-center justify-between sm:text-right w-full sm:w-auto">
-                    <p className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest opacity-60">
+                    <p className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-emerald-200/60">
                       Card Value
                     </p>
-                    <p className="text-lg sm:text-xl font-black tracking-tight text-green-500">
+                    <p className="text-lg sm:text-xl font-black tracking-tight text-emerald-300">
                       {currency} {parseFloat(amount).toLocaleString()}
                     </p>
                   </div>
@@ -264,8 +295,8 @@ const GiftCardSubmitPage = () => {
       }}
     />
   ) : (
-    <div className="absolute inset-0 flex items-center justify-center bg-foreground">
-      <Gift className="w-16 h-16 text-background" />
+    <div className="absolute inset-0 flex items-center justify-center bg-[#0d3b2e]">
+      <Gift className="w-16 h-16 text-emerald-200" />
     </div>
   )}
 
@@ -282,7 +313,7 @@ const GiftCardSubmitPage = () => {
                       </div>
 
                       {/* Card Details Summary */}
-                      <div className="space-y-3 bg-muted/30 border border-border/50 rounded-xl p-4">
+                      <div className={`${TILE} space-y-3 p-4`}>
                         <h4 className="text-xs font-black text-foreground mb-3">
                           Submission Details:
                         </h4>
@@ -297,13 +328,13 @@ const GiftCardSubmitPage = () => {
                           </div>
                           <div className="flex justify-between">
                             <span className="text-muted-foreground">Amount:</span>
-                            <span className="font-black text-primary">
+                            <span className={`font-black ${ACCENT}`}>
                               {currency} {amount}
                             </span>
                           </div>
                           <div className="flex justify-between">
                             <span className="text-muted-foreground">Status:</span>
-                            <span className="font-black text-orange-500">
+                            <span className="font-black text-amber-500">
                               Pending Review
                             </span>
                           </div>
@@ -349,12 +380,12 @@ const GiftCardSubmitPage = () => {
                           Gift Card Code
                         </label>
                         <div className="group relative">
-                          <div className="w-full bg-muted/30 border-2 border-border rounded-xl p-4 pr-14 text-sm font-black tracking-wider break-all">
+                          <div className={`${TILE} w-full p-4 pr-14 text-sm font-black tracking-wider break-all`}>
                             {code}
                           </div>
                           <button
                             onClick={handleCopy}
-                            className="absolute right-3 cursor-pointer top-1/2 -translate-y-1/2 bg-foreground text-background p-2 rounded-lg hover:scale-105 transition-all shadow-lg active:scale-95"
+                            className="absolute right-3 cursor-pointer top-1/2 -translate-y-1/2 bg-[#0d3b2e] border border-emerald-400/30 text-emerald-100 p-2 rounded-xl hover:bg-[#11503d] transition-all shadow-lg active:scale-95"
                           >
                             {copied ? (
                               <Check className="w-4 h-4" />
@@ -364,7 +395,7 @@ const GiftCardSubmitPage = () => {
                           </button>
                         </div>
                         <div className="flex items-center gap-3">
-                          <span className="bg-primary/10 text-primary text-[9px] font-black px-2 py-1 rounded uppercase tracking-widest">
+                          <span className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/20 text-[9px] font-black px-2 py-1 rounded-full uppercase tracking-widest">
                             Code verified by staff
                           </span>
                         </div>
@@ -378,7 +409,7 @@ const GiftCardSubmitPage = () => {
                           value={description}
                           onChange={(e) => setDescription(e.target.value)}
                           placeholder="Add any additional information (address, notes, etc.)"
-                          className="w-full bg-muted/30 border-2 border-border rounded-xl p-4 text-sm focus:border-foreground focus:outline-none transition-all placeholder:text-muted-foreground/50 resize-none"
+                          className={`${INPUT} p-4 text-sm resize-none`}
                           rows={3}
                           maxLength={500}
                         />
@@ -395,7 +426,7 @@ const GiftCardSubmitPage = () => {
                         <button
                           type="submit"
                           disabled={isSubmitting}
-                          className="w-full bg-foreground cursor-pointer text-background px-5 py-3.5 rounded-xl font-black uppercase tracking-widest text-xs flex items-center justify-center gap-3 hover:opacity-90 transition-all shadow-2xl disabled:opacity-30 disabled:cursor-not-allowed group"
+                          className={`${PRIMARY_BTN} w-full py-3.5`}
                         >
                           {isSubmitting ? (
                             <>
@@ -421,7 +452,7 @@ const GiftCardSubmitPage = () => {
               <div className="flex flex-col lg:flex-row gap-6 items-start lg:w-[30%]">
 
                 {/* ⚠️ GIFT CARD WARNING BANNER */}
-                <div className="relative overflow-hidden rounded-[1.2rem] border-2 border-orange-500/30 bg-gradient-to-br from-orange-500/15 via-yellow-500/10 to-orange-500/5 bg-white/80 dark:bg-transparent p-4 md:p-5 backdrop-blur-sm shadow-sm dark:shadow-none w-full">
+                <div className="relative overflow-hidden rounded-3xl border-2 border-orange-500/30 bg-gradient-to-br from-orange-500/15 via-yellow-500/10 to-orange-500/5 p-4 md:p-5 backdrop-blur-sm w-full">
 
                   {/* Background Effects */}
                   <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,0,0,0.04),transparent_45%)] dark:bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.08),transparent_35%)]" />
@@ -548,7 +579,7 @@ const GiftCardSubmitPage = () => {
             </h3>
             <p className="text-muted-foreground text-sm mb-6">
               Your{" "}
-              <span className="text-primary font-bold">
+              <span className="text-emerald-600 dark:text-emerald-300 font-bold">
                 {giftCardData.cardType}
               </span>{" "}
               gift card worth{" "}
@@ -573,7 +604,7 @@ const GiftCardSubmitPage = () => {
               </div>
               <div className="flex items-center justify-between text-sm">
                 <span className="text-muted-foreground">Amount</span>
-                <span className="text-primary font-black text-base">
+                <span className="text-emerald-600 dark:text-emerald-300 font-black text-base">
                   {giftCardData.currency}{" "}
                   {parseFloat(giftCardData.amount).toLocaleString()}
                 </span>
@@ -596,8 +627,8 @@ const GiftCardSubmitPage = () => {
                 </span>
               </div>
             </div>
-            <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-3 mb-6">
-              <p className="text-[10px] text-yellow-800 font-black text-center">
+            <div className="bg-amber-500/10 border border-amber-500/20 rounded-2xl p-3 mb-6">
+              <p className="text-[10px] text-amber-600 dark:text-amber-300 font-black text-center">
                 ⏱️ Review typically takes 24-48 hours. You'll receive an email
                 once approved.
               </p>
@@ -608,7 +639,7 @@ const GiftCardSubmitPage = () => {
                 e.stopPropagation();
                 router.push("/user-dashboard/transactions");
               }}
-              className="w-full py-3 rounded-xl bg-primary text-primary-foreground font-extrabold text-sm hover:opacity-90 transition-opacity cursor-pointer"
+              className={`${PRIMARY_BTN} w-full py-3.5`}
             >
               View Gift Card History
             </button>

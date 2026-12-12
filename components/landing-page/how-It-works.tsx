@@ -112,7 +112,7 @@ export default function WhyPlatformSection() {
       {/* Header */}
       <div className="mb-5">
 
-        <h2 className="text-3xl md:text-3xl font-black uppercase tracking-tighter mb-1 text-foreground">
+        <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter mb-1 text-foreground">
           How It Works
         </h2>
 

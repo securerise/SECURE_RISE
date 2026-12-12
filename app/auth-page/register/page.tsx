@@ -94,7 +94,7 @@ export default function SignupPage() {
       <div className="relative flex min-h-screen flex-col px-6 py-10 sm:px-10">
         {/* Logo - mobile only (right panel is hidden) */}
         <Link href="/" className="lg:hidden mx-auto">
-          <span className={`${montserrat.className} text-2xl font-black italic tracking-tight uppercase`}>
+          <span className={`${montserrat.className} text-1xl font-black italic tracking-tight uppercase`}>
             SECURE<span className="text-emerald-500 not-italic ml-1">RISE</span>
           </span>
         </Link>

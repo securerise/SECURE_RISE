@@ -294,7 +294,7 @@ export default function WithdrawPage() {
 
   return (
     <div className="w-full pt-4 mb-5 md:pt-10">
-      <div className="max-w-6xl mx-auto space-y-6">
+      <div className="max-w-5xl mx-auto space-y-6">
         {/* Header */}
         <div>
           <h1 className="text-2xl font-extrabold tracking-tight text-foreground">

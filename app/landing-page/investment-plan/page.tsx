@@ -74,10 +74,10 @@ const PLANS: Plan[] = [
   {
     id: "starter",
     name: "Starter Rise",
-    price: 100,
+    price: 300,
     duration: "14 Days",
-    roi: 50,
-    totalEarnings: 150,
+    roi: 40,
+    totalEarnings: 420,
     botDays: 0,
     includesBot: false,
     description: "A low-cost way to start earning daily returns on your investment.",
@@ -91,34 +91,34 @@ const PLANS: Plan[] = [
   {
     id: "basic",
     name: "Basic Growth",
-    price: 200,
-    duration: "14 Days",
-    roi: 50,
-    totalEarnings: 300,
-    botDays: 0,
-    includesBot: false,
-    description: "More capital, same daily earning cycle — upgrade to $500+ for the SR Bot bonus.",
-    benefits: [
-      "Daily profit topping every 24 hours",
-      "Priority trade allocation",
-      "Daily earnings tracking",
-      "Secure capital protection",
-    ],
-  },
-  {
-    id: "pro",
-    name: "Pro Trader",
     price: 500,
     duration: "14 Days",
     roi: 50,
     totalEarnings: 750,
     botDays: 30,
-    popular: true,
     includesBot: true,
     description: "Daily returns plus a free SR Trading Bot bonus when you fund your broker account.",
     benefits: [
       "Daily profit topping every 24 hours",
       "Free SR Bot bonus — 30 days once you fund your broker",
+      "Priority trade allocation",
+      "Daily earnings tracking",
+    ],
+  },
+  {
+    id: "pro",
+    name: "Pro Trader",
+    price: 800,
+    duration: "14 Days",
+    roi: 60,
+    totalEarnings: 1280,
+    botDays: 45,
+    popular: true,
+    includesBot: true,
+    description: "Higher daily returns and a longer free bot bonus for serious, consistent growth.",
+    benefits: [
+      "Daily profit topping every 24 hours",
+      "Free SR Bot bonus — 45 days once you fund your broker",
       "Diversified trade pool access",
       "Priority withdrawal processing",
     ],
@@ -128,25 +128,25 @@ const PLANS: Plan[] = [
     name: "Advanced Wealth",
     price: 1000,
     duration: "14 Days",
-    roi: 50,
-    totalEarnings: 1500,
-    botDays: 45,
+    roi: 70,
+    totalEarnings: 1700,
+    botDays: 60,
     includesBot: true,
-    description: "Bigger returns and a longer free bot bonus for serious, consistent growth.",
+    description: "Bigger returns and an extended free bot bonus for serious, consistent growth.",
     benefits: [
       "Daily profit topping every 24 hours",
-      "Free SR Bot bonus — 45 days once you fund your broker",
+      "Free SR Bot bonus — 60 days once you fund your broker",
       "Dedicated account monitoring",
       "Real-time audit access",
     ],
   },
   {
-    id: "elite",
-    name: "Elite Investor",
-    price: 5000,
+    id: "master",
+    name: "Master Trader",
+    price: 2000,
     duration: "14 Days",
-    roi: 50,
-    totalEarnings: 7500,
+    roi: 80,
+    totalEarnings: 3600,
     botDays: 90,
     includesBot: true,
     description: "Institutional-scale returns with a full quarter of free bot access.",
@@ -154,7 +154,24 @@ const PLANS: Plan[] = [
       "Daily profit topping every 24 hours",
       "Free SR Bot bonus — 90 days once you fund your broker",
       "Custom risk configurations",
+      "Priority support line",
+    ],
+  },
+  {
+    id: "elite",
+    name: "Elite Investor",
+    price: 5000,
+    duration: "14 Days",
+    roi: 90,
+    totalEarnings: 9500,
+    botDays: 120,
+    includesBot: true,
+    description: "Premium returns with months of free bot access — built for long-term growth.",
+    benefits: [
+      "Daily profit topping every 24 hours",
+      "Free SR Bot bonus — 120 days once you fund your broker",
       "VIP support line",
+      "Maximum security protocols",
     ],
   },
   {
@@ -162,8 +179,8 @@ const PLANS: Plan[] = [
     name: "Secure Partner",
     price: 10000,
     duration: "14 Days",
-    roi: 50,
-    totalEarnings: 15000,
+    roi: 100,
+    totalEarnings: 20000,
     botDays: 180,
     includesBot: true,
     description: "Maximum returns and six months of free bot access — built for long-term partners.",
@@ -222,17 +239,6 @@ const CAPACITY: Record<string, Capacity> = {
     support: "Standard",
   },
   basic: {
-    botAccess: "Not included",
-    accounts: "1",
-    positions: "—",
-    lotSize: "—",
-    strategies: "—",
-    gridDca: "—",
-    takeProfit: "—",
-    risk: "—",
-    support: "Standard",
-  },
-  pro: {
     botAccess: "Bonus · 30 days",
     accounts: "1",
     positions: "2",
@@ -243,7 +249,7 @@ const CAPACITY: Record<string, Capacity> = {
     risk: "Standard",
     support: "Standard",
   },
-  advanced: {
+  pro: {
     botAccess: "Bonus · 45 days",
     accounts: "2",
     positions: "3",
@@ -254,7 +260,18 @@ const CAPACITY: Record<string, Capacity> = {
     risk: "Advanced",
     support: "Priority",
   },
-  elite: {
+  advanced: {
+    botAccess: "Bonus · 60 days",
+    accounts: "3",
+    positions: "4",
+    lotSize: "Up to 1.50",
+    strategies: "Advanced",
+    gridDca: "16",
+    takeProfit: "5",
+    risk: "Advanced",
+    support: "Priority",
+  },
+  master: {
     botAccess: "Bonus · 90 days",
     accounts: "4",
     positions: "6",
@@ -262,6 +279,17 @@ const CAPACITY: Record<string, Capacity> = {
     strategies: "Advanced",
     gridDca: "20",
     takeProfit: "6",
+    risk: "Pro",
+    support: "Priority",
+  },
+  elite: {
+    botAccess: "Bonus · 120 days",
+    accounts: "6",
+    positions: "8",
+    lotSize: "Up to 5.00",
+    strategies: "Advanced",
+    gridDca: "30",
+    takeProfit: "8",
     risk: "Pro",
     support: "Priority",
   },
@@ -854,8 +882,8 @@ export default function SubscriptionPage() {
         </div>
 
         <div className="overflow-x-auto rounded-2xl border border-emerald-500/20 bg-card shadow-xl shadow-emerald-600/5">
-          <div className="min-w-[1400px]">
-            <div className="grid grid-cols-[1.4fr_repeat(7,1fr)] border-b border-border bg-muted p-5 text-sm font-bold uppercase tracking-wider">
+          <div className="min-w-[1600px]">
+            <div className="grid grid-cols-[1.4fr_repeat(8,1fr)] border-b border-border bg-muted p-5 text-sm font-bold uppercase tracking-wider">
               <div className="text-foreground">Capacity</div>
               {PLANS.map((p) => (
                 <div key={p.id} className="text-center">
@@ -871,7 +899,7 @@ export default function SubscriptionPage() {
               {capacityRows.map(({ label, key }) => (
                 <div
                   key={key}
-                  className="grid grid-cols-[1.4fr_repeat(7,1fr)] items-center gap-2 p-4 transition-colors hover:bg-emerald-500/5"
+                  className="grid grid-cols-[1.4fr_repeat(8,1fr)] items-center gap-2 p-4 transition-colors hover:bg-emerald-500/5"
                 >
                   <div className="text-sm font-semibold text-foreground">{label}</div>
                   {PLANS.map((p) => (
@@ -886,7 +914,7 @@ export default function SubscriptionPage() {
               ))}
 
               {/* Bot bonus row */}
-              <div className="grid grid-cols-[1.4fr_repeat(7,1fr)] items-center gap-2 bg-muted/30 p-4">
+              <div className="grid grid-cols-[1.4fr_repeat(8,1fr)] items-center gap-2 bg-muted/30 p-4">
                 <div className="text-sm font-semibold text-foreground">SR Bot Bonus</div>
                 {PLANS.map((p) => (
                   <div key={p.id} className="text-center text-sm font-semibold text-muted-foreground">

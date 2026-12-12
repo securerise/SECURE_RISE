@@ -1202,7 +1202,7 @@ export default function LearnMorePage() {
             </div>
             <div className="p-5 lg:p-6 space-y-4 text-sm leading-relaxed">
               <p>
-                Our Investment Plans offer a straightforward way to grow your wealth with a fixed 70% daily ROI. Choose from 6 different plan tiers based on your investment amount. All plans run for 14 days with daily ROI payouts credited to your account balance.
+                Our Investment Plans offer a straightforward way to grow your wealth with a daily ROI that scales with your plan tier — from 40% up to 100%. Choose from 7 different plan tiers based on your investment amount. All plans run for 14 days with daily ROI payouts credited to your account balance.
               </p>
 
               <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
@@ -1211,7 +1211,7 @@ export default function LearnMorePage() {
                   Investment Calculator
                 </h3>
                 <p className="text-xs text-muted-foreground">
-                  Use our built-in investment calculator to estimate your returns. Adjust the investment amount and duration (1-30 days) to see projected daily earnings, total profit, and total return. The calculator uses the 70% daily ROI rate for accurate projections.
+                  Use our built-in investment calculator to estimate your returns. Adjust the investment amount and duration (1-30 days) to see projected daily earnings, total profit, and total return. The calculator applies the tiered daily ROI rate (40%–100%) for accurate projections.
                 </p>
               </div>
 
@@ -1221,12 +1221,13 @@ export default function LearnMorePage() {
                   Plan Tiers
                 </h3>
                 <ul className="text-xs text-muted-foreground space-y-2 list-disc list-inside">
-                  <li><strong>Starter Rise ($100-199):</strong> Basic plan with daily ROI payouts and email support</li>
-                  <li><strong>Basic Growth ($200-499):</strong> Priority support and growth dashboard</li>
-                  <li><strong>Pro Trader ($500-999):</strong> 24/7 support, advanced analytics, and fast withdrawals</li>
-                  <li><strong>Advanced Wealth ($1000-4999):</strong> AI trading bot, dedicated manager, and instant withdrawals</li>
-                  <li><strong>Elite Investor ($5000-9999):</strong> Copy trading, VIP support, bonus rewards</li>
-                  <li><strong>Secure Partner ($10000+):</strong> Funded account access, personal broker, corporate benefits</li>
+                  <li><strong>Starter Rise ($300-499 · 40%):</strong> Basic plan with daily ROI payouts and email support</li>
+                  <li><strong>Basic Growth ($500-799 · 50%):</strong> Priority support and growth dashboard</li>
+                  <li><strong>Pro Trader ($800-999 · 60%):</strong> 24/7 support, advanced analytics, and fast withdrawals</li>
+                  <li><strong>Advanced Wealth ($1000-1999 · 70%):</strong> AI trading bot, dedicated manager, and instant withdrawals</li>
+                  <li><strong>Master Trader ($2000-4999 · 80%):</strong> Custom risk configurations and priority support</li>
+                  <li><strong>Elite Investor ($5000-9999 · 90%):</strong> Copy trading, VIP support, bonus rewards</li>
+                  <li><strong>Secure Partner ($10000+ · 100%):</strong> Funded account access, personal broker, corporate benefits</li>
                 </ul>
               </div>
 

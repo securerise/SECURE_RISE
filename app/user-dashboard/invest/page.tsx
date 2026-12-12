@@ -14,7 +14,8 @@ import {
   DollarSign,
   Clock,
   BarChart2,
-  CheckCircle2, 
+  CheckCircle2,
+  Crown,
 } from "lucide-react";
 import Link from "next/link";
 import { toast } from "sonner";
@@ -76,9 +77,9 @@ const plans: Plan[] = [
   {
     id: 1,
     name: "Starter Rise",
-    min: 100,
-    max: 199,
-    roi: 50,
+    min: 300,
+    max: 499,
+    roi: 40,
     duration: 14,
     icon: <Zap className="w-5 h-5" />,
     color: "from-yellow-500/20 to-yellow-500/5",
@@ -90,8 +91,8 @@ const plans: Plan[] = [
   {
     id: 2,
     name: "Basic Growth",
-    min: 200,
-    max: 499,
+    min: 500,
+    max: 799,
     roi: 50,
     duration: 14,
     icon: <TrendingUp className="w-5 h-5" />,
@@ -99,56 +100,70 @@ const plans: Plan[] = [
     accent: "text-green-500",
     border: "border-green-500/30",
     badge: null,
-    perks: ["Daily profit every 24 hours", "Priority trade allocation", "Daily earnings tracking", "Secure capital protection"],
+    perks: ["Daily profit every 24 hours", "Free SR Bot bonus — 30 days", "Priority trade allocation", "Daily earnings tracking"],
   },
   {
     id: 3,
     name: "Pro Trader",
-    min: 500,
+    min: 800,
     max: 999,
-    roi: 50,
+    roi: 60,
     duration: 14,
     icon: <ShieldCheck className="w-5 h-5" />,
     color: "from-blue-500/20 to-blue-500/5",
     accent: "text-blue-500",
     border: "border-blue-500/30",
     badge: "Popular",
-    perks: ["Daily profit every 24 hours", "Free SR Bot bonus — 30 days", "Diversified trade pool access", "Priority withdrawal processing"],
+    perks: ["Daily profit every 24 hours", "Free SR Bot bonus — 45 days", "Diversified trade pool access", "Priority withdrawal processing"],
   },
   {
     id: 4,
     name: "Advanced Wealth",
     min: 1000,
-    max: 4999,
-    roi: 50,
+    max: 1999,
+    roi: 70,
     duration: 14,
     icon: <Bot className="w-5 h-5" />,
     color: "from-purple-500/20 to-purple-500/5",
     accent: "text-purple-500",
     border: "border-purple-500/30",
     badge: null,
-    perks: ["Daily profit every 24 hours", "Free SR Bot bonus — 45 days", "Dedicated account monitoring", "Real-time audit access"],
+    perks: ["Daily profit every 24 hours", "Free SR Bot bonus — 60 days", "Dedicated account monitoring", "Real-time audit access"],
   },
   {
     id: 5,
+    name: "Master Trader",
+    min: 2000,
+    max: 4999,
+    roi: 80,
+    duration: 14,
+    icon: <Crown className="w-5 h-5" />,
+    color: "from-rose-500/20 to-rose-500/5",
+    accent: "text-rose-500",
+    border: "border-rose-500/30",
+    badge: null,
+    perks: ["Daily profit every 24 hours", "Free SR Bot bonus — 90 days", "Custom risk configurations", "Priority support line"],
+  },
+  {
+    id: 6,
     name: "Elite Investor",
     min: 5000,
     max: 9999,
-    roi: 50,
+    roi: 90,
     duration: 14,
     icon: <Users className="w-5 h-5" />,
     color: "from-orange-500/20 to-orange-500/5",
     accent: "text-orange-500",
     border: "border-orange-500/30",
     badge: null,
-    perks: ["Daily profit every 24 hours", "Free SR Bot bonus — 90 days", "Custom risk configurations", "VIP support line"],
+    perks: ["Daily profit every 24 hours", "Free SR Bot bonus — 120 days", "VIP support line", "Maximum security protocols"],
   },
   {
-    id: 6,
+    id: 7,
     name: "Secure Partner",
     min: 10000,
     max: null,
-    roi: 50,
+    roi: 100,
     duration: 14,
     icon: <Building className="w-5 h-5" />,
     color: "from-cyan-500/20 to-cyan-500/5",
@@ -159,17 +174,33 @@ const plans: Plan[] = [
   },
 ];
 
+// ROI scales with the deposit tier: $300→40%, $500→50%, $800→60%,
+// $1000→70%, $2000→80%, $5000→90%, $10000→100% (daily rate).
+const ROI_TIERS: [min: number, rate: number][] = [
+  [10000, 1.0],
+  [5000, 0.9],
+  [2000, 0.8],
+  [1000, 0.7],
+  [800, 0.6],
+  [500, 0.5],
+  [300, 0.4],
+];
+
+const roiRateFor = (amt: number) =>
+  ROI_TIERS.find(([min]) => amt >= min)?.[1] ?? 0;
+
 // ─── Calculator ────────────────────────────────────────────────────────────────
 // MATH:
-//   Daily earnings  = amount × 50%          → $100 × 0.50 = $50/day
-//   Total profit    = dailyEarnings × days  → $50  × 14   = $700
-//   Total returned  = amount + totalProfit  → $100 + $700 = $800
+//   Daily ROI rate  = tier rate for the amount (40%–100%)
+//   Daily earnings  = amount × rate           → $300 × 0.40 = $120/day
+//   Total profit    = dailyEarnings × days    → $120  × 14   = $1,680
+//   Total returned  = amount + totalProfit    → $300 + $1,680 = $1,980
 function InvestmentCalculator({ setSelectedPlan, setIsModalOpen }: { setSelectedPlan: (plan: Plan) => void; setIsModalOpen: (isOpen: boolean) => void }) {
   const [amount, setAmount] = useState(500);
   const [days, setDays] = useState(14);
 
-  const ROI_PER_DAY = 0.5; // 50% per day
-  const dailyEarnings = amount * ROI_PER_DAY;
+  const roiRate = roiRateFor(amount);
+  const dailyEarnings = amount * roiRate;
   const totalProfit = dailyEarnings * days;
   const totalReturn = amount + totalProfit;
 
@@ -182,7 +213,7 @@ function InvestmentCalculator({ setSelectedPlan, setIsModalOpen }: { setSelected
         <div>
           <h2 className={CARD_TITLE}>Investment Calculator</h2>
           <p className="text-xs text-muted-foreground">
-            50% daily ROI · 14-day plans · drag sliders to estimate
+            ROI scales by plan tier (40–100% daily) · 14-day plans · drag sliders to estimate
           </p>
         </div>
       </div>
@@ -199,7 +230,7 @@ function InvestmentCalculator({ setSelectedPlan, setIsModalOpen }: { setSelected
             </div>
             <input
               type="range"
-              min={100}
+              min={300}
               max={10000}
               step={100}
               value={amount}
@@ -207,7 +238,7 @@ function InvestmentCalculator({ setSelectedPlan, setIsModalOpen }: { setSelected
               className="w-full accent-emerald-500 h-1.5 rounded-full cursor-pointer"
             />
             <div className="flex justify-between mt-1">
-              <span className="text-[11px] text-muted-foreground">$100</span>
+              <span className="text-[11px] text-muted-foreground">$300</span>
               <span className="text-[11px] text-muted-foreground">$10,000</span>
             </div>
           </div>
@@ -239,7 +270,7 @@ function InvestmentCalculator({ setSelectedPlan, setIsModalOpen }: { setSelected
           <div className={`${TILE} p-4 space-y-3`}>
             <div className="flex justify-between text-xs">
               <span className="text-muted-foreground font-medium">Daily ROI Rate</span>
-              <span className={`font-bold ${ACCENT}`}>50% per day</span>
+              <span className={`font-bold ${ACCENT}`}>{Math.round(roiRate * 100)}% per day</span>
             </div>
             <div className="flex justify-between text-xs">
               <span className="text-muted-foreground font-medium">Earnings per day</span>
@@ -266,7 +297,7 @@ function InvestmentCalculator({ setSelectedPlan, setIsModalOpen }: { setSelected
                 <span className="text-sm font-semibold opacity-50">/day</span>
               </p>
               <p className="text-[11px] text-emerald-100/50 mt-0.5">
-                ${amount.toLocaleString()} × 50%
+                ${amount.toLocaleString()} × {Math.round(roiRate * 100)}%
               </p>
             </div>
 
@@ -496,7 +527,7 @@ export default function InvestPage() {
             <div className="flex items-center gap-4 mt-1">
               <p className="text-muted-foreground text-sm flex items-center gap-2">
                 <ShieldCheck className={`w-4 h-4 shrink-0 ${ACCENT}`} />
-                50% daily ROI · 14-day plans · daily payouts
+                40–100% daily ROI · 14-day plans · daily payouts
               </p>
               <div className="h-[1px] flex-1 bg-border dark:bg-white/[0.07] hidden md:block" />
             </div>

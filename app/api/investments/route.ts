@@ -6,14 +6,15 @@ import { Investment, createInvestment } from '@/lib/models/Investment';
 import { User } from '@/lib/models/User';
 import { sendInvestmentConfirmationEmail } from '@/lib/email';
 
-// Investment plans data
+// Investment plans data — keep min/max/roiPerDay in sync with
+// app/user-dashboard/invest/page.tsx and app/landing-page/investment-plan/page.tsx
 const investmentPlans = [
   {
     id: 1,
     name: "Starter Rise",
-    min: 100,
-    max: 199,
-    roiPerDay: 70,
+    min: 300,
+    max: 499,
+    roiPerDay: 40,
     duration: 14,
     icon: "Zap",
     color: "from-yellow-500/20 to-yellow-500/5",
@@ -25,9 +26,9 @@ const investmentPlans = [
   {
     id: 2,
     name: "Basic Growth",
-    min: 200,
-    max: 499,
-    roiPerDay: 70,
+    min: 500,
+    max: 799,
+    roiPerDay: 50,
     duration: 14,
     icon: "TrendingUp",
     color: "from-green-500/20 to-green-500/5",
@@ -39,9 +40,9 @@ const investmentPlans = [
   {
     id: 3,
     name: "Pro Trader",
-    min: 500,
+    min: 800,
     max: 999,
-    roiPerDay: 70,
+    roiPerDay: 60,
     duration: 14,
     icon: "ShieldCheck",
     color: "from-blue-500/20 to-blue-500/5",
@@ -54,7 +55,7 @@ const investmentPlans = [
     id: 4,
     name: "Advanced Wealth",
     min: 1000,
-    max: 4999,
+    max: 1999,
     roiPerDay: 70,
     duration: 14,
     icon: "Bot",
@@ -66,10 +67,24 @@ const investmentPlans = [
   },
   {
     id: 5,
+    name: "Master Trader",
+    min: 2000,
+    max: 4999,
+    roiPerDay: 80,
+    duration: 14,
+    icon: "Crown",
+    color: "from-rose-500/20 to-rose-500/5",
+    accent: "text-rose-500",
+    border: "border-rose-500/30",
+    badge: null,
+    perks: ["Daily ROI payouts", "Custom risk configurations", "Priority support", "Fast withdrawals"],
+  },
+  {
+    id: 6,
     name: "Elite Investor",
     min: 5000,
     max: 9999,
-    roiPerDay: 70,
+    roiPerDay: 90,
     duration: 14,
     icon: "Users",
     color: "from-orange-500/20 to-orange-500/5",
@@ -79,11 +94,11 @@ const investmentPlans = [
     perks: ["Daily ROI payouts", "Copy trading", "VIP support", "Bonus rewards", "Instant withdrawals"],
   },
   {
-    id: 6,
+    id: 7,
     name: "Secure Partner",
     min: 10000,
     max: null,
-    roiPerDay: 70,
+    roiPerDay: 100,
     duration: 14,
     icon: "Building",
     color: "from-cyan-500/20 to-cyan-500/5",

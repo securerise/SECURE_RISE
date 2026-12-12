@@ -152,7 +152,9 @@ export default function TradingBotsPage() {
   const [loading, setLoading] = useState(true);
   const [balance, setBalance] = useState(0);
   const [demoActivated, setDemoActivated] = useState(false);
+  const [demoBotStatus, setDemoBotStatus] = useState<string>("stopped");
   const [liveBot, setLiveBot] = useState<LiveBot>(null);
+  const [nowTs, setNowTs] = useState(0);
 
   const [activatingDemo, setActivatingDemo] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -162,12 +164,15 @@ export default function TradingBotsPage() {
 
   const fetchState = useCallback(async () => {
     try {
-      const res = await fetch("/api/user-dashboard/bot");
+      const res = await fetch("/api/user-dashboard/bot/status");
       const data = await res.json();
-      if (data.success) {
-        setBalance(data.balance ?? 0);
-        setDemoActivated(!!data.demoActivated);
-        setLiveBot(data.liveBot ?? null);
+      if (data.success && data.data) {
+        const d = data.data;
+        setBalance(d.balances?.account ?? 0);
+        setDemoActivated(!!d.demoActivated);
+        setDemoBotStatus(d.config?.status ?? "stopped");
+        setLiveBot(d.liveBot ?? null);
+        setNowTs(Date.now());
       } else {
         toast.error(data.error || "Failed to load bot data");
       }
@@ -180,12 +185,13 @@ export default function TradingBotsPage() {
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- initial data fetch
     fetchState();
   }, [fetchState]);
 
   // ── Derived ──
-  const now = Date.now();
-  const liveActive = !!liveBot && new Date(liveBot.expiresAt).getTime() > now;
+  const now = nowTs;
+  const liveActive = nowTs > 0 && !!liveBot && new Date(liveBot.expiresAt).getTime() > now;
   const daysLeft = liveActive
     ? Math.max(1, Math.ceil((new Date(liveBot!.expiresAt).getTime() - now) / 86400000))
     : 0;
@@ -365,12 +371,17 @@ export default function TradingBotsPage() {
                       />
                       {liveActive || demoActivated ? "Active" : "Not activated"}
                     </span>
+                    {demoActivated && !liveActive && (
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
+                        Demo bot: {demoBotStatus}
+                      </span>
+                    )}
                   </div>
                   <p className="mt-1 text-sm text-muted-foreground">
                     {liveActive
                       ? `Trading with your real balance. Expires ${fmtDate(liveBot!.expiresAt)}.`
                       : demoActivated
-                      ? "Practising on virtual funds. No risk to your balance."
+                      ? `Practising on virtual funds — no risk to your balance. Manage it from the terminal (status: ${demoBotStatus}).`
                       : "Your default bot. Activate it to start practising for free."}
                   </p>
                 </div>
@@ -411,6 +422,16 @@ export default function TradingBotsPage() {
             )}
           </div>
 
+          {/* Live execution notice */}
+          <div className={`${TILE} flex gap-3 border-amber-500/20 p-4`}>
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              <span className="font-semibold text-foreground">Live bot execution is not yet enabled.</span>{" "}
+              Live subscriptions can be purchased now, but real-money trading is not active yet. The free Demo
+              Bot trades on virtual demo funds only.
+            </p>
+          </div>
+
           {/* Plans */}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
             {/* Demo */}
@@ -424,6 +445,7 @@ export default function TradingBotsPage() {
                 "Practise on virtual funds, zero risk",
                 "Trades the 2-second Volatility Indices",
                 "Full terminal, transactions and reports",
+                "Start, pause and resume from the terminal",
                 "No time limit, free forever",
               ]}
             >
@@ -432,9 +454,9 @@ export default function TradingBotsPage() {
                   Live bot is active
                 </button>
               ) : demoActivated ? (
-                <button disabled className={`${DISABLED_BTN} w-full py-3.5`}>
-                  <Check className="h-4 w-4" /> Activated
-                </button>
+                <Link href={TERMINAL_HREF} className={`${SECONDARY_BTN} w-full py-3.5`}>
+                  <Check className="h-4 w-4" /> Activated · Open terminal
+                </Link>
               ) : (
                 <button onClick={activateDemo} disabled={activatingDemo} className={`${SECONDARY_BTN} w-full py-3.5`}>
                   {activatingDemo ? (

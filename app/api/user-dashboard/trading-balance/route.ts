@@ -45,6 +45,16 @@ export async function PATCH(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
+    // Direct demo-balance editing is admin-only. Regular users' demo balance
+    // is managed exclusively through the audited bot ledger.
+    const isAdmin = Array.isArray(authUser.role) && authUser.role.includes('admin');
+    if (!isAdmin) {
+      return NextResponse.json(
+        { error: 'Demo balance can only be modified by an administrator' },
+        { status: 403 }
+      );
+    }
+
     const body = await request.json();
     const { demoTradingBalance } = body;
 

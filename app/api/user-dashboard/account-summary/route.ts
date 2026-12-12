@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getAuthUser } from '@/lib/auth';
 import { connectToDatabase } from '@/lib/mongodb';
-import { ObjectId } from 'mongodb';
 
 export async function GET(request: NextRequest) {
   try {
@@ -10,8 +9,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { client } = await connectToDatabase();
-    const db = client.db();
+    const db = await connectToDatabase();
 
     // Get user
     const user = await db.collection('users').findOne({ email: authUser.email });

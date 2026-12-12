@@ -48,48 +48,155 @@ const CHIP =
   "dark:border-white/[0.08] dark:bg-white/[0.04]";
 
 // ─── LIVE MARKET CONFIG ──────────────────────────────────────────────────────
-const WS_URL = "wss://ws.derivws.com/websockets/v3?app_id=1089";
-const WINDOW_SECONDS = 300; // 5m
-const MAX_POINTS = 600;
+const POLL_MS = 5000;
+const MAX_STORED = 600;
+const MAX_POINTS = 120;
+// Fallback Deriv endpoint — ws.derivws.com returns HTTP 520 from some networks.
+const DERIV_WS = "wss://api-core.deriv.com/options/v1/ws/public";
 
-const MARKETS = [
-  { symbol: "1HZ75V", name: "Volatility 75 (1s) Index", badge: "75", hot: true },
-  { symbol: "1HZ100V", name: "Volatility 100 (1s) Index", badge: "100", hot: true },
-  { symbol: "1HZ50V", name: "Volatility 50 (1s) Index", badge: "50", hot: true },
-  { symbol: "R_25", name: "Volatility 25 Index", badge: "25", hot: false },
-  { symbol: "R_100", name: "Volatility 100 Index", badge: "100", hot: false },
-];
+type Market = {
+  symbol: string;
+  name: string;
+  badge: string;
+  pending: boolean;
+};
 
 type MarketSnapshot = {
   price: number;
   change: number;
+  windowMin: number;
   points: number[];
 };
 
-// ─── LIVE DATA HOOK ──────────────────────────────────────────────────────────
+function fetchJson(url: string) {
+  return fetch(url).then((r) => r.json());
+}
+
+// ─── LIVE DATA HOOK (polls our delayed market feed) ──────────────────────────
 function useDerivMarkets() {
+  const [markets, setMarkets] = useState<Market[]>([]);
   const [data, setData] = useState<Record<string, MarketSnapshot>>({});
   const [connected, setConnected] = useState(false);
   const store = useRef<Record<string, { t: number[]; p: number[] }>>({});
+  const lastEpoch = useRef<Record<string, number>>({});
 
+  // Load the instrument catalogue once.
   useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const j = await fetchJson("/api/market/instruments");
+        if (cancelled || !j.success || !Array.isArray(j.instruments)) return;
+        const list: Market[] = j.instruments.map((i: Record<string, unknown>) => {
+          const name = (i.displayName as string) ?? (i.symbol as string);
+          const digits = name.match(/\d+/);
+          return {
+            symbol: i.symbol as string,
+            name,
+            badge: digits ? digits[0] : "",
+            pending: i.pending === true || i.inactive === true,
+          };
+        });
+        setMarkets(list);
+      } catch {}
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Poll delayed ticks for every market.
+  useEffect(() => {
+    if (markets.length === 0) return;
+    let cancelled = false;
+    let failures = 0;
+
+    const poll = async () => {
+      const results = await Promise.all(
+        markets.map(async (m) => {
+          if (m.pending) return null;
+          try {
+            const since = lastEpoch.current[m.symbol] || 0;
+            const url = since > 0
+              ? `/api/market/ticks?symbol=${encodeURIComponent(m.symbol)}&since=${since}&limit=200`
+              : `/api/market/ticks?symbol=${encodeURIComponent(m.symbol)}&limit=300`;
+            const j = await fetchJson(url);
+            if (!j.success || !Array.isArray(j.ticks)) return null;
+            return { symbol: m.symbol, ticks: j.ticks as Array<Record<string, unknown>> };
+          } catch {
+            return null;
+          }
+        })
+      );
+      if (cancelled) return;
+
+      let gotAny = false;
+      for (const res of results) {
+        if (!res) continue;
+        gotAny = true;
+        const entry = store.current[res.symbol] || { t: [], p: [] };
+        for (const tick of res.ticks) {
+          const epochMs = (tick.sourceEpochMs as number) ?? 0;
+          const price = tick.price as number;
+          if (!epochMs || typeof price !== "number") continue;
+          if (entry.t.length && epochMs <= entry.t[entry.t.length - 1]) continue;
+          entry.t.push(epochMs);
+          entry.p.push(price);
+          lastEpoch.current[res.symbol] = epochMs;
+        }
+        while (entry.t.length > MAX_STORED) {
+          entry.t.shift();
+          entry.p.shift();
+        }
+        store.current[res.symbol] = entry;
+      }
+
+      failures = gotAny ? 0 : failures + 1;
+      setConnected(failures === 0);
+    };
+
+    poll();
+    const timer = setInterval(poll, POLL_MS);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
+  }, [markets]);
+
+  // Pending markets aren't in our collected feed — stream them straight from
+  // Deriv's public websocket so their tiles still show live charts.
+  useEffect(() => {
+    const pending = markets.filter((m) => m.pending);
+    if (pending.length === 0) return;
+
     let ws: WebSocket | null = null;
     let closed = false;
     let retryTimer: ReturnType<typeof setTimeout> | null = null;
 
+    const pushTick = (symbol: string, epochSec: number, price: number) => {
+      const epochMs = Math.round(epochSec * 1000);
+      const entry = store.current[symbol] || { t: [], p: [] };
+      if (entry.t.length && epochMs <= entry.t[entry.t.length - 1]) return;
+      entry.t.push(epochMs);
+      entry.p.push(price);
+      while (entry.t.length > MAX_STORED) {
+        entry.t.shift();
+        entry.p.shift();
+      }
+      store.current[symbol] = entry;
+    };
+
     const connect = () => {
-      ws = new WebSocket(WS_URL);
+      ws = new WebSocket(DERIV_WS);
 
       ws.onopen = () => {
-        setConnected(true);
-        const now = Math.floor(Date.now() / 1000);
-        MARKETS.forEach((m) => {
+        pending.forEach((m) => {
           ws?.send(
             JSON.stringify({
               ticks_history: m.symbol,
-              start: now - WINDOW_SECONDS,
+              start: 1,
               end: "latest",
-              count: 5000,
+              count: 500,
               style: "ticks",
               subscribe: 1,
             })
@@ -100,75 +207,66 @@ function useDerivMarkets() {
       ws.onmessage = (event) => {
         try {
           const msg = JSON.parse(event.data);
-
           if (msg.history && msg.echo_req?.ticks_history) {
             const sym = msg.echo_req.ticks_history as string;
-            store.current[sym] = {
-              t: msg.history.times || [],
-              p: msg.history.prices || [],
-            };
+            const times = (msg.history.times || []) as number[];
+            const prices = (msg.history.prices || []) as number[];
+            const entry = store.current[sym] || { t: [], p: [] };
+            entry.t = times.map((s) => Math.round(s * 1000));
+            entry.p = prices.slice();
+            store.current[sym] = entry;
           } else if (msg.tick) {
             const { symbol, epoch, quote } = msg.tick;
-            const entry = store.current[symbol] || { t: [], p: [] };
-            entry.t.push(epoch);
-            entry.p.push(quote);
-            // Trim to the rolling 5-minute window
-            while (entry.t.length > 0 && entry.t[0] < epoch - WINDOW_SECONDS) {
-              entry.t.shift();
-              entry.p.shift();
+            if (typeof epoch === "number" && typeof quote === "number") {
+              pushTick(symbol, epoch, quote);
             }
-            if (entry.p.length > MAX_POINTS) {
-              entry.t.splice(0, entry.p.length - MAX_POINTS);
-              entry.p.splice(0, entry.p.length - MAX_POINTS);
-            }
-            store.current[symbol] = entry;
           }
-        } catch (e) {
-          console.error("Deriv ws parse error:", e);
-        }
+        } catch {}
       };
 
       ws.onclose = () => {
-        setConnected(false);
         if (!closed) retryTimer = setTimeout(connect, 3000);
       };
-
-      ws.onerror = () => {
-        ws?.close();
-      };
+      ws.onerror = () => ws?.close();
     };
 
     connect();
+    return () => {
+      closed = true;
+      if (retryTimer) clearTimeout(retryTimer);
+      ws?.close();
+    };
+  }, [markets]);
 
-    // Flush to React state once per second so the UI stays smooth
-    const flush = setInterval(() => {
+  // Rebuild snapshots whenever the store changes (API poll or WS ticks).
+  useEffect(() => {
+    const timer = setInterval(() => {
       const snap: Record<string, MarketSnapshot> = {};
-      MARKETS.forEach((m) => {
+      markets.forEach((m) => {
         const entry = store.current[m.symbol];
         if (!entry || entry.p.length < 2) return;
         const first = entry.p[0];
         const last = entry.p[entry.p.length - 1];
-        const step = Math.max(1, Math.floor(entry.p.length / 40));
+        const step = Math.max(1, Math.floor(entry.p.length / MAX_POINTS));
         const points = entry.p.filter((_, i) => i % step === 0);
         points.push(last);
+        const spanMin = Math.max(
+          1,
+          Math.round((entry.t[entry.t.length - 1] - entry.t[0]) / 60000)
+        );
         snap[m.symbol] = {
           price: last,
           change: first ? ((last - first) / first) * 100 : 0,
+          windowMin: spanMin,
           points,
         };
       });
       setData(snap);
     }, 1000);
+    return () => clearInterval(timer);
+  }, [markets]);
 
-    return () => {
-      closed = true;
-      if (retryTimer) clearTimeout(retryTimer);
-      clearInterval(flush);
-      ws?.close();
-    };
-  }, []);
-
-  return { data, connected };
+  return { markets, data, connected };
 }
 
 // ─── SPARKLINE ───────────────────────────────────────────────────────────────
@@ -210,7 +308,7 @@ function MarketTile({
   market,
   snap,
 }: {
-  market: (typeof MARKETS)[0];
+  market: Market;
   snap?: MarketSnapshot;
 }) {
   const up = (snap?.change ?? 0) >= 0;
@@ -222,12 +320,9 @@ function MarketTile({
         <div className={`flex h-9 w-9 items-center justify-center rounded-full ${GREEN_TILE}`}>
           <CandlestickChart className={`h-4 w-4 ${ACCENT}`} />
         </div>
-        <span className="absolute -left-1 -top-1 rounded-[4px] border border-border bg-background px-1 text-[8px] font-bold text-foreground dark:border-white/15">
-          {market.badge}
-        </span>
-        {market.hot && (
-          <span className="absolute -right-2 -top-1 rounded-[4px] bg-[#0d3b2e] px-1 text-[8px] font-bold text-emerald-200 border border-emerald-400/30">
-            1s
+        {market.badge && (
+          <span className="absolute -left-1 -top-1 rounded-[4px] border border-border bg-background px-1 text-[8px] font-bold text-foreground dark:border-white/15">
+            {market.badge}
           </span>
         )}
       </div>
@@ -253,10 +348,12 @@ function MarketTile({
             >
               {up ? "+" : ""}
               {snap.change.toFixed(2)}%{" "}
-              <span className="text-muted-foreground font-normal">(5m)</span>
+              <span className="text-muted-foreground font-normal">({snap.windowMin}m)</span>
             </span>
           </div>
         </>
+      ) : market.pending ? (
+        <p className="mt-3 text-xs font-semibold text-muted-foreground">Coming soon</p>
       ) : (
         <div className="animate-pulse">
           <div className="mt-3 h-6 w-24 rounded bg-muted dark:bg-white/[0.06]" />
@@ -269,7 +366,7 @@ function MarketTile({
 
 // ─── PAGE ────────────────────────────────────────────────────────────────────
 export default function MarketsHomePage() {
-  const { data, connected } = useDerivMarkets();
+  const { markets, data, connected } = useDerivMarkets();
   const [mode, setMode] = useState<"real" | "demo">("real");
   const [hidden, setHidden] = useState(false);
   const [balances, setBalances] = useState<{ account: number; demo: number; live: number } | null>(null);
@@ -544,7 +641,7 @@ export default function MarketsHomePage() {
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            {MARKETS.map((m) => (
+            {markets.map((m) => (
               <MarketTile key={m.symbol} market={m} snap={data[m.symbol]} />
             ))}
 
@@ -630,11 +727,12 @@ export default function MarketsHomePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {/* Secure Rise Terminal — active */}
             <Link
-              href="/user-dashboard/invest"
+              href="/user-dashboard/OPTIONS_TRADING/bot"
               className={`${TILE} flex items-start gap-3 p-4 transition-colors hover:border-emerald-400/30`}
             >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-400/30 bg-[#0d3b2e] text-sm font-extrabold text-emerald-100">
-                SR
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-emerald-400/30 bg-[#0d3b2e]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/BROKER_LOGOS/Securerise.png" alt="Secure Rise" className="h-8 w-8 object-contain rounded-xl" />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
@@ -651,8 +749,9 @@ export default function MarketsHomePage() {
 
             {/* Deriv — pending */}
             <div className={`${TILE} flex items-start gap-3 p-4 opacity-70 cursor-not-allowed`}>
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border bg-muted text-sm font-extrabold text-muted-foreground dark:border-white/10 dark:bg-white/[0.04]">
-                DR
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-muted dark:border-white/10 dark:bg-white/[0.04]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/BROKER_LOGOS/deriv.png" alt="Deriv" className="h-7 w-7 rounded-sm object-contain" />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
@@ -669,8 +768,9 @@ export default function MarketsHomePage() {
 
             {/* MT5 — pending */}
             <div className={`${TILE} flex items-start gap-3 p-4 opacity-70 cursor-not-allowed`}>
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border bg-muted text-sm font-extrabold text-muted-foreground dark:border-white/10 dark:bg-white/[0.04]">
-                MT5
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-muted dark:border-white/10 dark:bg-white/[0.04]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/BROKER_LOGOS/mt5.png" alt="MT5" className="h-7 w-7 rounded-sm object-contain" />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">

@@ -11,11 +11,17 @@ export function middleware(request: NextRequest) {
   const isAuthPage = pathname.startsWith('/auth-page/login');
   
   if (isProtectedRoute && !isAuthPage) {
-    // Get the auth token from cookies (custom JWT authentication)
+    // Custom JWT cookie (credentials / one-tap login)
     const authToken = request.cookies.get('auth-token');
-    
-    // If no auth token, redirect to login
-    if (!authToken) {
+
+    // NextAuth session cookie (Google OAuth) — v4 names differ on http vs https
+    const nextAuthToken =
+      request.cookies.get('next-auth.session-token') ||
+      request.cookies.get('__Secure-next-auth.session-token');
+
+    // If neither session cookie exists, redirect to login.
+    // Actual token verification happens server-side in getAuthUser.
+    if (!authToken && !nextAuthToken) {
       const loginUrl = new URL('/auth-page/login', request.url);
       loginUrl.searchParams.set('callbackUrl', pathname);
       return NextResponse.redirect(loginUrl);

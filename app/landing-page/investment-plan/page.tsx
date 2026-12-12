@@ -490,7 +490,7 @@ export default function SubscriptionPage() {
   const handleGetStarted = async (p: Plan) => {
     setIsRedirecting(true);
     try {
-      const res = await fetch("/api/user/me", { cache: "no-store" });
+      const res = await fetch("/api/auth/me", { cache: "no-store" });
       const isLoggedIn = res.ok;
 
       if (p.isFree) {

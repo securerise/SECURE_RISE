@@ -16,9 +16,18 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
-// MongoDB connection
-const client = new MongoClient(process.env.MONGODB_URI!);
-const db = client.db('secure-rise');
+// MongoDB connection (lazy so builds don't require env vars at module load)
+let client: MongoClient | undefined;
+const getClient = () => {
+  if (!client) {
+    if (!process.env.MONGODB_URI) {
+      throw new Error('Invalid/Missing environment variable: "MONGODB_URI"');
+    }
+    client = new MongoClient(process.env.MONGODB_URI);
+  }
+  return client;
+};
+const getDb = () => getClient().db('secure-rise');
 
 async function uploadToCloudinary(file: File, folder: string = 'kyc-documents'): Promise<string> {
   const buffer = await file.arrayBuffer();
@@ -168,8 +177,8 @@ export async function POST(request: NextRequest) {
     });
 
     // Save to database
-    await client.connect();
-    const kycCollection = db.collection('kyc');
+    await getClient().connect();
+    const kycCollection = getDb().collection('kyc');
     
     // Check if user already has a pending or approved KYC
     const existingKYC = await kycCollection.findOne({
@@ -195,7 +204,7 @@ export async function POST(request: NextRequest) {
 
     const result = await kycCollection.insertOne(kycRecord);
 
-    await client.close();
+    await getClient().close();
 
     return NextResponse.json({
       success: true,
@@ -211,7 +220,7 @@ export async function POST(request: NextRequest) {
       { status: 500 }
     );
   } finally {
-    await client.close();
+    await client?.close();
   }
 }
 
@@ -227,15 +236,15 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    await client.connect();
-    const kycCollection = db.collection('kyc');
+    await getClient().connect();
+    const kycCollection = getDb().collection('kyc');
 
     const kycRecord = await kycCollection.findOne(
       { userId: new ObjectId(userId) },
       { sort: { createdAt: -1 } } // Get the most recent KYC submission
     );
 
-    await client.close();
+    await getClient().close();
 
     if (!kycRecord) {
       return NextResponse.json(
@@ -263,6 +272,6 @@ export async function GET(request: NextRequest) {
       { status: 500 }
     );
   } finally {
-    await client.close();
+    await client?.close();
   }
 }

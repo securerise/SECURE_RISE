@@ -170,13 +170,13 @@ function StepCard({ step }: { step: Step }) {
       />
 
       {/* Top Pill Badge matching reference image */}
-      <div className="relative z-10 inline-flex w-fit items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-900/45 px-3 py-1.5 text-[11px] font-medium text-emerald-200/90">
+      {/* <div className="relative z-10 inline-flex w-fit items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-900/45 px-3 py-1.5 text-[11px] font-medium text-emerald-200/90">
         {step.icon}
         <span>{step.pill}</span>
-      </div>
+      </div> */}
 
       {/* Big Metric / Step Headline matching reference image */}
-      <div className="relative z-10 mt-6 mb-2 flex items-baseline gap-1.5">
+      <div className="relative z-10 mb-2 flex items-baseline gap-1.5">
         <span className="text-3xl sm:text-3xl font-bold tracking-tight text-emerald-50">
           {step.figure}
         </span>

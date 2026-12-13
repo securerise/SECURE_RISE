@@ -32,11 +32,28 @@ function sanitizeConfig(body: unknown) {
     if (Number.isFinite(v) && v > 0) cleanRisk[key] = v;
   }
 
+  // Martingale stake progression (optional). Absent -> leave untouched.
+  let martingale: Record<string, number | boolean> | undefined;
+  if (b.martingale !== undefined) {
+    const mg =
+      b.martingale && typeof b.martingale === 'object'
+        ? (b.martingale as Record<string, unknown>)
+        : {};
+    martingale = { enabled: mg.enabled === true };
+    const mult = Number(mg.multiplier);
+    if (Number.isFinite(mult) && mult > 0) martingale.multiplier = mult;
+    const steps = Number(mg.maxSteps);
+    if (Number.isFinite(steps) && steps >= 1) {
+      martingale.maxSteps = Math.min(20, Math.floor(steps));
+    }
+  }
+
   return {
     selectedInstruments,
     stakeAmount: Number.isFinite(stakeAmount) && stakeAmount > 0 ? stakeAmount : undefined,
     strategyVersion,
     riskLimits: cleanRisk,
+    martingale,
   };
 }
 

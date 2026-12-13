@@ -20,7 +20,15 @@ export interface BotConfigDoc {
     maxStake?: number;
     durationSec?: number;
     strategyLookbackTicks?: number;
+    takeProfit?: number;
+    stopLoss?: number;
   };
+  martingale?: {
+    enabled?: boolean;
+    multiplier?: number;
+    maxSteps?: number;
+  };
+  martingaleLossStreak?: number;
   botRunId?: string;
   startedAt?: Date;
   pausedAt?: Date;

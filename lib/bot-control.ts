@@ -43,7 +43,10 @@ export async function transitionBot(
   if (rule.field) setFields[rule.field] = now;
   if (transition === 'start' || transition === 'resume') {
     // New run id on start; keep same run on resume
-    if (transition === 'start') setFields.botRunId = new ObjectId().toString();
+    if (transition === 'start') {
+      setFields.botRunId = new ObjectId().toString();
+      setFields.martingaleLossStreak = 0;
+    }
     setFields.pausedAt = null;
   }
   if (transition === 'stop') setFields.stoppedAt = now;

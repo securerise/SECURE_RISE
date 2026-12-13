@@ -1023,6 +1023,9 @@ export default function BotTerminalPage() {
   const [stakeInput, setStakeInput] = useState("");
   const [tpInput, setTpInput] = useState("");
   const [slInput, setSlInput] = useState("");
+  const [martingaleOn, setMartingaleOn] = useState(false);
+  const [martingaleMult, setMartingaleMult] = useState("2");
+  const [martingaleSteps, setMartingaleSteps] = useState("3");
 
   const [filterResult, setFilterResult] = useState<"all" | "won" | "lost">("all");
   const [filterMarket, setFilterMarket] = useState("all");
@@ -1280,15 +1283,26 @@ export default function BotTerminalPage() {
     try {
       const j = await fetchJson(`/api/user-dashboard/bot/config?accountMode=${accountMode}`);
       const cfg = j.config as
-        | { stakeAmount?: number; riskLimits?: Record<string, number> }
+        | {
+            stakeAmount?: number;
+            riskLimits?: Record<string, number>;
+            martingale?: { enabled?: boolean; multiplier?: number; maxSteps?: number };
+          }
         | null;
       setStakeInput(cfg?.stakeAmount ? String(cfg.stakeAmount) : "");
       setTpInput(cfg?.riskLimits?.takeProfit ? String(cfg.riskLimits.takeProfit) : "");
       setSlInput(cfg?.riskLimits?.stopLoss ? String(cfg.riskLimits.stopLoss) : "");
+      const mg = cfg?.martingale;
+      setMartingaleOn(mg?.enabled === true);
+      setMartingaleMult(mg?.multiplier ? String(mg.multiplier) : "2");
+      setMartingaleSteps(mg?.maxSteps ? String(mg.maxSteps) : "3");
     } catch {
       setStakeInput("");
       setTpInput("");
       setSlInput("");
+      setMartingaleOn(false);
+      setMartingaleMult("2");
+      setMartingaleSteps("3");
     }
   };
 
@@ -1309,6 +1323,11 @@ export default function BotTerminalPage() {
         body: JSON.stringify({
           ...(Number.isFinite(stake) && stake > 0 ? { stakeAmount: stake } : {}),
           riskLimits,
+          martingale: {
+            enabled: martingaleOn,
+            multiplier: parseFloat(martingaleMult) || 2,
+            maxSteps: parseInt(martingaleSteps, 10) || 3,
+          },
         }),
       });
       if (!j.success) {
@@ -1387,7 +1406,7 @@ export default function BotTerminalPage() {
   );
 
   const dark = resolvedTheme === "dark";
-  const goDashboard = () => router.push("/user-dashboard/dashboard");
+  const goDashboard = () => router.push("/user-dashboard/OPTIONS_TRADING/portfolio");
 
   // Market selector (compact on mobile, with price on desktop)
   const renderSelector = (compact: boolean) => (
@@ -2145,6 +2164,75 @@ export default function BotTerminalPage() {
                     className="w-full rounded-xl border border-border bg-muted/40 px-3 py-2.5 text-sm font-semibold text-foreground outline-none focus:border-emerald-500/50 dark:border-white/10 dark:bg-white/[0.04]"
                   />
                 </label>
+
+                {/* Martingale stake progression */}
+                <div className="rounded-2xl border border-border p-3 dark:border-white/10">
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <p className="text-xs font-bold text-foreground">Martingale</p>
+                      <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">
+                        Raise the stake after each loss; a win resets it to base.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setMartingaleOn((v) => !v)}
+                      className={`relative h-7 w-12 shrink-0 cursor-pointer rounded-full transition-colors ${
+                        martingaleOn
+                          ? "bg-gradient-to-r from-emerald-600 to-emerald-800"
+                          : "bg-muted dark:bg-white/10"
+                      }`}
+                      aria-pressed={martingaleOn}
+                    >
+                      <span
+                        className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${
+                          martingaleOn ? "left-6" : "left-1"
+                        }`}
+                      />
+                    </button>
+                  </div>
+
+                  {martingaleOn && (
+                    <div className="mt-3 grid grid-cols-2 gap-2">
+                      <label className="block">
+                        <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                          Multiplier (×)
+                        </span>
+                        <input
+                          type="number"
+                          min="1.1"
+                          step="0.1"
+                          value={martingaleMult}
+                          onChange={(e) => setMartingaleMult(e.target.value)}
+                          placeholder="e.g. 2"
+                          className="w-full rounded-xl border border-border bg-muted/40 px-3 py-2.5 text-sm font-semibold text-foreground outline-none focus:border-emerald-500/50 dark:border-white/10 dark:bg-white/[0.04]"
+                        />
+                      </label>
+                      <label className="block">
+                        <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                          Max loss steps
+                        </span>
+                        <input
+                          type="number"
+                          min="1"
+                          max="20"
+                          step="1"
+                          value={martingaleSteps}
+                          onChange={(e) => setMartingaleSteps(e.target.value)}
+                          placeholder="e.g. 3"
+                          className="w-full rounded-xl border border-border bg-muted/40 px-3 py-2.5 text-sm font-semibold text-foreground outline-none focus:border-emerald-500/50 dark:border-white/10 dark:bg-white/[0.04]"
+                        />
+                      </label>
+                    </div>
+                  )}
+
+                  {martingaleOn && (
+                    <p className="mt-2 text-[10px] leading-snug text-amber-600 dark:text-amber-400/80">
+                      Martingale increases stake size after losses — it does not change the
+                      win probability, and a long losing streak can drain your balance.
+                    </p>
+                  )}
+                </div>
               </div>
 
               <div className="mt-5 grid grid-cols-2 gap-2">

@@ -18,8 +18,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Secure Rise - Investment Platform",
-  description: "You Invest, We Trade - Professional investment platform",
+  title: "Secure Rise - Investment Broker Platform",
+  description: "You Investment Broker Platform",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",

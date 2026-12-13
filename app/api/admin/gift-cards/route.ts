@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { connectToDatabase } from '@/lib/mongodb';
+import { notifyUser } from '@/lib/notifications';
 import { ObjectId } from 'mongodb';
 
 export async function GET(request: NextRequest) {
@@ -177,6 +178,17 @@ export async function PATCH(request: NextRequest) {
     await giftCardsCollection.updateOne(
       { _id: new ObjectId(giftCardId) },
       { $set: updateData }
+    );
+
+    const statusText = action === 'approve' ? 'Approved' : 'Rejected';
+    await notifyUser(
+      giftCard.userId,
+      'gift_card',
+      `Gift Card ${statusText}`,
+      action === 'approve'
+        ? `Your ${giftCard.cardType} gift card worth ${giftCard.currency} ${giftCard.amount.toFixed(2)} from ${giftCard.country} has been approved and ${giftCard.usdAmount || giftCard.amount} USD has been credited to your balance.`
+        : `Your ${giftCard.cardType} gift card worth ${giftCard.currency} ${giftCard.amount.toFixed(2)} from ${giftCard.country} was rejected.${rejectionReason ? ` Reason: ${rejectionReason}` : ''}`,
+      { giftCardId, cardType: giftCard.cardType, country: giftCard.country, amount: giftCard.amount, currency: giftCard.currency, status: action === 'approve' ? 'approved' : 'rejected', rejectionReason }
     );
 
     return NextResponse.json({

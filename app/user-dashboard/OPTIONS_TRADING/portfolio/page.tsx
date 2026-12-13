@@ -385,7 +385,7 @@ export default function MarketsHomePage() {
             >
               <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-emerald-400/30 bg-[#0d3b2e]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/BROKER_LOGOS/sr_bot.png" alt="Secure Rise" className="h-8 w-8 object-contain rounded-sm" />
+                <img src="/BROKER_LOGOS/Securerise.png" alt="Secure Rise" className="h-8 w-8 object-contain rounded-sm" />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">

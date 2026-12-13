@@ -5,6 +5,7 @@ import { ObjectId } from 'mongodb';
 import { Investment, createInvestment } from '@/lib/models/Investment';
 import { User } from '@/lib/models/User';
 import { sendInvestmentConfirmationEmail } from '@/lib/email';
+import { notifyUser } from '@/lib/notifications';
 
 // Investment plans data — keep min/max/roiPerDay in sync with
 // app/user-dashboard/invest/page.tsx and app/landing-page/investment-plan/page.tsx
@@ -162,6 +163,14 @@ export async function POST(request: NextRequest) {
     // Process first ROI immediately
     await processDailyROI(result.insertedId.toString());
 
+    await notifyUser(
+      user._id,
+      'investment',
+      'Investment Started',
+      `Your investment of $${amount.toFixed(2)} in the ${plan.name} plan is now active. Funds are actively generating returns per the plan terms.`,
+      { investmentId: result.insertedId.toString(), planId: plan.id, planName: plan.name, amount, status: 'active' }
+    );
+
     // Send investment confirmation email
     try {
       const dailyEarnings = amount * (plan.roiPerDay / 100);
@@ -294,13 +303,21 @@ async function processDailyROI(investmentId: string) {
     // Update user's total profits and account balance
     await db.collection<User>('users').updateOne(
       { _id: investment.userId },
-      { 
-        $inc: { 
+      {
+        $inc: {
           totalProfits: dailyProfit,
           accountBalance: dailyProfit
         },
         $set: { updatedAt: now }
       }
+    );
+
+    await notifyUser(
+      investment.userId,
+      'roi',
+      'ROI Credited',
+      `Daily ROI of $${dailyProfit.toFixed(2)} from the ${investment.planName} plan at ${investment.roiRate}% has been credited to your balance.`,
+      { investmentId: investmentId, planName: investment.planName, amount: dailyProfit, rate: investment.roiRate, timestamp: now }
     );
 
     // Check if investment should be marked as completed

@@ -605,9 +605,9 @@ export default function UserSidebar({
             className={`${CARD} w-full max-w-sm p-8 text-center`}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mx-auto mb-4 h-14 w-14 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center">
+            {/* <div className="mx-auto mb-4 h-14 w-14 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center">
               <LogOut className="w-6 h-6 text-red-500" />
-            </div>
+            </div> */}
             <h2 className="text-xl font-extrabold tracking-tight text-foreground mb-2">
               Logout?
             </h2>

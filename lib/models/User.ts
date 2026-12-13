@@ -66,5 +66,6 @@ export const createDefaultUser = (userData: {
     giftPercents: 0,
     role: ['user'],
     isActive: true,
+    profileImage: '/favicon.ico',
   };
 };

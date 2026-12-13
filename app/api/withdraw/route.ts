@@ -3,6 +3,7 @@ import { connectToDatabase } from '@/lib/mongodb';
 import { getAuthUser } from '@/lib/auth';
 import { Withdrawal, generateWithdrawalId, generateOTP } from '@/lib/models/Withdrawal';
 import { sendWithdrawalOTP, sendWithdrawalNotificationToAdmins } from '@/lib/email';
+import { notifyUser } from '@/lib/notifications';
 
 export async function GET(request: NextRequest) {
   try {
@@ -107,6 +108,14 @@ export async function POST(request: NextRequest) {
     };
 
     await withdrawalsCollection.insertOne(withdrawalData);
+
+    await notifyUser(
+      user._id,
+      'withdrawal',
+      'Withdrawal Requested',
+      `Your withdrawal of $${amount.toFixed(2)} via ${crypto?.name || 'crypto'} has been submitted and is pending review.`,
+      { withdrawalId, amount, crypto, status: 'pending' }
+    );
 
     // Send notification to admins
     await sendWithdrawalNotificationToAdmins({

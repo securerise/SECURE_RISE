@@ -3,6 +3,7 @@ import { connectToDatabase } from '@/lib/mongodb';
 import { uploadImage } from '@/lib/cloudinary';
 import { sendDepositNotificationToAdmins } from '@/lib/email';
 import { createDeposit } from '@/lib/models/Deposit';
+import { notifyUser } from '@/lib/notifications';
 import { ObjectId } from 'mongodb';
 
 export async function POST(request: NextRequest) {
@@ -68,7 +69,14 @@ export async function POST(request: NextRequest) {
       transactionId: depositData.transactionId!,
     });
 
-    
+    await notifyUser(
+      new ObjectId(userId),
+      'deposit',
+      'Deposit Submitted',
+      `Your deposit of $${amount.toFixed(2)} via ${paymentMethod} has been submitted and is pending verification.`,
+      { depositId: result.insertedId.toString(), amount, paymentMethod, status: 'pending', transactionId: depositData.transactionId }
+    );
+
     return NextResponse.json({
       success: true,
       message: 'Deposit submitted successfully',

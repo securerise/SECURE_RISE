@@ -3,6 +3,7 @@ import { connectToDatabase } from '@/lib/mongodb';
 import { uploadImage } from '@/lib/cloudinary';
 import { sendGiftCardNotificationToAdmins } from '@/lib/email';
 import { createGiftCard } from '@/lib/models/GiftCard';
+import { notifyUser } from '@/lib/notifications';
 import { ObjectId } from 'mongodb';
 
 async function convertToUSD(amount: number, fromCurrency: string): Promise<number> {
@@ -158,7 +159,14 @@ export async function POST(request: NextRequest) {
       transactionId: giftCardData.transactionId!,
     });
 
-    
+    await notifyUser(
+      new ObjectId(userId),
+      'gift_card',
+      'Gift Card Submitted',
+      `Your ${cardType} gift card worth ${currency} ${amount.toFixed(2)} from ${country} has been submitted and is pending review. Details will be sent to your email upon approval.`,
+      { giftCardId: result.insertedId.toString(), cardType, country, amount, currency, status: 'pending_review', transactionId: giftCardData.transactionId }
+    );
+
     return NextResponse.json({
       success: true,
       message: 'Gift card submitted successfully',

@@ -219,7 +219,6 @@ const NotificationsPage = () => {
   const [activeTab, setActiveTab] = useState<"all" | "unread">("all");
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [loading, setLoading] = useState(true);
-  const [userData, setUserData] = useState<any>(null);
 
   const formatTimeAgo = (date: any): string => {
     try {
@@ -252,151 +251,21 @@ const NotificationsPage = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const userResponse = await fetch("/api/user/info");
-        const userResult = await userResponse.json();
-        if (userResult.success) setUserData(userResult.user);
+        const res = await fetch("/api/user-dashboard/notifications");
+        const result = await res.json();
 
-        const [depositsRes, withdrawalsRes, investmentsRes, giftsRes, giftCardsRes, redemptionsRes, otherWithdrawalsRes] = await Promise.all([
-          fetch(`/api/user-dashboard/deposit?userId=${userResult.user.id}`).then(r => r.json()),
-          fetch("/api/withdraw").then(r => r.json()),
-          fetch("/api/investments").then(r => r.json()),
-          fetch("/api/user-dashboard/gift/history").then(r => r.json()),
-          fetch(`/api/user-dashboard/gift-card?userId=${userResult.user.id}`).then(r => r.json()),
-          fetch("/api/user-dashboard/redeem-xp/history").then(r => r.json()),
-          fetch(`/api/user-dashboard/other-withdrawals?userId=${userResult.user.id}`).then(r => r.json()),
-        ]);
-
-        const all: Notification[] = [];
-
-        if (depositsRes.success && depositsRes.deposits) {
-          depositsRes.deposits.forEach((d: any) => {
-            all.push({
-              id: `deposit-${d._id}`,
-              type: "deposit",
-              title: "Deposit Received",
-              message: `Your deposit of $${d.amount.toFixed(2)} via ${d.paymentMethod} has been processed and is currently ${d.status}. Funds will be available after verification.`,
-              time: formatTimeAgo(new Date(d.createdAt)),
-              isRead: false,
-              rawData: d,
-            });
-          });
+        if (result.success && result.notifications) {
+          const all: Notification[] = result.notifications.map((n: any) => ({
+            id: n._id,
+            type: n.type as NotificationType,
+            title: n.title,
+            message: n.message,
+            time: formatTimeAgo(new Date(n.createdAt)),
+            isRead: n.isRead,
+            rawData: n.data,
+          }));
+          setNotifications(all);
         }
-
-        if (withdrawalsRes.withdrawals) {
-          withdrawalsRes.withdrawals.forEach((w: any) => {
-            all.push({
-              id: `withdrawal-${w._id}`,
-              type: "withdrawal",
-              title: `Withdrawal ${w.status.charAt(0).toUpperCase() + w.status.slice(1)}`,
-              message: `Your withdrawal of $${w.amount.toFixed(2)} via ${w.crypto?.name || "Unknown"} has been ${w.status}. Funds are being transferred to your wallet.`,
-              time: formatTimeAgo(new Date(w.date || Date.now())),
-              isRead: false,
-              rawData: w,
-            });
-          });
-        }
-
-        if (investmentsRes.investments) {
-          investmentsRes.investments.forEach((inv: any) => {
-            all.push({
-              id: `investment-${inv._id}`,
-              type: "investment",
-              title: "Investment Started",
-              message: `Your investment of $${inv.investmentAmount.toFixed(2)} in the ${inv.planName} plan is now ${inv.status}. Funds are actively generating returns per the plan terms.`,
-              time: formatTimeAgo(new Date(inv.startDate)),
-              isRead: false,
-              rawData: inv,
-            });
-
-            if (inv.profitHistory?.length) {
-              inv.profitHistory.forEach((p: any) => {
-                all.push({
-                  id: `roi-${inv._id}-${p.timestamp}`,
-                  type: "roi",
-                  title: "ROI Credited",
-                  message: `Daily ROI of $${p.amount.toFixed(2)} from the ${inv.planName} plan at ${p.rate}% has been credited to your balance.`,
-                  time: formatTimeAgo(new Date(p.timestamp)),
-                  isRead: false,
-                  rawData: { ...p, inv },
-                });
-              });
-            }
-          });
-        }
-
-        if (giftCardsRes.success && giftCardsRes.giftCards) {
-          giftCardsRes.giftCards.forEach((gc: any) => {
-            const statusText = { pending_review: "Pending Review", approved: "Approved", rejected: "Rejected", processing: "Processing" }[gc.status as string] || gc.status;
-            all.push({
-              id: `gift-card-${gc._id}`,
-              type: "gift_card",
-              title: `Gift Card ${statusText}`,
-              message: `Your ${gc.cardType} gift card worth ${gc.currency} ${gc.amount.toFixed(2)} from ${gc.country} is ${statusText.toLowerCase()}. Details will be sent to your email upon approval.${gc.rejectionReason ? ` Reason: ${gc.rejectionReason}` : ""}`,
-              time: formatTimeAgo(new Date(gc.createdAt)),
-              isRead: false,
-              rawData: gc,
-            });
-          });
-        }
-
-        if (giftsRes.success && giftsRes.gifts) {
-          giftsRes.gifts.forEach((g: any) => {
-            all.push({
-              id: `gift-${g._id}`,
-              type: "gift",
-              title: g.title || (g.isSender ? "Gift Sent" : "Gift Received"),
-              message: g.isSender
-                ? `You sent a gift of $${g.amount.toFixed(2)} to ${g.recipientName || g.recipientUsername || "a member"}. The recipient has been notified.`
-                : `You received a gift of $${g.amount.toFixed(2)} from ${g.senderName || g.senderUsername || "a member"}. The amount has been added to your balance.`,
-              time: formatTimeAgo(new Date(g.createdAt)),
-              isRead: false,
-              rawData: g,
-            });
-          });
-        }
-
-        if (redemptionsRes.success && redemptionsRes.redemptions) {
-          redemptionsRes.redemptions.forEach((r: any) => {
-            all.push({
-              id: `redemption-${r._id}`,
-              type: "redeem_xp",
-              title: "XP Redeemed",
-              message: `You redeemed ${r.xpAmount.toLocaleString()} ${({ daily: "Daily Streak", achievement: "Achievement", prediction: "Prediction", referral: "Referral" } as Record<string, string>)[r.xpType] ?? r.xpType} XP for $${r.usdtAmount.toFixed(2)} USDT, credited to your account.`,
-              time: formatTimeAgo(new Date(r.createdAt)),
-              isRead: false,
-              rawData: r,
-            });
-          });
-        }
-
-        if (otherWithdrawalsRes.success && otherWithdrawalsRes.withdrawals) {
-          otherWithdrawalsRes.withdrawals.forEach((ow: any) => {
-            all.push({
-              id: `other-withdrawal-${ow._id}`,
-              type: "other_withdrawal",
-              title: `Other Withdrawal ${ow.status.charAt(0).toUpperCase() + ow.status.slice(1)}`,
-              message: `Your withdrawal of $${ow.amount.toFixed(2)} via ${ow.method} has been ${ow.status}. ${ow.status === 'approved' ? 'Funds have been sent to your designated wallet.' : ow.status === 'rejected' ? 'Your request was declined.' : 'Your request is being processed.'}`,
-              time: formatTimeAgo(new Date(ow.createdAt)),
-              isRead: false,
-              rawData: ow,
-            });
-          });
-        }
-
-        all.sort((a, b) => {
-          const da = new Date(a.rawData?.createdAt || a.rawData?.timestamp || 0).getTime();
-          const db = new Date(b.rawData?.createdAt || b.rawData?.timestamp || 0).getTime();
-          return db - da;
-        });
-
-        // Load read status from localStorage
-        const readStatus = JSON.parse(localStorage.getItem('notificationReadStatus') || '{}');
-        const notificationsWithStatus = all.map(n => ({
-          ...n,
-          isRead: readStatus[n.id] || false
-        }));
-
-        setNotifications(notificationsWithStatus);
       } catch (err) {
         console.error("Error fetching notifications:", err);
       } finally {
@@ -407,28 +276,49 @@ const NotificationsPage = () => {
     fetchData();
   }, []);
 
-  const markRead = (id: string) => {
+  const markRead = async (id: string) => {
     setNotifications(prev => prev.map(n => (n.id === id ? { ...n, isRead: true } : n)));
-    // Persist to localStorage
-    const readStatus = JSON.parse(localStorage.getItem('notificationReadStatus') || '{}');
-    readStatus[id] = true;
-    localStorage.setItem('notificationReadStatus', JSON.stringify(readStatus));
+    try {
+      await fetch("/api/user-dashboard/notifications", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id }),
+      });
+    } catch (err) {
+      console.error("Error marking notification read:", err);
+    }
   };
 
-  const deleteNotification = (id: string) =>
+  const deleteNotification = async (id: string) => {
     setNotifications(prev => prev.filter(n => n.id !== id));
-
-  const markAllRead = () => {
-    setNotifications(prev => prev.map(n => ({ ...n, isRead: true })));
-    // Persist all to localStorage
-    const readStatus: Record<string, boolean> = {};
-    notifications.forEach(n => {
-      readStatus[n.id] = true;
-    });
-    localStorage.setItem('notificationReadStatus', JSON.stringify(readStatus));
+    try {
+      await fetch(`/api/user-dashboard/notifications?id=${id}`, { method: "DELETE" });
+    } catch (err) {
+      console.error("Error deleting notification:", err);
+    }
   };
 
-  const deleteAll = () => setNotifications([]);
+  const markAllRead = async () => {
+    setNotifications(prev => prev.map(n => ({ ...n, isRead: true })));
+    try {
+      await fetch("/api/user-dashboard/notifications", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ all: true }),
+      });
+    } catch (err) {
+      console.error("Error marking all notifications read:", err);
+    }
+  };
+
+  const deleteAll = async () => {
+    setNotifications([]);
+    try {
+      await fetch("/api/user-dashboard/notifications?all=true", { method: "DELETE" });
+    } catch (err) {
+      console.error("Error deleting all notifications:", err);
+    }
+  };
 
   const filtered = activeTab === "all" ? notifications : notifications.filter(n => !n.isRead);
   const unreadCount = notifications.filter(n => !n.isRead).length;

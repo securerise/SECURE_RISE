@@ -1,8 +1,33 @@
 "use client";
 
 import Script from "next/script";
+import { usePathname } from "next/navigation";
+import { useEffect } from "react";
+
+const PRIVATE_PREFIXES = ["/user-dashboard", "/admin-dashboard", "/auth-page"];
+
+const isPrivatePath = (pathname: string | null) =>
+  PRIVATE_PREFIXES.some((prefix) => pathname?.startsWith(prefix));
 
 export default function ChatAi() {
+  const pathname = usePathname();
+  const isPrivate = isPrivatePath(pathname);
+
+  // The Tawk widget, once loaded, survives client-side navigations — hide/show it explicitly.
+  useEffect(() => {
+    const tawkApi = (window as any).Tawk_API;
+    if (!tawkApi) return;
+    if (isPrivate) {
+      tawkApi.hideWidget?.();
+    } else {
+      tawkApi.showWidget?.();
+    }
+  }, [pathname, isPrivate]);
+
+  if (isPrivate) {
+    return null;
+  }
+
   return (
     <Script
       id="tawk-to"
@@ -24,5 +49,3 @@ export default function ChatAi() {
     />
   );
 }
-
-

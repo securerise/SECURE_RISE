@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getAuthUser } from '@/lib/auth';
 import clientPromise from '@/lib/mongodb';
 import { Gift, createGift } from '@/lib/models/Gift';
+import { notifyUser } from '@/lib/notifications';
 import { ObjectId } from 'mongodb';
 
 export async function POST(request: NextRequest) {
@@ -26,7 +27,8 @@ export async function POST(request: NextRequest) {
     
     // Start a session for transaction
     const session = client.startSession();
-    
+    const giftRef: { id?: ObjectId } = {};
+
     try {
       await session.withTransaction(async () => {
         // Get sender user
@@ -80,7 +82,8 @@ export async function POST(request: NextRequest) {
         };
 
         // Insert gift record
-        await db.collection('gifts').insertOne(gift, { session });
+        const giftResult = await db.collection('gifts').insertOne(gift, { session });
+        giftRef.id = giftResult.insertedId;
 
         // Update sender's balance (debit gift amount, credit commission)
         await db.collection('users').updateOne(
@@ -121,6 +124,23 @@ export async function POST(request: NextRequest) {
       const receiver = await db.collection('users').findOne({ _id: new ObjectId(receiverId) });
 
       if (sender && receiver) {
+        // Create in-app notifications for both parties
+        const giftData = { giftId: giftRef.id?.toString(), amount: parseFloat(amount) };
+        await notifyUser(
+          sender._id,
+          'gift',
+          'Gift Sent',
+          `You sent a gift of $${parseFloat(amount).toFixed(2)} to ${receiver.fullName || receiver.username || 'a member'}. The recipient has been notified.`,
+          giftData
+        );
+        await notifyUser(
+          receiver._id,
+          'gift',
+          'Gift Received',
+          `You received a gift of $${parseFloat(amount).toFixed(2)} from ${sender.fullName || sender.username || 'a member'}. The amount has been added to your balance.`,
+          giftData
+        );
+
         // Import email functions dynamically to avoid circular dependencies
         const { sendGiftDebitEmail, sendGiftCreditEmail } = await import('@/lib/email');
         

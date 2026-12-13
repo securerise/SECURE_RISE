@@ -2,8 +2,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import { ObjectId } from 'mongodb';
 import jwt from 'jsonwebtoken';
 import clientPromise from '@/lib/mongodb';
-import { XPRedemption, XPType } from '@/lib/models/XPRedemption';
+import { XPRedemption, XPType, XP_TYPE_LABELS } from '@/lib/models/XPRedemption';
 import { sendXPRedemptionEmail } from '@/lib/email';
+import { notifyUser } from '@/lib/notifications';
 
 const CONVERSION_RATE = 0.02; // 100 XP = $2
 
@@ -170,6 +171,15 @@ export async function POST(request: NextRequest) {
 
         await db.collection('xpredemptions').insertOne(redemptionRecord);
       });
+
+      // Create in-app notification
+      await notifyUser(
+        userObjectId,
+        'redeem_xp',
+        'XP Redeemed',
+        `You redeemed ${xpAmount.toLocaleString()} ${XP_TYPE_LABELS[xpType as XPType] ?? xpType} XP for $${usdtAmount.toFixed(2)} USDT, credited to your account.`,
+        { xpType, xpAmount, usdtAmount, transactionId, status: 'completed' }
+      );
 
       // Send email notification
       try {

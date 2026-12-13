@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { connectToDatabase } from '@/lib/mongodb';
 import { getAuthUser } from '@/lib/auth';
 import { sendWithdrawalStatusEmail } from '@/lib/email';
+import { notifyUser } from '@/lib/notifications';
 
 export async function GET(request: NextRequest) {
   try {
@@ -165,6 +166,17 @@ export async function POST(request: NextRequest) {
         rejectionReason: rejectionReason || 'No reason provided'
       });
     }
+
+    const newStatus = action === 'approve' ? 'approved' : 'rejected';
+    await notifyUser(
+      withdrawal.userId,
+      'withdrawal',
+      `Withdrawal ${newStatus.charAt(0).toUpperCase() + newStatus.slice(1)}`,
+      newStatus === 'approved'
+        ? `Your withdrawal of $${withdrawal.amount.toFixed(2)} via ${withdrawal.crypto?.name || 'crypto'} has been approved. Funds are being transferred to your wallet.`
+        : `Your withdrawal of $${withdrawal.amount.toFixed(2)} via ${withdrawal.crypto?.name || 'crypto'} was rejected.${rejectionReason ? ` Reason: ${rejectionReason}` : ''}`,
+      { withdrawalId, amount: withdrawal.amount, crypto: withdrawal.crypto, status: newStatus, rejectionReason }
+    );
 
     return NextResponse.json({
       message: `Withdrawal ${action}d successfully`,

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { connectToDatabase } from '@/lib/mongodb';
 import { sendDepositStatusEmail } from '@/lib/email';
 import { creditWalletAfterDeposit } from '@/lib/wallet-helpers';
+import { notifyUser } from '@/lib/notifications';
 import { ObjectId } from 'mongodb';
 import jwt from 'jsonwebtoken';
 
@@ -196,6 +197,16 @@ export async function PATCH(request: NextRequest) {
         rejectionReason,
       });
     }
+
+    await notifyUser(
+      deposit.userId,
+      'deposit',
+      isApproved ? 'Deposit Approved' : 'Deposit Rejected',
+      isApproved
+        ? `Your deposit of $${deposit.amount.toFixed(2)} via ${deposit.paymentMethod} has been approved and credited to your balance.`
+        : `Your deposit of $${deposit.amount.toFixed(2)} via ${deposit.paymentMethod} was rejected.${rejectionReason ? ` Reason: ${rejectionReason}` : ''}`,
+      { depositId: depositId, amount: deposit.amount, paymentMethod: deposit.paymentMethod, status: isApproved ? 'approved' : 'rejected', rejectionReason }
+    );
 
     return NextResponse.json({
       success: true,

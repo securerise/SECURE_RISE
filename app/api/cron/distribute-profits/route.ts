@@ -4,6 +4,7 @@ import { Investment } from '@/lib/models/Investment';
 import { User } from '@/lib/models/User';
 import { ObjectId } from 'mongodb';
 import { sendDailyROIEmail } from '@/lib/email';
+import { notifyUser } from '@/lib/notifications';
 
 // This endpoint should be called by Vercel Cron Jobs every 24 hours
 export async function GET(request: NextRequest) {
@@ -102,6 +103,14 @@ export async function GET(request: NextRequest) {
           }
         }
 
+        await notifyUser(
+          investment.userId,
+          'roi',
+          'ROI Credited',
+          `Daily ROI of $${dailyProfit.toFixed(2)} from the ${investment.planName} plan at ${investment.roiRate}% has been credited to your balance.`,
+          { investmentId: investment._id.toString(), planName: investment.planName, amount: dailyProfit, rate: investment.roiRate, timestamp: now }
+        );
+
         totalDistributed += dailyProfit;
         investmentsProcessed++;
 
@@ -110,12 +119,20 @@ export async function GET(request: NextRequest) {
         if (updatedDaysPassed >= investment.durationDays) {
           await db.collection<Investment>('investments').updateOne(
             { _id: investment._id },
-            { 
-              $set: { 
+            {
+              $set: {
                 status: 'completed',
                 updatedAt: now
               }
             }
+          );
+
+          await notifyUser(
+            investment.userId,
+            'investment',
+            'Investment Completed',
+            `Your ${investment.planName} plan investment of $${investment.investmentAmount.toFixed(2)} has completed its ${investment.durationDays}-day term. Total profit earned: $${(investment.profitEarned + dailyProfit).toFixed(2)}.`,
+            { investmentId: investment._id.toString(), planName: investment.planName, amount: investment.investmentAmount, status: 'completed' }
           );
         }
 

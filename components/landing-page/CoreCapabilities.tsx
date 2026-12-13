@@ -99,7 +99,7 @@ export default function FeaturesSection() {
       />
 
       {/* Subtle emerald glow behind phone */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-emerald-500/10 blur-[120px] z-0" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-emerald-500/10 blur-[120px] z-0 lg:hidden" />
 
       {/* ── SECTION HEADER ── */}
       <div
@@ -132,11 +132,15 @@ export default function FeaturesSection() {
         >
           {/* <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-100 h-16 bg-emerald-500/20 blur-3xl rounded-full" /> */}
           <Image
-            src="https://i.postimg.cc/7YqZDFhS/phone-full.png"
-            alt="Scale Rise App"
-            width={450}
-            height={900}
+            src="/exchange.webp"
+            alt="Secure Rise exchange"
+            width={512}
+            height={384}
             className="relative z-10 object-contain drop-shadow-2xl w-[100vw] max-w-[300px]"
+            style={{
+              filter:
+                "hue-rotate(135deg) saturate(1.15) brightness(1.05) drop-shadow(0 0 18px rgba(16,185,129,0.35))",
+            }}
             priority
           />
         </div>
@@ -187,11 +191,15 @@ export default function FeaturesSection() {
           }}
         >
           <Image
-            src="https://i.postimg.cc/7YqZDFhS/phone-full.png"
-            alt="Scale Rise App"
-            width={400}
-            height={800}
+            src="/exchange.webp"
+            alt="Secure Rise exchange"
+            width={512}
+            height={384}
             className="relative z-10 object-contain w-[360px] xl:w-[400px]"
+            style={{
+              filter:
+                "hue-rotate(135deg) saturate(1.15) brightness(1.05) drop-shadow(0 0 18px rgba(16,185,129,0.35))",
+            }}
             priority
           />
         </div>

@@ -1,139 +1,344 @@
 "use client";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { Bricolage_Grotesque } from "next/font/google";
+import { Coins, Cpu, Gift } from "lucide-react";
 
-import { Shield, TrendingUp, Laptop, Trophy, Users } from "lucide-react";
+const display = Bricolage_Grotesque({ subsets: ["latin"], display: "swap" });
 
-export default function InvestmentFeatureGrid() {
+// ─── DESIGN TOKENS ────────────────────────────────────────────────────────────
+const CARD =
+  "relative overflow-hidden rounded-[28px] border border-border bg-card " +
+  "dark:border-white/[0.09] dark:border-t-emerald-300/25 dark:border-l-emerald-300/20 dark:bg-[#080b0a] " +
+  "dark:bg-[radial-gradient(120%_90%_at_0%_0%,rgba(16,185,129,0.10),transparent_55%),linear-gradient(180deg,rgba(255,255,255,0.025),transparent)]";
+
+const ROW =
+  "flex min-h-[75px] items-center gap-2.5 rounded-[20px] border border-border bg-muted/40 py-2 pl-2.5 pr-3 " +
+  "dark:border-white/[0.08] dark:bg-white/[0.02] transition-colors duration-300 " +
+  "hover:border-emerald-500/40 dark:hover:border-emerald-300/30 dark:hover:bg-emerald-400/[0.05]";
+
+const TILE =
+  "flex h-[50px] w-[50px] items-center justify-center overflow-hidden rounded-xl border-2 border-emerald-400/70";
+
+const PILL =
+  "absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full " +
+  "bg-[#7cf0c0] px-[7px] text-[9.5px] font-extrabold leading-[16px] text-emerald-950";
+
+const BUTTON =
+  "inline-flex h-[38px] min-w-[85px] shrink-0 items-center justify-center rounded-full border border-emerald-300/25 px-4 " +
+  "bg-[linear-gradient(180deg,#14412f,#0a2a1f)] text-[13px] font-bold text-white " +
+  "shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition hover:border-emerald-300/60 hover:brightness-125 " +
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400";
+
+// ─── DATA ─────────────────────────────────────────────────────────────────────
+// TODO: replace "#" with your real pages or referral links
+type Broker = { label: string; logo: string; tag: string; text: string; href: string };
+
+const BROKERS: Broker[] = [
+  { label: "MT4 / MT5", logo: "/BROKER_LOGOS/mt5.png", tag: "Platform", text: "MetaTrader terminals", href: "#" },
+  { label: "Exness", logo: "/BROKER_LOGOS/exness.png", tag: "Broker", text: "Forex and CFD broker", href: "#" },
+  { label: "Capital.com", logo: "/BROKER_LOGOS/capital.png", tag: "Broker", text: "CFD trading broker", href: "#" },
+  { label: "Deriv", logo: "/BROKER_LOGOS/deriv.png", tag: "Broker", text: "Online trading broker", href: "#" },
+  { label: "Pocket Option", logo: "/BROKER_LOGOS/pocketoption.png", tag: "Binary", text: "Binary options platform", href: "#" },
+  { label: "Quotex", logo: "/BROKER_LOGOS/quotex.png", tag: "Binary", text: "Binary options platform", href: "#" },
+  { label: "TradingView", logo: "/BROKER_LOGOS/tradingview.png", tag: "Charts", text: "Charting and market analysis", href: "#" },
+  { label: "IQ Option", logo: "/BROKER_LOGOS/iqoptions.png", tag: "Binary", text: "Options trading platform", href: "#" },
+  { label: "TradeLocker", logo: "/BROKER_LOGOS/tradelocker.png", tag: "Platform", text: "Web trading platform", href: "#" },
+];
+
+const REWARDS = [
+  { icon: Gift, tag: "$20", title: "Instant $20 Bonus", text: "Unlocks with your first payout", action: "Claim", href: "#" },
+  { icon: Coins, tag: "Daily", title: "Daily Passive Income", text: "You invest, we trade", action: "Start", href: "#" },
+  { icon: Cpu, tag: "Tech", title: "In-House Technology", text: "Alongside MT4 and MT5", action: "View", href: "#" },
+];
+
+type TabId = "overview" | "platforms" | "rewards";
+const TABS: { id: TabId; label: string }[] = [
+  { id: "overview", label: "Overview" },
+  { id: "platforms", label: "Platforms" },
+  { id: "rewards", label: "Rewards" },
+];
+
+const PER_PAGE = 6;
+// the last page is pulled back so the grid is always full
+const PAGE_STARTS = Array.from({ length: Math.ceil(BROKERS.length / PER_PAGE) }, (_, i) =>
+  Math.max(0, Math.min(i * PER_PAGE, BROKERS.length - PER_PAGE))
+);
+
+// hero logo cluster, positioned inside a 420 x 158 box
+const FLOATERS = [
+  // back row (faded)
+  { i: 4, x: 22, y: 54, size: 34, back: true },
+  { i: 8, x: 80, y: 31, size: 30, back: true },
+  { i: 3, x: 186, y: 14, size: 28, back: true },
+  { i: 5, x: 340, y: 27, size: 30, back: true },
+  // front row
+  { i: 2, x: 32, y: 80, size: 44, back: false },
+  { i: 0, x: 108, y: 98, size: 48, back: false },
+  { i: 1, x: 214, y: 101, size: 50, back: false },
+  { i: 6, x: 316, y: 88, size: 48, back: false },
+  { i: 7, x: 372, y: 58, size: 42, back: false },
+];
+
+// ─── SMALL PIECES ─────────────────────────────────────────────────────────────
+const initialsOf = (label: string) => {
+  const words = label.replace(/[^a-zA-Z0-9 ]/g, "").split(" ").filter(Boolean);
+  if (words.length > 1) return (words[0][0] + words[1][0]).toUpperCase();
+  return words[0].slice(0, 2).toUpperCase();
+};
+
+// Logo image that falls back to initials if the file is missing
+function Logo({ src, label }: { src: string; label: string }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) {
+    return (
+      <span className="flex h-full w-full items-center justify-center rounded-xl text-[13px] font-extrabold text-emerald-900">
+        {initialsOf(label)}
+      </span>
+    );
+  }
   return (
-    <section className="mx-auto max-w-[1500px] px-4 lg:px-5 py-10 w-full font-sans">
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-        
-        {/* Left Column: Bonus and Passive Income */}
-        <div className="md:col-span-4 flex flex-col gap-6">
-          
-          {/* Card 1: Bonus */}
-          <div className="group rounded-3xl border bg-card/50 border-emerald-500/15 hover:border-emerald-500/35 p-4 lg:p-6 relative overflow-hidden transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between min-h-[0px]">
-            {/* Subtle corner emerald tint */}
-            <div className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-emerald-500/10 blur-2xl" />
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt={label}
+      // also catches images that failed before React hydrated
+      ref={(img) => {
+        if (img && img.complete && img.naturalWidth === 0) setFailed(true);
+      }}
+      onError={() => setFailed(true)}
+      className="h-full w-full rounded-xl object-contain"
+    />
+  );
+}
 
-            <div className="relative z-10">
-              <h3 className="text-2xl font-black uppercase tracking-tighter mb-3">
-                Instant <span className="text-emerald-600 dark:text-emerald-400">$20</span> Bonus
-              </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed max-w-[200px]">
-                Register today and receive an instant $20 credit. Unlockable with your first investment payout.
-              </p>
-            </div>
-            
-            <div className="relative z-10 mt-4">
-              <div className="inline-block rounded-xl px-4 py-3 text-[10px] tracking-widest uppercase font-mono text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border border-emerald-500/20">
-                Bonus unlock: 1st Payout
-              </div>
-            </div>
+function Row({
+  media,
+  tag,
+  title,
+  text,
+  action,
+  href,
+}: {
+  media: React.ReactNode;
+  tag: string;
+  title: string;
+  text: string;
+  action: string;
+  href: string;
+}) {
+  return (
+    <div className={ROW}>
+      <div className="relative shrink-0">
+        {media}
+        <span className={PILL}>{tag}</span>
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-[14.5px] font-bold leading-tight text-foreground">{title}</p>
+        <p className="mt-0.5 truncate text-[12.5px] leading-tight text-muted-foreground">{text}</p>
+      </div>
+      <Link href={href} className={BUTTON} aria-label={`${action}: ${title}`}>
+        {action}
+      </Link>
+    </div>
+  );
+}
 
-            {/* Gray Image Trophy Replacement */}
-            <img 
-              src="https://cdn-icons-png.flaticon.com/512/10443/10443422.png" 
-              alt="Trophy"
-              className="absolute -right-4 top-8 w-28 h-28 opacity-10 grayscale brightness-200 -rotate-12 pointer-events-none"
-            />
-          </div>
+const BrokerRow = ({ b }: { b: Broker }) => (
+  <Row
+    media={
+      <div className={`${TILE} bg-white p-1`}>
+        <Logo src={b.logo} label={b.label} />
+      </div>
+    }
+    tag={b.tag}
+    title={b.label}
+    text={b.text}
+    action="View"
+    href={b.href}
+  />
+);
 
-          {/* Card 2: Passive Income */}
-          <div className="group rounded-3xl border bg-card/50 border-emerald-500/15 hover:border-emerald-500/35 p-4 lg:p-6 relative overflow-hidden transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between min-h-[0px]">
-            {/* Subtle corner emerald tint */}
-            <div className="pointer-events-none absolute -right-10 -bottom-10 h-28 w-28 rounded-full bg-emerald-500/10 blur-2xl" />
+const RewardRow = ({ r }: { r: (typeof REWARDS)[number] }) => (
+  <Row
+    media={
+      <div className={`${TILE} bg-[#06140f]`}>
+        <r.icon className="h-6 w-6 text-emerald-300" />
+      </div>
+    }
+    tag={r.tag}
+    title={r.title}
+    text={r.text}
+    action={r.action}
+    href={r.href}
+  />
+);
 
-            <div className="relative z-10">
-              <h3 className="text-2xl font-black uppercase tracking-tighter mb-3">
-                Daily Passive Income
-              </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                You invest, we trade. Simple daily returns topped up to your account automatically.
-              </p>
-            </div>
+function HeroCluster() {
+  return (
+    <div className="pointer-events-none relative mr-[30px] hidden h-[158px] w-[420px] shrink-0 lg:block" aria-hidden="true">
+      <div className="absolute left-[104px] top-[58px] h-[46px] w-[226px] rounded-[50%] border border-emerald-300/25" />
+      <div className="absolute left-[50px] top-[44px] h-[74px] w-[334px] rounded-[50%] border border-emerald-300/10" />
+      <div className="absolute left-[150px] top-[14px] h-32 w-32 rounded-full bg-emerald-400/30 blur-2xl" />
 
-            <div className="relative z-10 mt-4 flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-full bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center">
-                <TrendingUp className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-              </div>
-              <span className="text-[10px] tracking-widest uppercase font-mono text-emerald-700/80 dark:text-emerald-300/80">
-                Compounding Daily
-              </span>
-            </div>
-
-            {/* Gray Image User Replacement */}
-            <img 
-              src="https://cdn-icons-png.flaticon.com/512/3233/3233483.png" 
-              alt="Community"
-              className="absolute -right-4 -bottom-4 w-32 h-32 opacity-[0.03] grayscale brightness-200 pointer-events-none"
-            />
-          </div>
-        </div>
-
-        {/* Right Column: Platform/Trading Detail */}
-        <div className="md:col-span-8 rounded-3xl border bg-card/50 border-emerald-500/15 hover:border-emerald-500/35 overflow-hidden relative transition-all duration-300 hover:-translate-y-1 min-h-[0px] flex flex-col">
-          {/* Subtle ambient emerald glow behind mockup */}
-          <div className="pointer-events-none absolute -right-16 -bottom-16 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl" />
-
-          <div className="p-5 md:p-7 relative z-10 md:max-w-[60%]">
-            <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tighter mb-6 leading-none">
-              Expert Trading Platforms
-            </h2>
-            
-            <p className="text-muted-foreground text-base md:text-lg mb-8 leading-relaxed">
-              We utilize main-label MT4, MT5, and advanced in-house technology 
-              to ensure your capital is managed with industry-leading efficiency and security.
-            </p>
-
-            {/* Trading Badges */}
-            <div className="flex flex-wrap items-center gap-2 lg:gap-4 mt-10">
-              {[
-                { label: 'MT4 / MT5', logo: '/BROKER_LOGOS/mt5.png' },
-                { label: 'Exness', logo: '/BROKER_LOGOS/exness.png' },
-                { label: 'Capital.com', logo: '/BROKER_LOGOS/capital.png' },
-                { label: 'Deriv', logo: '/BROKER_LOGOS/deriv.png' },
-                { label: 'Pocket Option', logo: '/BROKER_LOGOS/pocketoption.png' },
-                { label: 'Quotex', logo: '/BROKER_LOGOS/quotex.png' },
-                { label: 'TradingView', logo: '/BROKER_LOGOS/tradingview.png' },
-                { label: 'IQ Options', logo: '/BROKER_LOGOS/iqoptions.png' },
-                { label: 'Trade Locker', logo: '/BROKER_LOGOS/tradelocker.png' },
-              ].map(({ label, logo }) => (
-                <div
-                  key={label}
-                  className="flex items-center gap-2 rounded-full border border-emerald-500/25 bg-card py-1 pl-1 pr-3 shadow-sm transition-all duration-300 hover:border-emerald-500/45 hover:shadow-md"
-                >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white">
-                    <img
-                      src={logo}
-                      alt={label}
-                      className="h-10 w-10 object-contain"
-                    />
-                  </span>
-                  <span className="whitespace-nowrap text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-200">
-                    {label}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Laptop / Dashboard Image Mockup Area */}
-          <div className="absolute right-0 bottom-0 w-full md:w-[40%] h-[400px] md:h-full overflow-hidden pointer-events-none">
-            <img 
-              src="https://i.postimg.cc/Y0Jy39TC/install-pwa.png"
-              alt="Trading Interface" 
-              className="absolute bottom-0 right-0 w-full h-auto object-contain opacity-40 md:opacity-100 translate-x-10 translate-y-10 rotate-[-5deg]"
-            />
-          </div>
-
-          {/* Background Grid Decoration */}
+      {FLOATERS.map((f, n) => {
+        const b = BROKERS[f.i];
+        return (
           <div
-            className="absolute inset-0 opacity-[0.03] pointer-events-none" 
-            style={{ backgroundImage: 'linear-gradient(#10b981 1px, transparent 1px), linear-gradient(90deg, #10b981 1px, transparent 1px)', backgroundSize: '40px 40px' }} 
-          />
+            key={b.label}
+            className={`ig-float absolute flex items-center justify-center overflow-hidden rounded-xl border-2 bg-white p-0.5 ${
+              f.back
+                ? "border-white/10 opacity-25"
+                : "z-20 border-emerald-300/70 shadow-[0_8px_20px_rgba(0,0,0,0.45),0_0_14px_rgba(52,211,153,0.3)]"
+            }`}
+            style={{ left: f.x, top: f.y, width: f.size, height: f.size, animationDelay: `${-n * 0.7}s` }}
+          >
+            <Logo src={b.logo} label={b.label} />
+          </div>
+        );
+      })}
+
+      {/* centre logo */}
+      <div className="ig-float absolute left-[174px] top-[30px] z-10 flex h-[90px] w-[86px] items-center justify-center overflow-hidden rounded-xl border border-emerald-200/40 bg-[linear-gradient(145deg,rgba(110,231,183,0.45),rgba(13,59,46,0.9))] shadow-[0_0_40px_rgba(52,211,153,0.45)]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/favicon.ico"
+          alt="Secure Rise"
+          className="h-14 w-14 rounded-xl object-contain"
+        />
+      </div>
+    </div>
+  );
+}
+
+// ─── PAGE ─────────────────────────────────────────────────────────────────────
+export default function InvestmentFeatureGrid() {
+  const [tab, setTab] = useState<TabId>("overview");
+  const [page, setPage] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  const overview = tab === "overview";
+  const start = PAGE_STARTS[page];
+  const visible = overview ? BROKERS.slice(start, start + PER_PAGE) : BROKERS;
+
+  // auto-advance the platform list on the overview tab
+  useEffect(() => {
+    if (!overview || paused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => setPage((p) => (p + 1) % PAGE_STARTS.length), 6000);
+    return () => clearTimeout(t);
+  }, [overview, paused, page]);
+
+  return (
+    <section className="w-full font-sans">
+      <style>{`
+        @keyframes igFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        .ig-float { animation: igFloat 5s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) { .ig-float { animation: none; } }
+      `}</style>
+
+      <div className="mx-auto w-full max-w-[1500px] px-4 py-10 lg:px-5">
+        {/* ───────── Tabs ───────── */}
+        <div className="mb-[18px] inline-flex max-w-full items-center overflow-x-auto rounded-full border border-border bg-muted/40 p-px dark:border-white/10 dark:bg-white/[0.03]">
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              aria-pressed={tab === t.id}
+              onClick={() => setTab(t.id)}
+              className={`h-[34px] cursor-pointer whitespace-nowrap rounded-full border px-2.5 text-[12px] font-bold transition-colors sm:px-4 sm:text-[13px] ${
+                tab === t.id
+                  ? "border-emerald-300/20 bg-[linear-gradient(180deg,#0f4a34,#0a2c20)] text-white"
+                  : "border-transparent text-foreground/80 hover:text-foreground"
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
+          <span className="flex cursor-not-allowed items-center gap-1 whitespace-nowrap px-2 text-[12px] font-semibold text-muted-foreground/60 sm:gap-1.5 sm:px-4 sm:text-[13px]">
+            Analytics
+            <span className="rounded-full border border-border bg-muted px-1.5 text-[10px] font-bold leading-[16px] dark:border-white/10 dark:bg-white/[0.07]">
+              Soon
+            </span>
+          </span>
         </div>
 
+        {/* ───────── Hero banner ───────── */}
+        <div className={`${CARD} mb-[18px] flex min-h-[160px] items-center`}>
+          <div
+            className="pointer-events-none absolute inset-0 opacity-[0.08]"
+            style={{
+              backgroundImage: "repeating-linear-gradient(90deg, #6ee7b7 0 1px, transparent 1px 77px)",
+              maskImage: "linear-gradient(90deg, transparent 40%, black 85%)",
+              WebkitMaskImage: "linear-gradient(90deg, transparent 40%, black 85%)",
+            }}
+          />
+          <h2
+            className={`${display.className} relative z-10 flex-1 px-5 py-7 text-center text-[28px] font-medium leading-[1.15] tracking-[-0.015em] text-foreground sm:text-[34px] xl:text-[40px]`}
+          >
+            Trade With Our <em className="text-emerald-600 dark:text-white">Expert</em>
+            <br className="hidden sm:block" /> Trading Platforms
+          </h2>
+          <HeroCluster />
+        </div>
+
+        {/* ───────── Lower cards ───────── */}
+        <div className={`grid grid-cols-1 gap-[13px] ${overview ? "xl:grid-cols-[minmax(0,2.02fr)_minmax(0,1fr)]" : ""}`}>
+          {tab !== "rewards" && (
+            <div
+              className={`${CARD} p-[21px]`}
+              onMouseEnter={() => setPaused(true)}
+              onMouseLeave={() => setPaused(false)}
+              onFocus={() => setPaused(true)}
+              onBlur={() => setPaused(false)}
+            >
+              <div className="mb-4 flex min-h-[26px] items-center justify-between gap-4">
+                <h3 className={`${display.className} text-[19px] font-semibold text-foreground`}>
+                  Supported Trading Platforms
+                </h3>
+                {overview && (
+                  <div className="flex shrink-0 items-center gap-[5px]">
+                    {PAGE_STARTS.map((_, i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        aria-label={`Page ${i + 1}`}
+                        aria-current={i === page}
+                        onClick={() => setPage(i)}
+                        className="cursor-pointer py-2"
+                      >
+                        <span
+                          className={`block h-[3px] w-7 rounded-full transition-colors ${
+                            i === page ? "bg-foreground" : "bg-muted-foreground/30"
+                          }`}
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className={`grid grid-cols-1 gap-3.5 sm:grid-cols-2 ${overview ? "" : "lg:grid-cols-3"}`}>
+                {visible.map((b) => (
+                  <BrokerRow key={b.label} b={b} />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {tab !== "platforms" && (
+            <div className={`${CARD} p-[21px]`}>
+              <div className="mb-4 flex min-h-[26px] items-center">
+                <h3 className={`${display.className} text-[19px] font-semibold text-foreground`}>Rewards &amp; Income</h3>
+              </div>
+              <div className={`grid grid-cols-1 gap-3.5 ${overview ? "" : "lg:grid-cols-3"}`}>
+                {REWARDS.map((r) => (
+                  <RewardRow key={r.title} r={r} />
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );

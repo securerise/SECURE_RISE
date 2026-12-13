@@ -1,6 +1,5 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Montserrat, Unbounded, Space_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import {
@@ -20,63 +19,6 @@ const montserrat = Montserrat({ subsets: ["latin"], weight: ["700", "800", "900"
 const unbounded = Unbounded({ subsets: ["latin"], weight: ["700", "800", "900"] });
 const grotesk = Space_Grotesk({ subsets: ["latin"], weight: ["500", "600", "700"] });
 const plexMono = IBM_Plex_Mono({ weight: ["400", "500"], subsets: ["latin"], display: "swap" });
-
-/* ------------------------------------------------------------------ */
-/*  SECURE RISE animated wordmark (blocky glyph outlines)              */
-/* ------------------------------------------------------------------ */
-const S_PATH = "M29,233 H260 V303 H97 V325 H260 V474 H18 V400 H181 V385 H29 Z";
-const E_PATH = "M1820,233 H1967 V306 H1890 V325 H1967 V387 H1890 V401 H1967 V472 H1820 Z";
-const C_PATH = "M1820,233 H1967 V306 H1890 V401 H1967 V472 H1820 Z";
-const U_PATH = "M0,233 H72 V400 H118 V233 H190 V472 H0 Z";
-const R_PATH =
-  "M1977,233 H2147 V395 H2107 L2167,490 H2102 L2043,402 V472 H1977 Z M2041,306 H2081 V329 H2041 Z";
-const I_PATH = "M0,233 H150 V306 H115 V400 H150 V472 H0 V400 H35 V306 H0 Z";
-
-const GLYPHS: { d: string; dx: number }[] = [
-  { d: S_PATH, dx: -18 },
-  { d: E_PATH, dx: -1566 },
-  { d: C_PATH, dx: -1407 },
-  { d: U_PATH, dx: 572 },
-  { d: R_PATH, dx: -1203 },
-  { d: E_PATH, dx: -844 },
-  { d: R_PATH, dx: -784 },
-  { d: I_PATH, dx: 1395 },
-  { d: S_PATH, dx: 1539 },
-  { d: E_PATH, dx: -9 },
-];
-
-const CSS = `
-.sr-svg { overflow: visible; filter: drop-shadow(0 12px 36px rgba(2, 44, 34, 0.65)); }
-
-.sr-glyph {
-  fill: #ecfdf5;
-  stroke: #6ee7b7;
-  stroke-width: 6;
-  stroke-linejoin: round;
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), fill 0.3s ease, stroke 0.3s ease;
-  cursor: pointer;
-}
-.sr-glyph.sr-play {
-  stroke-dasharray: var(--len, 2600) var(--len, 2600);
-  stroke-dashoffset: var(--len, 2600);
-  fill-opacity: 0;
-  animation: sr-write 2.8s ease-in-out both;
-  animation-delay: calc(var(--i) * 0.12s);
-}
-.sr-glyph:hover { transform: translateY(-18px) scale(1.05); fill: #34d399; stroke: #a7f3d0; }
-
-@keyframes sr-write {
-  0%   { stroke-dashoffset: var(--len, 2600); fill-opacity: 0; }
-  45%  { stroke-dashoffset: 0; fill-opacity: 0; }
-  68%  { stroke-dashoffset: 0; fill-opacity: 1; }
-  100% { stroke-dashoffset: 0; fill-opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sr-glyph.sr-play { animation: none !important; stroke-dasharray: none; stroke-dashoffset: 0; fill-opacity: 1; }
-}
-`;
 
 const footerLinks = {
   "Trading Tools": [
@@ -141,40 +83,6 @@ const disclaimers = [
 ];
 
 export default function Footer() {
-  const [playKey, setPlayKey] = useState(0);
-  const [inView, setInView] = useState(false);
-  const wordRef = useRef<HTMLDivElement>(null);
-
-  // Start once the wordmark scrolls into view
-  useEffect(() => {
-    const el = wordRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") {
-      setInView(true);
-      setPlayKey(1);
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setInView(true);
-          setPlayKey((k) => (k === 0 ? 1 : k));
-          io.disconnect();
-        }
-      },
-      { threshold: 0.25 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  // Replay every 5 seconds once in view
-  useEffect(() => {
-    if (!inView) return;
-    const interval = window.setInterval(() => setPlayKey((k) => k + 1), 10000);
-    return () => window.clearInterval(interval);
-  }, [inView]);
-
-
   const socialLinks = [
     { name: "Telegram", icon: <Send size={18} />, href: "https://t.me/+2J3hQtWxTbVlZjVk" },
     { name: "Discord", icon: <FaDiscord size={18} />, href: "#" },
@@ -210,7 +118,6 @@ export default function Footer() {
   return (
     <section className="relative mt-10 w-full font-sans text-emerald-50">
       <footer className="relative overflow-hidden border border-emerald-500/20 bg-gradient-to-br from-emerald-950 via-emerald-950 to-emerald-900 shadow-2xl shadow-black/40">
-        <style>{CSS}</style>
 
         {/* Background glows */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -400,48 +307,15 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* ============ Big animated wordmark (fades at bottom + edges) ============ */}
-          <div
-            ref={wordRef}
-            className="group/word relative mt-10 -mb-6 select-none md:-mb-10 lg:-mb-14"
-          >
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 top-1/2 mx-auto h-1/2 w-2/3 -translate-y-1/2 rounded-full bg-emerald-500/0 blur-[90px] transition-all duration-700 group-hover/word:bg-emerald-500/20"
-            />
-            <div
-              style={{
-                WebkitMaskImage:
-                  "linear-gradient(to bottom, black 35%, transparent 100%), linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%)",
-                WebkitMaskComposite: "source-in",
-                maskImage:
-                  "linear-gradient(to bottom, black 35%, transparent 100%), linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%)",
-                maskComposite: "intersect",
-              }}
-            >
-              <svg
-                className="sr-svg relative w-full"
-                viewBox="-20 205 2000 305"
-                xmlns="http://www.w3.org/2000/svg"
-                role="img"
-                aria-label="SECURE RISE"
-              >
-                {GLYPHS.map((g, i) => (
-                  <g key={`${i}-${playKey}`} transform={`translate(${g.dx} 0)`}>
-                    <path
-                      d={g.d}
-                      fillRule="evenodd"
-                      className={`sr-glyph${playKey > 0 ? " sr-play" : ""}`}
-                      style={{ ["--i" as string]: i } as React.CSSProperties}
-                      ref={(el) => {
-                        if (el && typeof el.getTotalLength === "function") {
-                          el.style.setProperty("--len", String(el.getTotalLength()));
-                        }
-                      }}
-                    />
-                  </g>
-                ))}
-              </svg>
+          {/* ============ Candles artwork (fades at bottom + edges) ============ */}
+          <div className="relative mt-10 -mb-6 select-none md:-mb-10 lg:-mb-14">
+            <div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/candles.png"
+                alt="Secure Rise candles"
+                className="mx-auto h-auto w-full max-w-9xl opacity-90"
+              />
             </div>
           </div>
         </div>

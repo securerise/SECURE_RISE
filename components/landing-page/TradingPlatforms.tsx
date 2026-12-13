@@ -14,7 +14,7 @@ const montserrat = Montserrat({
    (paths are case-sensitive on Linux / Vercel).
 ───────────────────────────────────────────── */
 const TERMINAL_VIDEO = "/VIDEOS/MTR.mp4";
-const MT5_VIDEO = "/VIDEOS/trade.mp4";
+const MT5_VIDEO = "/VIDEOS/chart.mp4";
 
 const PLATFORMS = [
   {

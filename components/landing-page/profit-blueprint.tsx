@@ -274,7 +274,7 @@ export default function InvestmentFeatureGrid() {
             }}
           />
           <h2
-            className={`${display.className} relative z-10 flex-1 px-5 py-7 text-center text-[28px] font-medium leading-[1.15] tracking-[-0.015em] text-foreground sm:text-[34px] xl:text-[40px]`}
+            className={`${display.className} relative z-10 flex-1 px-5 py-7 text-center text-[28px] font-medium leading-[1.15] tracking-[-0.015em] text-foreground sm:text-[34px] xl:text-[35px] lg:text-left`}
           >
             Trade With Our <em className="text-emerald-600 dark:text-white">Expert</em>
             <br className="hidden sm:block" /> Trading Platforms

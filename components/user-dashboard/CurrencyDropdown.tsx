@@ -27,10 +27,10 @@ export default function CurrencyDropdown() {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-3 py-1.5 bg-primary/10 border border-primary/20 w-full rounded-lg transition-colors cursor-pointer hover:bg-primary/20"
+        className="flex items-center gap-2 px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/20 w-full rounded-full transition-colors cursor-pointer hover:bg-emerald-500/20"
       >
-        <span className="text-[14px] font-black uppercase tracking-widest text-muted-foreground">{selectedCurrency.flag}</span>
-        <span className="text-xs font-black uppercase tracking-tight hidden sm:block">
+        <span className="text-[14px] font-bold uppercase tracking-widest text-muted-foreground">{selectedCurrency.flag}</span>
+        <span className="text-xs font-bold uppercase tracking-tight hidden sm:block">
           {selectedCurrency.code}
         </span>
         {loading ? (
@@ -41,10 +41,10 @@ export default function CurrencyDropdown() {
       </button>
 
       {isOpen && (
-        <div className="absolute left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-0 top-full mt-2 w-[280px] max-h-[400px] overflow-y-auto rounded-xl border border-border bg-background shadow-xl z-50">
+        <div className="absolute left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-0 top-full mt-2 w-[280px] max-h-[400px] overflow-y-auto rounded-2xl border border-border bg-card shadow-xl z-50 dark:bg-[#0b0d0c] dark:border-white/[0.08]">
           <div className="p-2">
-            <div className="sticky top-0 bg-background py-2 border-b border-border">
-              <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground px-2">
+            <div className="sticky top-0 bg-card dark:bg-[#0b0d0c] py-2 border-b border-border dark:border-white/[0.07]">
+              <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground px-2">
                 Select Currency
               </p>
             </div>
@@ -58,13 +58,13 @@ export default function CurrencyDropdown() {
                   }}
                   className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors cursor-pointer ${
                     currency === curr.code
-                      ? "bg-primary/10 border border-primary/20"
+                      ? "bg-emerald-500/10 border border-emerald-500/20"
                       : "hover:bg-secondary"
                   }`}
                 >
                   <span className="text-xl">{curr.flag}</span>
                   <div className="flex-1 text-left">
-                    <p className="text-xs font-black uppercase tracking-tight">
+                    <p className="text-xs font-bold uppercase tracking-tight">
                       {curr.code}
                     </p>
                     <p className="text-[10px] text-muted-foreground font-medium">
@@ -72,7 +72,7 @@ export default function CurrencyDropdown() {
                     </p>
                   </div>
                   {currency === curr.code && (
-                    <div className="w-2 h-2 rounded-full bg-primary" />
+                    <div className="w-2 h-2 rounded-full bg-emerald-500" />
                   )}
                 </button>
               ))}

@@ -414,7 +414,7 @@ function PlanCard({ plan, onInvestClick }: { plan: Plan; onInvestClick: (plan: P
         {/* CTA Button */}
         <button
           onClick={() => onInvestClick(plan)}
-          className={`${PRIMARY_BTN} group/btn w-full py-3.5`}
+          className={`${PRIMARY_BTN} group/btn w-full py-2.5`}
         >
           Start Trading
           <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />

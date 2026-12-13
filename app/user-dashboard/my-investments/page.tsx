@@ -275,13 +275,13 @@ function InvestmentCard({ inv, index, onDelete, onRefresh }: { inv: Investment; 
         <div className="flex gap-2">
           <button
             onClick={() => setShowDetailsModal(true)}
-            className={`${SECONDARY_BTN} flex-1 py-3`}
+            className={`${SECONDARY_BTN} flex-1 py-2.5`}
           >
             View ROI History
           </button>
           <Link
             href="/user-dashboard/invest"
-            className={`${PRIMARY_BTN} h-10 w-10 sm:h-auto sm:w-auto sm:px-5 py-3`}
+            className={`${PRIMARY_BTN} h-10 w-10 sm:h-auto sm:w-auto sm:px-5 py-2.5`}
           >
             <PlusCircle className="w-4 h-4 shrink-0" />
             <span className="hidden sm:inline">
@@ -290,7 +290,7 @@ function InvestmentCard({ inv, index, onDelete, onRefresh }: { inv: Investment; 
           </Link>
           <button
             onClick={() => setShowDeleteModal(true)}
-            className={`${SECONDARY_BTN} w-10 h-10 sm:h-auto sm:w-auto sm:px-3 py-3 hover:text-destructive`}
+            className={`${SECONDARY_BTN} w-10 h-10 sm:h-auto sm:w-auto sm:px-3 py-2.5 hover:text-destructive`}
             title="Delete investment"
           >
             <EllipsisVertical className="w-4 h-4" />
@@ -305,7 +305,7 @@ function InvestmentCard({ inv, index, onDelete, onRefresh }: { inv: Investment; 
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
                 <div className={`hidden lg:flex w-10 h-10 rounded-full items-center justify-center ${GREEN_TILE}`}>
-                  <History className={`w-5 h-5 ${ACCENT}`} />
+                  <History className={`w-4 h-4 ${ACCENT}`} />
                 </div>
                 <h3 className="text-lg font-bold tracking-tight text-foreground">
                   Profit Distribution Log
@@ -375,7 +375,7 @@ function InvestmentCard({ inv, index, onDelete, onRefresh }: { inv: Investment; 
             <div className="mt-6 flex justify-end">
               <button
                 onClick={() => setShowDetailsModal(false)}
-                className={`${PRIMARY_BTN} px-8 py-3`}
+                className={`${PRIMARY_BTN} px-8 py-2`}
               >
                 Close
               </button>
@@ -386,11 +386,11 @@ function InvestmentCard({ inv, index, onDelete, onRefresh }: { inv: Investment; 
 
       {/* Delete Confirmation Modal */}
       {showDeleteModal && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-500 p-4">
           <div className={`${CARD} p-6 max-w-md w-full shadow-2xl`}>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-full bg-destructive/10 border border-destructive/20 flex items-center justify-center">
-                <Trash2 className="w-6 h-6 text-destructive" />
+              <div className="w-10 h-10 rounded-full bg-destructive/10 border border-destructive/20 flex items-center justify-center">
+                <Trash2 className="w-4 h-4 text-destructive" />
               </div>
               <div>
                 <h3 className="text-lg font-bold tracking-tight text-foreground">
@@ -409,7 +409,7 @@ function InvestmentCard({ inv, index, onDelete, onRefresh }: { inv: Investment; 
                 <button
                   onClick={() => setShowDeleteModal(false)}
                   disabled={isDeleting}
-                  className={`${SECONDARY_BTN} flex-1 py-3`}
+                  className={`${SECONDARY_BTN} flex-1 py-2`}
                 >
                   Cancel
                 </button>
@@ -417,7 +417,7 @@ function InvestmentCard({ inv, index, onDelete, onRefresh }: { inv: Investment; 
                   <button
                     onClick={handleResume}
                     disabled={isResuming || isDeleting}
-                    className={`${PRIMARY_BTN} flex-1 py-3`}
+                    className={`${PRIMARY_BTN} flex-1 py-2`}
                   >
                     {isResuming ? (
                       <>
@@ -432,7 +432,7 @@ function InvestmentCard({ inv, index, onDelete, onRefresh }: { inv: Investment; 
                 <button
                   onClick={handleDelete}
                   disabled={isDeleting}
-                  className={`${DANGER_BTN} flex-1 py-3`}
+                  className={`${DANGER_BTN} flex-1 py-2`}
                 >
                   {isDeleting ? (
                     <>
@@ -468,7 +468,7 @@ function InvestmentCard({ inv, index, onDelete, onRefresh }: { inv: Investment; 
                     </>
                   ) : (
                     <>
-                      <Trash2 className="w-3.5 h-3.5" />
+                      {/* <Trash2 className="w-3.5 h-3.5" /> */}
                       Confirm
                     </>
                   )}

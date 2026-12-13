@@ -91,7 +91,7 @@ export default function ImageCropModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-500 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
       onClick={(e) => e.target === e.currentTarget && onClose()}
       style={{ cursor: "default" }}
     >
@@ -225,8 +225,8 @@ export default function ImageCropModal({
             onClick={handleConfirmCrop}
             disabled={!completedCrop}
             className="
-              flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold
-              bg-white text-black hover:bg-white/90
+              flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold
+              bg-[#0d3b2e] text-emerald-100 border border-emerald-400/30 hover:bg-[#11503d]
               disabled:opacity-40 disabled:cursor-not-allowed
               transition-all cursor-pointer
             "

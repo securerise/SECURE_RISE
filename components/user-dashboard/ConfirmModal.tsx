@@ -40,23 +40,23 @@ export default function ConfirmModal({
       onClick={onClose}
     >
       <div 
-        className="bg-background border border-border rounded-2xl shadow-2xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in duration-300"
+        className="bg-card border border-border rounded-3xl shadow-2xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in duration-300 dark:bg-[#070908] dark:border-white/[0.07] dark:border-t-emerald-400/25 dark:bg-[linear-gradient(180deg,rgba(16,185,129,0.11)_0%,rgba(16,185,129,0.03)_30%,rgba(0,0,0,0)_60%)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-border">
           <div className="flex items-center gap-3">
             <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-              type === "danger" ? "bg-red-100" : "bg-yellow-100"
+              type === "danger" ? "bg-red-500/15" : "bg-amber-500/15"
             }`}>
               {type === "danger" ? (
-                <Trash2 className="h-4 w-4 text-red-600" />
+                <Trash2 className="h-4 w-4 text-red-500" />
               ) : (
-                <AlertTriangle className="h-4 w-4 text-yellow-600" />
+                <AlertTriangle className="h-4 w-4 text-amber-500" />
               )}
             </div>
             <div>
-              <h2 className="text-xl font-black text-foreground uppercase tracking-tight leading-none">
+              <h2 className="text-xl font-bold text-foreground uppercase tracking-tight leading-none">
                 {title}
               </h2>
             </div>
@@ -78,16 +78,16 @@ export default function ConfirmModal({
 
           {/* Warning Box for Danger Type */}
           {type === "danger" && (
-            <div className="mt-4 p-4 bg-red-50/50 border border-red-200/50 rounded-lg">
+            <div className="mt-4 p-4 bg-red-500/[0.07] border border-red-500/20 rounded-2xl">
               <div className="flex items-start gap-3">
-                <div className="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
-                  <AlertTriangle className="w-3 h-3 text-red-600" />
+                <div className="w-6 h-6 bg-red-500/15 rounded-full flex items-center justify-center flex-shrink-0">
+                  <AlertTriangle className="w-3 h-3 text-red-500" />
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-[11px] font-black text-red-800 uppercase tracking-tight leading-none">
+                  <h3 className="text-[11px] font-bold text-red-400 uppercase tracking-tight leading-none">
                     This action cannot be undone
                   </h3>
-                  <p className="text-[9px] text-red-700 font-medium mt-1">
+                  <p className="text-[9px] text-red-400/80 font-medium mt-1">
                     Please be certain before proceeding.
                   </p>
                 </div>
@@ -101,17 +101,17 @@ export default function ConfirmModal({
           <button
             onClick={onClose}
             disabled={isLoading}
-            className="flex-1 bg-background cursor-pointer border border-border text-foreground py-3 px-4 rounded-lg font-black hover:bg-secondary transition-colors disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-tight text-sm"
+            className="flex-1 cursor-pointer border border-border bg-card text-foreground py-3 px-4 rounded-full font-bold hover:bg-muted transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm"
           >
             {cancelText}
           </button>
           <button
             onClick={handleConfirm}
             disabled={isLoading}
-            className={`flex-1 py-3 px-4 cursor-pointer rounded-lg font-black transition-colors disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-tight text-sm flex items-center justify-center gap-2 ${
+            className={`flex-1 py-3 px-4 cursor-pointer rounded-full font-bold transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm flex items-center justify-center gap-2 ${
               type === "danger"
                 ? "bg-red-600 text-white hover:bg-red-700"
-                : "bg-yellow-600 text-white hover:bg-yellow-700"
+                : "bg-amber-600 text-white hover:bg-amber-700"
             }`}
           >
             {isLoading ? (

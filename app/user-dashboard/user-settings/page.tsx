@@ -579,18 +579,18 @@ export default function UserSettingsPage() {
                 </h3>
                 <div className="flex flex-col items-center">
                   <div className="relative mb-6">
-                    <div className="w-32 h-32 rounded-full overflow-hidden border-2 border-emerald-500/40 bg-[#0d3b2e]">
+                    <div className="w-35 h-35 rounded-full overflow-hidden border-2 border-emerald-500/40 bg-[#0d3b2e]">
                       <img
                         src={profileImage || "https://github.com/shadcn.png"}
                         alt="Profile"
                         className="w-full h-full object-cover"
                       />
                     </div>
-                    <label className="absolute -bottom-1 -right-1 cursor-pointer rounded-full border border-emerald-400/30 bg-[#0d3b2e] p-2.5 text-emerald-100 transition-colors hover:bg-[#11503d]">
+                    <label className="absolute bottom-1 -right-1 cursor-pointer rounded-full border border-emerald-400/30 bg-[#0d3b2e] p-2 text-emerald-100 transition-colors hover:bg-[#11503d]">
                       {isUploadingImage ? (
                         <Loader2 className="w-5 h-5 animate-spin" />
                       ) : (
-                        <Camera className="w-5 h-5" />
+                        <Camera className="w-4 h-4" />
                       )}
                       <input
                         type="file"
@@ -602,7 +602,7 @@ export default function UserSettingsPage() {
                     </label>
                   </div>
                   <p className="text-base font-bold text-foreground">{personalInfo.username}</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">Investor Account</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">This is an Investor Account</p>
                 </div>
               </div>
             )}

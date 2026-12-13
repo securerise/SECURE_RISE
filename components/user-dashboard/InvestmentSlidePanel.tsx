@@ -59,7 +59,7 @@ export const InvestmentSlidePanel: React.FC<InvestmentSlidePanelProps> = ({
         {/* Header */}
         <div className="sticky top-0 bg-background border-b border-border p-4 flex items-center justify-between z-10">
           <div>
-            <h2 className="text-lg font-black uppercase tracking-tighter">
+            <h2 className="text-lg font-bold uppercase tracking-tighter">
               All Investments
             </h2>
             <p className="text-xs text-muted-foreground">
@@ -81,7 +81,7 @@ export const InvestmentSlidePanel: React.FC<InvestmentSlidePanelProps> = ({
               <p className="text-sm text-muted-foreground">No investments found</p>
             </div>
           ) : (
-            <div className="divide-y divide-border">
+            <div className="divide-y divide-border dark:divide-white/[0.06]">
               {sortedInvestments.map((inv) => (
                 <div key={inv.id} className="p-4 space-y-4">
                   {/* Investment Header */}
@@ -91,11 +91,11 @@ export const InvestmentSlidePanel: React.FC<InvestmentSlidePanelProps> = ({
                         {inv.planName}
                       </h3>
                       <span
-                        className={`px-2 py-1 rounded text-[9px] font-black uppercase tracking-wider ${
+                        className={`px-2 py-1 rounded text-[9px] font-bold uppercase tracking-wider ${
                           inv.status === 'active'
                             ? 'bg-green-500/10 text-green-500'
                             : inv.status === 'completed'
-                            ? 'bg-blue-500/10 text-blue-500'
+                            ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-300'
                             : 'bg-red-500/10 text-red-500'
                         }`}
                       >
@@ -103,7 +103,7 @@ export const InvestmentSlidePanel: React.FC<InvestmentSlidePanelProps> = ({
                       </span>
                     </div>
 
-                    <div className="text-2xl font-black">
+                    <div className="text-2xl font-bold">
                       ${inv.investmentAmount.toLocaleString()}
                     </div>
                   </div>
@@ -136,7 +136,7 @@ export const InvestmentSlidePanel: React.FC<InvestmentSlidePanelProps> = ({
                     </div>
                     <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-foreground rounded-full transition-all"
+                        className="h-full bg-emerald-500 rounded-full transition-all"
                         style={{ width: `${inv.completionPercentage}%` }}
                       />
                     </div>
@@ -144,7 +144,7 @@ export const InvestmentSlidePanel: React.FC<InvestmentSlidePanelProps> = ({
 
                   {/* Profit History */}
                   <div className="space-y-2">
-                    <h4 className="text-[9px] font-black uppercase tracking-wider text-muted-foreground">
+                    <h4 className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">
                       Profit History ({inv.profitHistory.length})
                     </h4>
                     {inv.profitHistory.length > 0 ? (
@@ -152,12 +152,12 @@ export const InvestmentSlidePanel: React.FC<InvestmentSlidePanelProps> = ({
                         {inv.profitHistory.map((log, idx) => (
                           <div
                             key={`${inv.id}-log-${idx}`}
-                            className="flex items-center justify-between text-xs py-2 px-3 bg-muted/30 rounded"
+                            className="flex items-center justify-between text-xs py-2 px-3 bg-muted/40 dark:bg-white/[0.04] rounded-2xl"
                           >
                             <span className="text-muted-foreground">{log.date}</span>
                             <div className="flex items-center gap-3">
                               <span className="text-emerald-500 font-bold">+{log.rate}%</span>
-                              <span className="text-cyan-500 font-bold">+${log.amount.toFixed(2)}</span>
+                              <span className="text-emerald-600 dark:text-emerald-400 font-bold">+${log.amount.toFixed(2)}</span>
                             </div>
                           </div>
                         ))}

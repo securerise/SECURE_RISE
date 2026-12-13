@@ -1562,9 +1562,9 @@ export default function BotTerminalPage() {
         <aside
           className={`hidden shrink-0 flex-col items-center gap-1 border-r py-4 md:flex md:w-[84px] ${DIVIDER}`}
         >
-          <div className="mb-4 flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl border border-emerald-400/30 bg-[#0d3b2e]">
+          <div className="mb-4 flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-emerald-400/30 bg-[#0d3b2e]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/BROKER_LOGOS/Securerise.png" alt="Secure Rise" className="h-12 w-12 object-cover" />
+            <img src="/BROKER_LOGOS/Securerise.png" alt="Secure Rise" className="h-10 w-10 object-cover" />
           </div>
 
           <RailBtn icon={Home} label="Chart" active={view === "home"} onClick={() => setView("home")} />

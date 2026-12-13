@@ -107,7 +107,7 @@ export default function CheapPlan({ isOpen, onClose, userStats }: CheapPlanProps
               <Gift className="w-4 h-4" />
               <span>Cheapest Plan</span>
             </div>
-            <h2 className="text-2xl font-black text-foreground leading-tight tracking-tight">
+            <h2 className="text-2xl font-bold text-foreground leading-tight tracking-tight">
               $20 → $10,000
             </h2>
             <p className="text-muted-foreground text-sm leading-relaxed font-medium">
@@ -121,32 +121,32 @@ export default function CheapPlan({ isOpen, onClose, userStats }: CheapPlanProps
           <div className="bg-emerald-500/5 border border-emerald-500/20 rounded-2xl p-4 space-y-3">
             <div className="flex justify-between items-center">
               <span className="text-xs text-muted-foreground font-medium">Welcome Bonus</span>
-              <span className="text-sm font-black text-foreground">$20</span>
+              <span className="text-sm font-bold text-foreground">$20</span>
             </div>
             <div className="flex justify-between items-center">
               <span className="text-xs text-muted-foreground font-medium">Investment Capital</span>
-              <span className="text-sm font-black text-emerald-500">$10,000</span>
+              <span className="text-sm font-bold text-emerald-500">$10,000</span>
             </div>
             <div className="flex justify-between items-center">
               <span className="text-xs text-muted-foreground font-medium">Daily Earnings (50%)</span>
-              <span className="text-sm font-black text-green-500">$5,000</span>
+              <span className="text-sm font-bold text-green-500">$5,000</span>
             </div>
             <div className="flex justify-between items-center">
               <span className="text-xs text-muted-foreground font-medium">Platform Keeps</span>
-              <span className="text-sm font-black text-green-500">$0.00</span>
+              <span className="text-sm font-bold text-green-500">$0.00</span>
             </div>
             <div className="flex justify-between items-center">
               <span className="text-xs text-muted-foreground font-medium">Plan Duration</span>
-              <span className="text-sm font-black text-foreground">14 Days</span>
+              <span className="text-sm font-bold text-foreground">14 Days</span>
             </div>
             <div className="flex justify-between items-center">
               <span className="text-xs text-muted-foreground font-medium">ROI (per day)</span>
-              <span className="text-sm font-black text-emerald-500">50%</span>
+              <span className="text-sm font-bold text-emerald-500">50%</span>
             </div>
             <div className="h-px bg-border/50" />
             <div className="flex justify-between items-center">
               <span className="text-xs text-muted-foreground font-bold uppercase">Total Return</span>
-              <span className="text-lg font-black text-emerald-500">$80,000</span>
+              <span className="text-lg font-bold text-emerald-500">$80,000</span>
             </div>
           </div>
 

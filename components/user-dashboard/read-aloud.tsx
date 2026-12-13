@@ -110,9 +110,9 @@ return (
         rounded-xl
         cursor-pointer
         border
-        border-border
-        bg-primary
-        text-primary-foreground
+        border-emerald-400/30
+        bg-[#0d3b2e]
+        text-emerald-100
         shadow-xl
         flex
         items-center

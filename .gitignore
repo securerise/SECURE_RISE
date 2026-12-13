@@ -49,3 +49,8 @@ tsc-out.txt
 
 # separate repo — do not track
 SECURE_RISE_BOT/
+
+# opennext/cloudflare
+.dev.vars
+.open-next
+.wrangler

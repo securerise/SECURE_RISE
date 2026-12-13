@@ -22,6 +22,22 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+
+// ─── DESIGN TOKENS (same family as gift-member / my-investments) ─────────────
+const CARD =
+  "bg-card border border-border rounded-3xl " +
+  "dark:bg-[#070908] dark:border-white/[0.07] dark:border-t-emerald-400/25 " +
+  "dark:bg-[linear-gradient(180deg,rgba(16,185,129,0.11)_0%,rgba(16,185,129,0.03)_30%,rgba(0,0,0,0)_60%)]";
+
+const TILE =
+  "bg-muted/50 dark:bg-white/[0.03] border border-border dark:border-white/[0.06] rounded-2xl";
+
+const ACCENT = "text-emerald-600 dark:text-emerald-300";
+
+const GREEN_TILE =
+  "bg-emerald-900/10 dark:bg-[#0d3b2e] border border-emerald-500/20 dark:border-emerald-400/20";
 
 
 // ─── Constants ──────────────────────────────────────────────────────────────
@@ -78,9 +94,9 @@ const QUICK_TOPICS: QuickTopic[] = [
 ];
 
 const TOPIC_COLORS: Record<string, { bg: string; iconBg: string; iconBorder: string }> = {
-  billing: { bg: "bg-blue-500/10", iconBg: "bg-blue-500/20", iconBorder: "border-blue-500/30" },
-  account: { bg: "bg-purple-500/10", iconBg: "bg-purple-500/20", iconBorder: "border-purple-500/30" },
-  report: { bg: "bg-green-500/10", iconBg: "bg-green-500/20", iconBorder: "border-green-500/30" },
+  billing: { bg: "bg-emerald-500/[0.07]", iconBg: GREEN_TILE, iconBorder: "border-emerald-500/20 dark:border-emerald-400/20" },
+  account: { bg: "bg-emerald-500/[0.07]", iconBg: GREEN_TILE, iconBorder: "border-emerald-500/20 dark:border-emerald-400/20" },
+  report: { bg: "bg-emerald-500/[0.07]", iconBg: GREEN_TILE, iconBorder: "border-emerald-500/20 dark:border-emerald-400/20" },
 };
 
 // ─── Animated logo orb ──────────────────────────────────────────────────────
@@ -92,7 +108,7 @@ function LogoOrb({ size = 72 }: { size?: number }) {
       style={{ width: size * 1.8, height: size * 1.8 }}
     >
       <motion.div
-        className="absolute rounded-full bg-primary/30 blur-2xl"
+        className="absolute rounded-full bg-emerald-500/30 blur-2xl"
         style={{ width: size * 1.6, height: size * 1.6 }}
         animate={{ opacity: [0.35, 0.65, 0.35], scale: [1, 1.15, 1] }}
         transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
@@ -129,23 +145,23 @@ function BarDropdown({
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="flex cursor-pointer items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-muted/40 transition-all"
+          className="flex cursor-pointer items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-muted/40 transition-all"
         >
           <Icon className="w-3.5 h-3.5 text-muted-foreground" />
-          <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+          <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
             {value || label}
           </span>
           <ChevronDown className="w-3 h-3 text-muted-foreground" />
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-[180px] bg-card border-border rounded-xl">
+      <DropdownMenuContent className={`${CARD} w-[180px] border`}>
         {options.map((opt) => (
           <DropdownMenuItem
             key={opt}
             onClick={() => onChange(opt)}
             className="flex items-center gap-3 px-3 py-2 cursor-pointer focus:bg-muted/50 transition-colors"
           >
-            <span className="font-black text-xs uppercase">{opt}</span>
+            <span className="font-bold text-xs">{opt}</span>
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>
@@ -195,9 +211,9 @@ function ChatInputBar({
   };
 
   return (
-    <div className="bg-card border-2 border-border rounded-[1.2rem] p-2 shadow-sm">
+    <div className={`${CARD} p-2`}>
       <div className="flex items-start gap-3 px-3 pt-2 pb-3">
-        <Sparkles className="w-4 h-4 text-primary shrink-0 mt-1" />
+        <Sparkles className={`w-4 h-4 ${ACCENT} shrink-0 mt-1`} />
         <textarea
           ref={textareaRef}
           autoFocus={autoFocus}
@@ -206,11 +222,11 @@ function ChatInputBar({
           onKeyDown={handleKeyDown}
           placeholder="Message the support team..."
           rows={1}
-          className="flex-1 bg-transparent text-sm font-bold focus:outline-none placeholder:text-muted-foreground/60 resize-none overflow-hidden min-h-[24px] max-h-[120px]"
+          className="flex-1 bg-transparent text-sm font-medium focus:outline-none placeholder:text-muted-foreground/60 resize-none overflow-hidden min-h-[24px] max-h-[120px]"
           style={{ height: "auto" }}
         />
       </div>
-      <div className="flex items-center justify-between border-t border-border/60 pt-2 px-1">
+      <div className="flex items-center justify-between border-t border-border/60 dark:border-white/[0.07] pt-2 px-1">
         <div className="flex items-center gap-1">
           <BarDropdown
             label="Attach"
@@ -232,7 +248,7 @@ function ChatInputBar({
             type="button"
             onClick={onSend}
             disabled={!value.trim() || isSending}
-            className="w-9 h-9 rounded-full bg-foreground text-background flex items-center justify-center hover:opacity-90 transition-all disabled:opacity-20 cursor-pointer"
+            className="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center hover:bg-emerald-500 transition-all disabled:opacity-30 cursor-pointer"
             aria-label="Send message"
           >
             {isSending ? (
@@ -256,17 +272,17 @@ function QuickTopicCard({ topic, onClick }: { topic: QuickTopic; onClick: () => 
     <button
       type="button"
       onClick={onClick}
-      className={`relative text-left cursor-pointer rounded-[1rem] border-2 border-border p-5 transition-all group hover:border-foreground/30 ${colors.bg}`}
+      className={`relative text-left cursor-pointer rounded-2xl border p-5 transition-all group hover:border-emerald-400/40 ${TILE}`}
     >
       <div
-        className={`w-9 h-9 rounded-xl flex items-center justify-center mb-4 border ${colors.iconBg} ${colors.iconBorder} group-hover:border-foreground/20 transition-colors`}
+        className={`w-9 h-9 rounded-lg flex items-center justify-center mb-4 border ${colors.iconBg} ${colors.iconBorder} group-hover:border-emerald-400/40 transition-colors`}
       >
-        <Icon className="w-4 h-4 text-foreground" />
+        <Icon className={`w-4 h-4 ${ACCENT}`} />
       </div>
-      <p className="text-xs font-black uppercase tracking-tight leading-none mb-1.5">
+      <p className="text-xs font-bold tracking-tight leading-none mb-1.5 text-foreground">
         {topic.title}
       </p>
-      <p className="text-[10px] font-bold text-muted-foreground leading-snug">
+      <p className="text-[10px] font-medium text-muted-foreground leading-snug">
         {topic.description}
       </p>
     </button>
@@ -297,20 +313,20 @@ function MessageBubble({ message }: { message: ChatMessage }) {
       )}
       <div className={`max-w-[75%] flex flex-col ${isUser ? "items-end" : "items-start"}`}>
         <div
-          className={`px-4 py-2.5 text-sm font-bold leading-relaxed ${
+          className={`px-4 py-2.5 text-sm font-medium leading-relaxed ${
             isUser
-              ? "bg-foreground text-background rounded-2xl rounded-br-sm"
-              : "bg-muted/40 border border-border text-foreground rounded-2xl rounded-bl-sm"
+              ? "bg-emerald-600 text-white rounded-2xl rounded-br-sm"
+              : `${TILE} text-foreground rounded-2xl rounded-bl-sm`
           }`}
         >
           {message.text}
         </div>
         <div className="flex items-center gap-1 px-1 mt-1">
-          <span className="text-[9px] font-black uppercase text-muted-foreground tracking-wider">
+          <span className="text-[9px] font-medium text-muted-foreground tracking-wider">
             {time}
           </span>
           {isUser && message.read && (
-            <CheckCheck className="w-3 h-3 text-primary" />
+            <CheckCheck className="w-3 h-3 text-emerald-500" />
           )}
         </div>
       </div>
@@ -324,7 +340,7 @@ function TypingIndicator() {
   return (
     <div className="flex items-end gap-2.5">
       <img src={LOGO_URL} alt="Support" className="w-7 h-7 rounded-full shrink-0" />
-      <div className="bg-muted/40 border border-border rounded-2xl rounded-bl-sm px-4 py-3 flex items-center gap-1">
+      <div className={`${TILE} rounded-2xl rounded-bl-sm px-4 py-3 flex items-center gap-1`}>
         {[0, 1, 2].map((i) => (
           <motion.span
             key={i}
@@ -442,8 +458,19 @@ export default function SupportChatPage() {
   };
 
   return (
-    <div className="w-full pt-4 md:pt-8">
-          <div className="max-w-4xl mx-auto h-full flex flex-col">
+    <div className="flex h-[calc(100dvh-2.25rem)] w-full flex-col pt-4 md:pt-6 lg:h-[calc(100dvh-6rem)]">
+      {/* Back to dashboard — empty state only; thread view has it in the header */}
+      {!hasStarted && (
+        <Link
+          href="/user-dashboard/dashboard"
+          className="lg:hidden mb-3 inline-flex w-fit items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-bold text-foreground transition-colors hover:border-emerald-400/40"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Dashboard
+        </Link>
+      )}
+
+          <div className="max-w-4xl mx-auto w-full flex-1 min-h-0 flex flex-col">
             <AnimatePresence mode="wait">
               {!hasStarted ? (
                 <motion.div
@@ -451,40 +478,44 @@ export default function SupportChatPage() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="flex-1 flex flex-col justify-center space-y-10 py-10"
+                  className="flex-1 flex flex-col min-h-0"
                 >
-                  <div className="space-y-6 text-center">
-                    <LogoOrb size={72} />
-                    <div className="space-y-1.5">
-                      <p className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground">
-                        Welcome Back
-                      </p>
-                      <h1 className="text-2xl md:text-3xl font-black uppercase tracking-tighter">
-                        How can we help you today?
-                      </h1>
+                  <div className="flex-1 flex flex-col justify-center space-y-10 py-10">
+                    <div className="space-y-6 text-center">
+                      <LogoOrb size={72} />
+                      <div className="space-y-1.5">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-muted-foreground">
+                          Welcome Back
+                        </p>
+                        <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight">
+                          How can we help you today?
+                        </h1>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                      {QUICK_TOPICS.map((topic) => (
+                        <QuickTopicCard
+                          key={topic.id}
+                          topic={topic}
+                          onClick={() => handleQuickTopic(topic)}
+                        />
+                      ))}
                     </div>
                   </div>
 
-                  <ChatInputBar
-                    value={inputValue}
-                    onChange={setInputValue}
-                    onSend={() => sendMessage(inputValue)}
-                    priority={priority}
-                    setPriority={setPriority}
-                    attachment={attachment}
-                    setAttachment={setAttachment}
-                    isSending={isSending}
-                    autoFocus
-                  />
-
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    {QUICK_TOPICS.map((topic) => (
-                      <QuickTopicCard
-                        key={topic.id}
-                        topic={topic}
-                        onClick={() => handleQuickTopic(topic)}
-                      />
-                    ))}
+                  <div className="pt-2">
+                    <ChatInputBar
+                      value={inputValue}
+                      onChange={setInputValue}
+                      onSend={() => sendMessage(inputValue)}
+                      priority={priority}
+                      setPriority={setPriority}
+                      attachment={attachment}
+                      setAttachment={setAttachment}
+                      isSending={isSending}
+                      autoFocus
+                    />
                   </div>
                 </motion.div>
               ) : (
@@ -495,29 +526,40 @@ export default function SupportChatPage() {
                   exit={{ opacity: 0 }}
                   className="flex-1 flex flex-col min-h-0"
                 >
-                  {/* Thread header */}
-                  <div className="flex items-center gap-3 pb-5 border-b border-border/60">
-                    <div className="relative">
-                      <img
-                        src={LOGO_URL}
-                        alt="Support"
-                        className="w-10 h-10 rounded-full"
-                      />
-                      <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-green-500 border-2 border-background" />
+                  {/* Thread header — back button + support profile share the row on mobile */}
+                  <div className="flex items-center justify-between gap-3 pb-4 border-b border-border/60 dark:border-white/[0.07]">
+                    
+                    <div className="flex items-center gap-3 lg:mr-auto">
+                      <div className="relative">
+                        <img
+                          src={LOGO_URL}
+                          alt="Support"
+                          className="w-10 h-10 rounded-full"
+                        />
+                        <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-background" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-bold leading-tight">
+                          Support Team
+                        </p>
+                        <p className="text-[10px] font-medium text-muted-foreground tracking-wide flex items-center gap-1.5 mt-0.5">
+                          <ShieldCheck className={`w-3 h-3 ${ACCENT}`} /> Usually
+                          replies in a few minutes
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-xs font-black uppercase tracking-tight">
-                        Support Team
-                      </p>
-                      <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest flex items-center gap-1.5">
-                        <ShieldCheck className="w-3 h-3 text-primary" /> Usually
-                        replies in a few minutes
-                      </p>
-                    </div>
+                    
+                    <Link
+                      href="/user-dashboard/dashboard"
+                      className="lg:hidden inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold text-foreground transition-colors hover:border-emerald-400/40"
+                    >
+                      <ArrowLeft className="h-3.5 w-3.5" />
+                      Dashboard
+                    </Link>
                   </div>
 
                   {/* Messages */}
-                  <div className="flex-1 overflow-y-auto py-6 space-y-5">
+                  <div className="flex-1 overflow-y-auto scrollbar-hide py-6 space-y-5">
                     {messages.map((message) => (
                       <MessageBubble key={message.id} message={message} />
                     ))}

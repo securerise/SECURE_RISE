@@ -144,7 +144,7 @@ export const renderGiftCardNotificationEmail = (props: {
 export const renderXPRedemptionEmail = (props: {
   userEmail: string;
   username: string;
-  xpType: 'daily' | 'achievement' | 'prediction';
+  xpType: 'daily' | 'achievement' | 'prediction' | 'referral';
   xpAmount: number;
   usdtAmount: number;
   transactionId: string;

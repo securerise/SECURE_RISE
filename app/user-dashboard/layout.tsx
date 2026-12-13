@@ -64,6 +64,9 @@ export default function UserDashboardLayout({
     );
   }
 
+  // Live chat renders like WhatsApp — no header/bottom-nav chrome on small screens
+  const isChatPage = pathname.includes("/live-chat");
+
   return (
     <MainContentLoadingContext.Provider value={handlePendingChange}>
       <ActivityTracker />
@@ -76,9 +79,9 @@ export default function UserDashboardLayout({
 
         {/* 2. Main Area Wrapper (Holds Header + Page Content) */}
         {/* pt-15 reserves space for the fixed mobile header (below md) */}
-        <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden pt-15 md:pt-0">
+        <div className={`flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden ${isChatPage ? "pt-0" : "pt-15 md:pt-0"}`}>
           {/* Header - Always stays visible */}
-          <div className="relative z-40 w-full shrink-0">
+          <div className={`relative z-40 w-full shrink-0 ${isChatPage ? "max-lg:hidden" : ""}`}>
             <UserHeader
               sidebarOpen={leftSidebarOpen}
               setSidebarOpen={setLeftSidebarOpen}
@@ -86,7 +89,7 @@ export default function UserDashboardLayout({
           </div>
 
           {/* Only this section scrolls */}
-          <main className="relative flex-1 min-h-0 min-w-0 overflow-y-auto overscroll-contain px-4 pb-20 scrollbar-hide lg:px-6 lg:pb-6">
+          <main className={`relative flex-1 min-h-0 min-w-0 overflow-y-auto overscroll-contain px-4 scrollbar-hide lg:px-6 ${isChatPage ? "pb-6" : "pb-20 lg:pb-6"}`}>
             {/* Fixed animated ambient shadows */}
             <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
               <div className="absolute -bottom-32 -right-32 h-[450px] w-[450px] animate-glow-secondary rounded-full bg-emerald-500/15 blur-[120px]" />
@@ -112,7 +115,7 @@ export default function UserDashboardLayout({
         </div>
 
         {/* Mobile Bottom Navigation */}
-        <UserNav />
+        {!isChatPage && <UserNav />}
       </div>
     </MainContentLoadingContext.Provider>
   );

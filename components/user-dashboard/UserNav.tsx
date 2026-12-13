@@ -10,6 +10,7 @@ import {
   ChartSpline,
   CandlestickChart,
   ChartNoAxesCombined,
+  ChartCandlestick,
   Gift,
   Settings,
 } from "lucide-react";
@@ -39,7 +40,7 @@ export default function UserNav() {
     { name: "Deposit", icon: CreditCard, href: `${basePath}/FUND_ACCOUNT/deposit` },
     { name: "Invest", icon: BarChart3, href: `${basePath}/invest` },
     { name: "Payout", icon: Wallet, href: `${basePath}/PAYOUT/withdraw` },
-    { name: "Trades", icon: ChartSpline, href: `${basePath}/my-investments` },
+    { name: "Trading", icon: ChartCandlestick, href: `${basePath}/OPTIONS_TRADING/portfolio` },
     { name: "Settings", icon: Settings, href: `${basePath}/user-settings` },
   ];
 
@@ -75,7 +76,7 @@ export default function UserNav() {
           >
              <div
               className={`
-                mb-1.5 flex h-12 w-12 items-center justify-center rounded-xl border
+                mb-1.5 flex h-11 w-11 items-center justify-center rounded-xl border
                 transition-all duration-300
                 ${
                   active

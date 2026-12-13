@@ -88,8 +88,8 @@ function StatsSkeleton() {
   return (
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
       {[1, 2, 3, 4].map((i) => (
-        <div key={i} className={`${CARD} px-5 py-4 animate-pulse`}>
-          <div className="h-9 w-9 rounded-full bg-muted dark:bg-white/[0.06] mb-3" />
+        <div key={i} className={`${CARD} px-5 py-3 animate-pulse`}>
+          <div className="h-9 w-9 rounded-xl bg-muted dark:bg-white/[0.06] mb-2" />
           <div className="h-7 w-20 bg-muted dark:bg-white/[0.06] rounded mb-2" />
           <div className="h-3 w-24 bg-muted dark:bg-white/[0.06] rounded" />
         </div>
@@ -109,12 +109,12 @@ function StatCard({
   label: string;
 }) {
   return (
-    <div className={`${CARD} group px-5 py-4 transition-colors dark:hover:border-t-emerald-400/50`}>
-      <div className={`inline-flex w-fit rounded-full p-2.5 ${GREEN_TILE}`}>
-        <Icon className={`w-5 h-5 ${ACCENT}`} />
+    <div className={`${CARD} group px-5 py-3 transition-colors dark:hover:border-t-emerald-400/50`}>
+      <div className={`inline-flex w-fit rounded-lg p-2 ${GREEN_TILE}`}>
+        <Icon className={`w-4 h-4 ${ACCENT}`} />
       </div>
-      <p className="text-2xl font-extrabold tracking-tight mt-3 text-foreground">{value}</p>
-      <p className="text-xs font-medium text-muted-foreground mt-0.5">{label}</p>
+      <p className="text-2xl font-extrabold tracking-tight mt-1 text-foreground">{value}</p>
+      <p className="text-xs font-medium text-muted-foreground">{label}</p>
     </div>
   );
 }

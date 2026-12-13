@@ -57,7 +57,6 @@ const sections = [
   { id: "deposit", title: "Deposit Funds", icon: CreditCard },
   { id: "gift-card", title: "Gift Card Deposit", icon: ShoppingBag },
   { id: "investment", title: "Investment Plans", icon: TrendingUp },
-  { id: "leaderboard", title: "Leaderboard", icon: Trophy },
   { id: "analytics", title: "Performance Analytics", icon: BarChart2 },
 ];
 
@@ -1259,86 +1258,6 @@ export default function LearnMorePage() {
             </div>
             </motion.div>
 
-          {/* Leaderboard Section */}
-          <motion.div
-            id="leaderboard"
-            className="scroll-mt-32 bg-card border border-border rounded-3xl overflow-hidden"
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.4 }}
-          >
-            <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
-              <span className="text-[10px] font-mono font-bold text-primary/60 tracking-widest leading-none">
-                13
-              </span>
-              <div className="w-px h-4 bg-border" />
-              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary/10">
-                <Trophy className="w-4 h-4 text-primary" />
-              </div>
-              <h3 className="text-base font-bold tracking-tight text-foreground">Leaderboard</h3>
-            </div>
-            <div className="p-5 lg:p-6 space-y-4 text-sm leading-relaxed">
-              <p>
-                The Leaderboard showcases the top-performing traders on Secure Rise. Compare your portfolio metrics, withdrawals, profits, and deposits against the most successful users. The leaderboard updates 24/7 to reflect real-time performance data.
-              </p>
-
-              <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
-                  <Trophy className="w-4 h-4 text-amber-400" />
-                  Top 3 Rankings
-                </h3>
-                <p className="text-xs text-muted-foreground">
-                  The top 3 traders are displayed prominently with special rank badges (Gold, Silver, Bronze). These elite performers are ranked by their total withdrawals, representing the most successful users on the platform.
-                </p>
-                <ul className="text-xs text-muted-foreground space-y-2 list-disc list-inside">
-                  <li><strong>Rank 1 (Gold):</strong> Highest total withdrawals, featured with special badge and styling</li>
-                  <li><strong>Rank 2 (Silver):</strong> Second-highest performer with silver badge</li>
-                  <li><strong>Rank 3 (Bronze):</strong> Third-place finisher with bronze badge</li>
-                </ul>
-              </div>
-
-              <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
-                  <Users className="w-4 h-4 text-blue-400" />
-                  Top 10 Traders Table
-                </h3>
-                <p className="text-xs text-muted-foreground">
-                  The full leaderboard displays the top 10 traders with comprehensive metrics for comparison.
-                </p>
-                <ul className="text-xs text-muted-foreground space-y-2 list-disc list-inside">
-                  <li><strong>Rank:</strong> Position on the leaderboard (1-10)</li>
-                  <li><strong>Player:</strong> Username and profile image</li>
-                  <li><strong>Email:</strong> Partially masked email for identification</li>
-                  <li><strong>Account Balance:</strong> Current wallet balance</li>
-                  <li><strong>Total Withdrawals:</strong> Total amount withdrawn (primary ranking metric)</li>
-                  <li><strong>Total Profits:</strong> Cumulative profit from investments</li>
-                  <li><strong>Total Deposits:</strong> Total amount deposited</li>
-                </ul>
-              </div>
-
-              <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
-                  <Search className="w-4 h-4 text-purple-400" />
-                  Search & Filter
-                </h3>
-                <p className="text-xs text-muted-foreground">
-                  Use the search function to find specific users on the leaderboard. Search by username or email to quickly locate any trader's ranking and performance metrics.
-                </p>
-              </div>
-
-              <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
-                  <Zap className="w-4 h-4 text-yellow-400" />
-                  Real-Time Updates
-                </h3>
-                <p className="text-xs text-muted-foreground">
-                  The leaderboard updates continuously 24/7 to reflect the latest trading activity. Rankings change dynamically as users make withdrawals, profits, and deposits. Check back regularly to see your position and track your progress toward the top.
-                </p>
-              </div>
-            </div>
-            </motion.div>
-
           {/* Analytics/Performance Section */}
           <motion.div
             id="analytics"
@@ -1350,7 +1269,7 @@ export default function LearnMorePage() {
           >
             <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
               <span className="text-[10px] font-mono font-bold text-primary/60 tracking-widest leading-none">
-                14
+                13
               </span>
               <div className="w-px h-4 bg-border" />
               <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary/10">

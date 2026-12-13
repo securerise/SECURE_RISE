@@ -58,14 +58,17 @@ export async function GET(request: NextRequest) {
     const userAchievements = await db.collection('userachievements').findOne({ userId: new ObjectId(userId) });
     const achievementXP = userAchievements?.totalXP || 0;
 
-    // Fetch user prediction XP (sum of xpEarned from won predictions)
-    const predictions = await db.collection('predictions')
-      .find({ 
-        userId: new ObjectId(userId),
-        status: 'won'
-      })
+    // Fetch user referral XP (sum of xpEarned from referral rewards)
+    const referrals = await db.collection('referrals')
+      .find({ userId: new ObjectId(userId) })
       .toArray();
-    const predictionXP = predictions.reduce((sum, pred) => sum + (pred.xpEarned || 0), 0);
+    const referralXP = referrals.reduce((sum, ref) => sum + (ref.xpEarned || ref.xp || 0), 0);
+
+    // Subtract already-redeemed referral XP so the displayed balance is redeemable
+    const redeemedReferral = await db.collection('xpredemptions')
+      .find({ userId: new ObjectId(userId), xpType: 'referral' })
+      .toArray();
+    const redeemedReferralXP = redeemedReferral.reduce((sum, red) => sum + (red.xpAmount || 0), 0);
 
     return NextResponse.json({
       success: true,
@@ -73,7 +76,8 @@ export async function GET(request: NextRequest) {
         accountBalance: user.accountBalance,
         dailyXP: dailyXP,
         achievementXP: achievementXP,
-        predictionXP: predictionXP,
+        referralXP: Math.max(0, referralXP - redeemedReferralXP),
+        predictionXP: 0,
         conversionRate: 0.02, // 100 XP = $2
       }
     });

@@ -79,6 +79,11 @@ type Trade = {
   status: "open" | "won" | "lost";
   openedAt: number;
   closedAt?: number;
+  marketOutcome?: "won" | "lost";
+  biasedApplied?: boolean;
+  realExit?: number;
+  expiresAt?: number;
+  durationSec?: number;
 };
 
 type JournalEntry = {
@@ -97,7 +102,12 @@ type BotApiTransaction = {
   entryPrice: number;
   entryEpochMs?: number;
   exitPrice?: number | null;
+  realExitPrice?: number | null;
+  marketOutcome?: string;
+  biasedApplied?: boolean;
   exitEpochMs?: number | null;
+  expiresAtEpochMs?: number | null;
+  duration?: number;
   potentialPayout?: number;
   actualPayout?: number | null;
   profitLoss?: number | null;
@@ -147,6 +157,12 @@ const txToTrade = (t: BotApiTransaction): Trade => {
     status,
     openedAt,
     closedAt: t.settledAt ? new Date(t.settledAt).getTime() : undefined,
+    marketOutcome:
+      t.marketOutcome === "won" || t.marketOutcome === "lost" ? t.marketOutcome : undefined,
+    biasedApplied: t.biasedApplied === true,
+    realExit: t.realExitPrice ?? undefined,
+    expiresAt: t.expiresAtEpochMs ?? undefined,
+    durationSec: t.duration,
   };
 };
 
@@ -645,6 +661,35 @@ function TerminalChart({
         ctx.textAlign = "left";
         ctx.textBaseline = "bottom";
         ctx.fillText(`${tr.side === "rise" ? "Rise" : "Fall"} @ ${fmt(tr.entry, dec)}`, 10, y - 4);
+
+        // countdown pill: seconds left until the contract expires
+        const expiresAt =
+          tr.expiresAt ??
+          (tr.durationSec ? tr.openedAt + tr.durationSec * 1000 : undefined);
+        if (expiresAt) {
+          const remainMs = expiresAt - now;
+          if (remainMs > -1500) {
+            const remainSec = Math.max(0, Math.ceil(remainMs / 1000));
+            const cnt = `${remainSec}s`;
+            ctx.font = "bold 10px ui-sans-serif, system-ui, sans-serif";
+            const tw = ctx.measureText(cnt).width;
+            const pw = tw + 14;
+            const ph = 15;
+            const px = w - AXIS_W - 10 - pw;
+            const py = y - ph / 2;
+            ctx.fillStyle = up ? "rgba(96,165,250,0.14)" : "rgba(244,63,94,0.14)";
+            ctx.strokeStyle = up ? "rgba(96,165,250,0.55)" : "rgba(244,63,94,0.55)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.roundRect(px, py, pw, ph, 7);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = dotColor;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(cnt, px + pw / 2, y + 0.5);
+          }
+        }
       }
 
       // bot trade markers (binary search for the tick at the entry time)
@@ -1376,7 +1421,7 @@ export default function BotTerminalPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "rise-bot-transactions.csv";
+    a.download = "SR TRANSACTION.csv";
     a.click();
     URL.revokeObjectURL(url);
     toast.success("Transactions downloaded");
@@ -1522,7 +1567,7 @@ export default function BotTerminalPage() {
             <img src="/BROKER_LOGOS/Securerise.png" alt="Secure Rise" className="h-12 w-12 object-cover" />
           </div>
 
-          <RailBtn icon={Home} label="Home" active={view === "home"} onClick={() => setView("home")} />
+          <RailBtn icon={Home} label="Chart" active={view === "home"} onClick={() => setView("home")} />
           <RailBtn icon={FileText} label="Reports" active={view === "reports"} onClick={() => setView("reports")} />
 
           <div className="flex-1" />

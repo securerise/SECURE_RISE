@@ -64,7 +64,7 @@ export async function transitionBot(
         accountMode,
         selectedInstruments: [],
         stakeAmount: 1,
-        strategyVersion: 'SR_DEMO_STRATEGY_V1',
+        strategyVersion: 'SR_DEMO_STRATEGY_V2',
         riskLimits: {},
         createdAt: now,
       },

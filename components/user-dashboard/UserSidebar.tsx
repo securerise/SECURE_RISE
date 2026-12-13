@@ -15,9 +15,10 @@ import {
   ChartCandlestick,
   Bot,
   ChartColumnBig,
+  UsersRound ,
   Landmark,
   ArrowRightLeft,
-  Trophy,
+  ReceiptText,
   BanknoteArrowUp,
   TrendingUp,
   ChartSpline,
@@ -119,7 +120,7 @@ export default function UserSidebar({
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
     "Fund Account": false,
     "Earn Free USDT": false,
-    "Options Trading": true,
+    "Option Trading": true,
     Account: false,
     Withdrawals: false,
     Community: false,
@@ -179,7 +180,7 @@ export default function UserSidebar({
 
 
   const navItems: NavItem[] = [
-  { name: "Dashboard", icon: LayoutDashboard, href: `${basePath}/dashboard` },
+  { name: "Dashboard Overview", icon: LayoutDashboard, href: `${basePath}/dashboard` },
 
   {
     name: "Fund Account",
@@ -199,11 +200,10 @@ export default function UserSidebar({
   },
 
   { name: "Start Investing", icon: BarChart3, href: `${basePath}/invest` },
-  { name: "Gift a Member", icon: Smile, href: `${basePath}/gift-member` },
 
 
    {
-    name: "Options Trading",
+    name: "Option Trading",
     icon: Dices,
     children: [
       {
@@ -221,15 +221,25 @@ export default function UserSidebar({
         icon: WalletMinimal  ,
         href: `${basePath}/OPTIONS_TRADING/portfolio`,
       },
+      {
+        name: "Trading Transactions",
+        icon: ReceiptText,
+        href: `${basePath}/OPTIONS_TRADING/transactions`,
+      },
     ],
   },
 
+  { name: "Gift a Member", icon: Smile, href: `${basePath}/gift-member` },
+  
+  
   {
     name: "Investment Portfolio",
     icon: Package,
     href: `${basePath}/my-investments`,
   },
-
+  
+  
+  { name: "Investment Analytics", icon: PieChart, href: `${basePath}/analytics` },
   {
     name: "Request Payout",
     icon: ArrowUpRight,
@@ -248,20 +258,19 @@ export default function UserSidebar({
   },
 
 
-  { name: "All Transactions", icon: History, href: `${basePath}/transactions` },
-
-  { name: "Trade Analytics", icon: PieChart, href: `${basePath}/analytics` },
+  { name: "Overall Transactions", icon: History, href: `${basePath}/transactions` },
 
   {
     name: "Earn Free USDT",
-    icon: ChartColumnBig,
+    icon: ChartSpline,
     children: [
       {
         name: "Daily Streak",
         icon: PartyPopper,
         href: `${basePath}/FREE_USD/daily-streak`,
       },
-      { name: "Achievements", icon: Gem, href: `${basePath}/FREE_USD/achievements` },
+      { name: "My Achievements", icon: Gem, href: `${basePath}/FREE_USD/achievements` },
+      { name: "Refer Traders", icon: UsersRound , href: `${basePath}/FREE_USD/referrals` },
       {
         name: "Redeem Earned XP",
         icon: ArrowRightLeft,
@@ -274,8 +283,7 @@ export default function UserSidebar({
     icon: Users,
     children: [
       { name: "Chat with Agent", icon: MessagesSquare, href: `${basePath}/live-chat` },
-      { name: "Learn More", icon: Lightbulb, href: `${basePath}/learn-more` },
-      { name: "Leaderboard", icon: Trophy, href: `${basePath}/leaderboard` },
+      { name: "Discover More Info", icon: Lightbulb, href: `${basePath}/learn-more` },
     ],
   },
 
@@ -394,7 +402,7 @@ export default function UserSidebar({
                 <div
                   className={`${isOpen ? "block" : "hidden"} transition-all duration-300 ease-in-out`}
                 >
-                  <div className="ml-4 mt-1 mb-1 pl-3 border-l border-border dark:border-white/10">
+                  <div className="ml-4 pl-2 border-l border-border dark:border-white/10">
                     {item.children.map((child) => {
                       const childActive = pathname === child.href;
                       const isChatWithAgent = child.name === "Chat with Agent";
@@ -508,7 +516,7 @@ export default function UserSidebar({
                   <div key={item.name} className="flex flex-col">
                     <button
                       onClick={() => toggleGroup(item.name)}
-                      className={`group w-full flex items-center px-4 py-2.5 rounded-xl transition-all duration-200 cursor-pointer ${
+                      className={`group w-full flex items-center px-4 py-2 rounded-xl transition-all duration-200 cursor-pointer ${
                         hasActiveChild ? GROUP_ACTIVE : NAV_IDLE
                       }`}
                     >
@@ -530,7 +538,7 @@ export default function UserSidebar({
                     <div
                       className={`${isOpen ? "block" : "hidden"} transition-all duration-300 ease-in-out`}
                     >
-                      <div className="ml-4 mt-1 mb-1 pl-4 border-l border-border dark:border-white/10 space-y-0.5">
+                      <div className="ml-4 pl-4 border-l border-border dark:border-white/10 space-y-0.5">
                         {item.children.map((child) => {
                           const childActive = pathname === child.href;
                           const isChatWithAgent = child.name === "Chat with Agent";

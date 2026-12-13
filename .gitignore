@@ -46,3 +46,6 @@ __pycache__/
 
 # debug output
 tsc-out.txt
+
+# separate repo — do not track
+SECURE_RISE_BOT/

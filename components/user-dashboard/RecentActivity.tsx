@@ -171,7 +171,7 @@ export default function RecentActivity({
       iconBg: "bg-yellow-500/10",
       iconColor: "text-yellow-500",
       title: "XP Redemption",
-      subtitle: `${redemption.xpType === 'daily' ? 'Daily Streak' : 'Achievement'} XP - ${redemption.xpAmount.toLocaleString()} XP`,
+      subtitle: `${({ daily: 'Daily Streak', achievement: 'Achievement', prediction: 'Prediction', referral: 'Referral' } as Record<string, string>)[redemption.xpType] ?? redemption.xpType} XP - ${redemption.xpAmount.toLocaleString()} XP`,
       amount: `+$${redemption.usdtAmount.toFixed(2)}`,
       amountColor: "text-green-500",
       status: redemption.status,

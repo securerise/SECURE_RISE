@@ -34,10 +34,37 @@ import {
   Building2,
   Landmark,
   X,
+  HeadphonesIcon,
 } from "lucide-react";
 
 import ReadAloud from "@/components/user-dashboard/read-aloud";
 import Link from "next/link";
+
+// ─── DESIGN TOKENS (same as the rest of the dashboard) ───────────────────────
+const CARD =
+  "bg-card border border-border rounded-3xl " +
+  "dark:bg-[#070908] dark:border-white/[0.07] dark:border-t-emerald-400/25 " +
+  "dark:bg-[linear-gradient(180deg,rgba(16,185,129,0.11)_0%,rgba(16,185,129,0.03)_30%,rgba(0,0,0,0)_60%)]";
+
+const TILE =
+  "rounded-2xl border border-border bg-muted/30 " +
+  "dark:border-white/[0.08] dark:bg-[#0b0d0c] " +
+  "dark:bg-[linear-gradient(180deg,rgba(16,185,129,0.06)_0%,rgba(0,0,0,0)_55%)]";
+
+const ACCENT = "text-emerald-600 dark:text-emerald-300";
+
+const GREEN_TILE =
+  "bg-emerald-900/10 dark:bg-[#0d3b2e] border border-emerald-500/20 dark:border-emerald-400/20";
+
+const PRIMARY_BTN =
+  "inline-flex items-center justify-center gap-2 rounded-full border border-emerald-400/30 " +
+  "bg-[#0d3b2e] text-emerald-100 font-bold text-sm transition-all duration-200 cursor-pointer " +
+  "hover:bg-[#11503d] hover:border-emerald-400/50 active:scale-[0.98]";
+
+const SECONDARY_BTN =
+  "inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-border bg-muted/40 " +
+  "text-foreground font-semibold text-sm cursor-pointer transition-all " +
+  "dark:border-white/15 dark:bg-white/[0.04] hover:bg-muted dark:hover:bg-white/[0.08]";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -79,7 +106,6 @@ export default function LearnMorePage() {
     { id: "deposit", title: "Deposit Funds" },
     { id: "gift-card", title: "Gift Card Deposit" },
     { id: "investment", title: "Investment Plans" },
-    { id: "leaderboard", title: "Leaderboard" },
     { id: "analytics", title: "Performance Analytics" },
   ];
 
@@ -95,7 +121,7 @@ export default function LearnMorePage() {
   };
 
   return (
-    <div className="w-full pt-4 md:pt-8">
+    <div className="w-full pt-4 mb-8 md:pt-8">
           <div
             id="learn-more-content"
             className="max-w-7xl mx-auto space-y-12"
@@ -103,19 +129,22 @@ export default function LearnMorePage() {
             {/* Page Header */}
             <section className="space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-4">
-                <div className="flex flex-col items-baseline gap-1">
-                  <h1 className="text-2xl md:text-3xl font-black uppercase tracking-tighter leading-none">
+                <div className="flex-1">
+                  <h1 className="text-2xl font-extrabold tracking-tight text-foreground">
                     Learn More
                   </h1>
-                  <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">
-                    Detailed information about our platform features
-                  </p>
+                  <div className="flex items-center gap-4 mt-1">
+                    <p className="text-muted-foreground text-sm whitespace-nowrap">
+                      Detailed information about our platform features
+                    </p>
+                    <div className="h-[1px] flex-1 bg-border dark:bg-white/[0.07]" />
+                  </div>
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
   <DropdownMenu>
     <DropdownMenuTrigger asChild>
-      <button className="inline-flex w-full cusor-pointer sm:w-auto items-center justify-center gap-2 px-4 py-2 bg-card border border-border rounded-lg text-sm font-medium hover:bg-muted transition-colors">
+      <button className={`${SECONDARY_BTN} px-4 py-2`}>
         <Search className="w-4 h-4" />
         Jump to Section
       </button>
@@ -145,16 +174,16 @@ export default function LearnMorePage() {
             </section>
 
             {/* Welcome to Secure Rise Section */}
-            <section id="welcome" className="bg-gradient-to-br from-primary/10 via-card to-card border border-border rounded-[1rem] p-6 md:p-8 space-y-6">
+            <section id="welcome" className={`${CARD} p-6 md:p-8 space-y-6`}>
               <div className="flex items-center gap-3">
-                <div className="p-3 bg-primary/20 rounded-xl border border-primary/30">
-                  <TrendingUp className="w-6 h-6 text-primary" />
+                <div className={`p-3 rounded-xl border ${GREEN_TILE}`}>
+                  <TrendingUp className={`w-6 h-6 ${ACCENT}`} />
                 </div>
                 <div>
-                  <h2 className="text-xl font-black uppercase tracking-tight">
+                  <h2 className="text-xl font-extrabold tracking-tight">
                     Welcome to Secure Rise
                   </h2>
-                  <p className="text-[10px] text-muted-foreground uppercase tracking-wider">
+                  <p className="text-xs text-muted-foreground">
                     Your Trading & Investment Hub
                   </p>
                 </div>
@@ -165,8 +194,8 @@ export default function LearnMorePage() {
                   Secure Rise is a premier trading and investment platform that connects your capital with skilled professional traders. Our platform offers institutional-grade trading infrastructure, advanced AI technology, and comprehensive risk protection to help you grow your wealth safely and efficiently.
                 </p>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-emerald-400" />
                     Core Features
                   </h3>
@@ -179,8 +208,8 @@ export default function LearnMorePage() {
                   </ul>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <Calendar className="w-4 h-4 text-blue-400" />
                     How It Works
                   </h3>
@@ -194,8 +223,8 @@ export default function LearnMorePage() {
                   </ul>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <Zap className="w-4 h-4 text-yellow-400" />
                     Platform Statistics
                   </h3>
@@ -209,8 +238,8 @@ export default function LearnMorePage() {
                   </ul>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <Wallet className="w-4 h-4 text-green-400" />
                     Supported Trading Platforms
                   </h3>
@@ -222,7 +251,7 @@ export default function LearnMorePage() {
 
               <Link
                 href="/user-dashboard/dashboard"
-                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all cursor-pointer"
+                className={`${PRIMARY_BTN} px-5 py-2.5`}
               >
                 <TrendingUp className="w-4 h-4" />
                 Go to Dashboard
@@ -230,16 +259,16 @@ export default function LearnMorePage() {
             </section>
 
             {/* Payment Methods Section */}
-            <section id="payment-methods" className="bg-card border border-border rounded-[1rem] p-6 md:p-8 space-y-6">
+            <section id="payment-methods" className={`${CARD} p-6 md:p-8 space-y-6`}>
               <div className="flex items-center gap-3">
-                <div className="p-3 bg-emerald-500/10 rounded-xl border border-emerald-500/20">
-                  <Wallet className="w-6 h-6 text-emerald-500" />
+                <div className={`p-3 rounded-xl border ${GREEN_TILE}`}>
+                  <Wallet className={`w-6 h-6 ${ACCENT}`} />
                 </div>
                 <div>
-                  <h2 className="text-xl font-black uppercase tracking-tight">
+                  <h2 className="text-xl font-extrabold tracking-tight">
                     Payment Methods
                   </h2>
-                  <p className="text-[10px] text-muted-foreground uppercase tracking-wider">
+                  <p className="text-xs text-muted-foreground">
                     Multiple ways to fund your account
                   </p>
                 </div>
@@ -250,8 +279,8 @@ export default function LearnMorePage() {
                   Secure Rise offers multiple convenient payment methods to fund your account. Choose from cryptocurrency deposits, gift card exchanges, or bank transfer via Paystack. All payment methods are secure, fast, and designed to get you trading quickly.
                 </p>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <CreditCard className="w-4 h-4 text-blue-400" />
                     Cryptocurrency Deposit
                   </h3>
@@ -266,8 +295,8 @@ export default function LearnMorePage() {
                   </ul>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <ShoppingBag className="w-4 h-4 text-purple-400" />
                     Gift Card Exchange
                   </h3>
@@ -282,8 +311,8 @@ export default function LearnMorePage() {
                   </ul>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <Landmark className="w-4 h-4 text-emerald-400" />
                     Bank Transfer via Paystack
                   </h3>
@@ -298,15 +327,15 @@ export default function LearnMorePage() {
                     <li><strong>Card Payment:</strong> Also supports debit/credit card payments via Paystack</li>
                     <li><strong>Transaction Tracking:</strong> Full transaction history and status updates</li>
                   </ul>
-                  <div className="bg-background/50 p-3 rounded-lg mt-2">
+                  <div className={`${TILE} p-3`}>
                     <p className="text-[9px] text-muted-foreground">
                       <strong>How it works:</strong> Select Paystack as your payment method, enter the amount in NGN or USD, complete the bank transfer or card payment, and your account is credited instantly after successful payment confirmation.
                     </p>
                   </div>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-primary" />
                     Payment Security
                   </h3>
@@ -324,7 +353,7 @@ export default function LearnMorePage() {
 
               <Link
                 href="/user-dashboard/FUND_ACCOUNT/deposit"
-                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all cursor-pointer"
+                className={`${PRIMARY_BTN} px-5 py-2.5`}
               >
                 <Wallet className="w-4 h-4" />
                 Go to Deposit
@@ -332,16 +361,16 @@ export default function LearnMorePage() {
             </section>
 
             {/* XP & Rewards System Section */}
-            <section id="xp-rewards" className="bg-card border border-border rounded-[1rem] p-6 md:p-8 space-y-6">
+            <section id="xp-rewards" className={`${CARD} p-6 md:p-8 space-y-6`}>
               <div className="flex items-center gap-3">
-                <div className="p-3 bg-yellow-500/10 rounded-xl border border-yellow-500/20">
-                  <Coins className="w-6 h-6 text-yellow-500" />
+                <div className={`p-3 rounded-xl border ${GREEN_TILE}`}>
+                  <Coins className={`w-6 h-6 ${ACCENT}`} />
                 </div>
                 <div>
-                  <h2 className="text-xl font-black uppercase tracking-tight">
+                  <h2 className="text-xl font-extrabold tracking-tight">
                     XP & Rewards System
                   </h2>
-                  <p className="text-[10px] text-muted-foreground uppercase tracking-wider">
+                  <p className="text-xs text-muted-foreground">
                     Complete Guide to Earning and Converting XP
                   </p>
                 </div>
@@ -352,8 +381,8 @@ export default function LearnMorePage() {
                   The Secure Rise XP & Rewards System allows you to earn Experience Points (XP) through daily engagement and platform milestones. Convert your XP into USDT at any time to grow your trading capital. This comprehensive guide explains all ways to earn XP and how to maximize your rewards.
                 </p>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <Flame className="w-4 h-4 text-orange-400" />
                     Daily Streak System
                   </h3>
@@ -371,8 +400,8 @@ export default function LearnMorePage() {
                   </p>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <Trophy className="w-4 h-4 text-yellow-400" />
                     Achievements System
                   </h3>
@@ -380,27 +409,27 @@ export default function LearnMorePage() {
                     Unlock achievements by completing specific milestones. Each achievement grants XP based on rarity.
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2">
-                    <div className="bg-background/50 p-3 rounded-lg">
+                    <div className={`${TILE} p-3`}>
                       <p className="text-[10px] font-black uppercase text-indigo-400 mb-1">Welcome (Indigo)</p>
                       <p className="text-[9px] text-muted-foreground">Welcome Bonus (50 XP), Crypto Starter (75 XP), Crypto Master (300 XP), Verify KYC (200 XP)</p>
                     </div>
-                    <div className="bg-background/50 p-3 rounded-lg">
+                    <div className={`${TILE} p-3`}>
                       <p className="text-[10px] font-black uppercase text-violet-400 mb-1">ROI (Violet)</p>
                       <p className="text-[9px] text-muted-foreground">First ROI (100 XP), Profit Master (400 XP), Profit Legend (1,200 XP)</p>
                     </div>
-                    <div className="bg-background/50 p-3 rounded-lg">
+                    <div className={`${TILE} p-3`}>
                       <p className="text-[10px] font-black uppercase text-blue-400 mb-1">Deposits (Blue)</p>
                       <p className="text-[9px] text-muted-foreground">First Deposit (100 XP), Grand Depositor (500 XP), Whale Status (1,000 XP)</p>
                     </div>
-                    <div className="bg-background/50 p-3 rounded-lg">
+                    <div className={`${TILE} p-3`}>
                       <p className="text-[10px] font-black uppercase text-green-400 mb-1">Investments (Green)</p>
                       <p className="text-[9px] text-muted-foreground">First Investment (100 XP), Power Investor (500 XP), Market Titan (1,000 XP)</p>
                     </div>
-                    <div className="bg-background/50 p-3 rounded-lg">
+                    <div className={`${TILE} p-3`}>
                       <p className="text-[10px] font-black uppercase text-orange-400 mb-1">Withdrawals (Orange)</p>
                       <p className="text-[9px] text-muted-foreground">First Cash Out (100 XP), Grand Exit (500 XP), Big Liquidator (1,000 XP)</p>
                     </div>
-                    <div className="bg-background/50 p-3 rounded-lg">
+                    <div className={`${TILE} p-3`}>
                       <p className="text-[10px] font-black uppercase text-pink-400 mb-1">Gifts (Pink)</p>
                       <p className="text-[9px] text-muted-foreground">First Gift (75 XP), Big Heart (300 XP), Legendary Giver (1,500 XP)</p>
                     </div>
@@ -410,8 +439,8 @@ export default function LearnMorePage() {
                   </p>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <ArrowRightLeft className="w-4 h-4 text-sky-400" />
                     XP Redemption System
                   </h3>
@@ -426,8 +455,8 @@ export default function LearnMorePage() {
                   </ul>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <Gift className="w-4 h-4 text-pink-400" />
                     Gifting System
                   </h3>
@@ -443,8 +472,8 @@ export default function LearnMorePage() {
                   </ul>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <Star className="w-4 h-4 text-amber-400" />
                     XP Earning Summary
                   </h3>
@@ -462,8 +491,8 @@ export default function LearnMorePage() {
                   </p>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <Zap className="w-4 h-4 text-yellow-400" />
                     Strategy Tips
                   </h3>
@@ -479,7 +508,7 @@ export default function LearnMorePage() {
 
               <Link
                 href="/user-dashboard/FREE_USD/redeem-xp"
-                className="inline-flex items-center gap-2 bg-foreground text-background px-4 py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all cursor-pointer"
+                className={`${PRIMARY_BTN} px-5 py-2.5`}
               >
                 <Coins className="w-4 h-4 text-yellow-400" />
                 Go to Redeem Rewards
@@ -487,16 +516,16 @@ export default function LearnMorePage() {
             </section>
 
             {/* Gift Member Section */}
-            <section id="gift-member" className="bg-card border border-border rounded-[1rem] p-6 md:p-8 space-y-6">
+            <section id="gift-member" className={`${CARD} p-6 md:p-8 space-y-6`}>
               <div className="flex items-center gap-3">
-                <div className="p-3 bg-primary/10 rounded-xl border border-primary/20">
-                  <Gift className="w-6 h-6 text-primary" />
+                <div className={`p-3 rounded-xl border ${GREEN_TILE}`}>
+                  <Gift className={`w-6 h-6 ${ACCENT}`} />
                 </div>
                 <div>
-                  <h2 className="text-xl font-black uppercase tracking-tight">
+                  <h2 className="text-xl font-extrabold tracking-tight">
                     Empower a Fellow Trader
                   </h2>
-                  <p className="text-[10px] text-muted-foreground uppercase tracking-wider">
+                  <p className="text-xs text-muted-foreground">
                     Send gifts to other platform members
                   </p>
                 </div>
@@ -507,8 +536,8 @@ export default function LearnMorePage() {
                   The Gift Transfer feature allows you to send USDT directly to other members of the Secure Rise platform. This is a great way to help fellow traders scale their portfolios, support friends, or participate in community initiatives. Plus, you earn rewards for every gift you send!
                 </p>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <Send className="w-4 h-4 text-primary" />
                     How to Send a Gift
                   </h3>
@@ -522,8 +551,8 @@ export default function LearnMorePage() {
                   </ul>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <Zap className="w-4 h-4 text-yellow-400" />
                     5% Commission Reward
                   </h3>
@@ -532,8 +561,8 @@ export default function LearnMorePage() {
                   </p>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <Wallet className="w-4 h-4 text-green-400" />
                     Balance Requirements
                   </h3>
@@ -542,8 +571,8 @@ export default function LearnMorePage() {
                   </p>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-green-400" />
                     Important Notes
                   </h3>
@@ -559,7 +588,7 @@ export default function LearnMorePage() {
 
               <Link
                 href="/user-dashboard/gift-member"
-                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all cursor-pointer"
+                className={`${PRIMARY_BTN} px-5 py-2.5`}
               >
                 <Gift className="w-4 h-4" />
                 Go to Gift Member
@@ -567,16 +596,16 @@ export default function LearnMorePage() {
             </section>
 
             {/* Referral/Affiliate Network Section */}
-            <section id="affiliate-network" className="bg-card border border-border rounded-[1rem] p-6 md:p-8 space-y-6">
+            <section id="affiliate-network" className={`${CARD} p-6 md:p-8 space-y-6`}>
               <div className="flex items-center gap-3">
-                <div className="p-3 bg-emerald-500/10 rounded-xl border border-emerald-500/20">
-                  <Users className="w-6 h-6 text-emerald-500" />
+                <div className={`p-3 rounded-xl border ${GREEN_TILE}`}>
+                  <Users className={`w-6 h-6 ${ACCENT}`} />
                 </div>
                 <div>
-                  <h2 className="text-xl font-black uppercase tracking-tight">
+                  <h2 className="text-xl font-extrabold tracking-tight">
                     Affiliate Network
                   </h2>
-                  <p className="text-[10px] text-muted-foreground uppercase tracking-wider">
+                  <p className="text-xs text-muted-foreground">
                     Expand your network, increase your earnings
                   </p>
                 </div>
@@ -587,8 +616,8 @@ export default function LearnMorePage() {
                   The Affiliate Network allows you to earn commissions by referring new users to Secure Rise. Share your unique referral link and earn a percentage of your referrals' deposits. Build a multi-level network and maximize your earning potential through our tiered commission structure.
                 </p>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <LinkIcon className="w-4 h-4 text-blue-400" />
                     Your Referral Link
                   </h3>
@@ -603,8 +632,8 @@ export default function LearnMorePage() {
                   </ul>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <TrendingUp className="w-4 h-4 text-emerald-400" />
                     Commission Structure
                   </h3>
@@ -621,8 +650,8 @@ export default function LearnMorePage() {
                   </p>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <UserPlus className="w-4 h-4 text-purple-400" />
                     Network Directory
                   </h3>
@@ -637,8 +666,8 @@ export default function LearnMorePage() {
                   </ul>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <Zap className="w-4 h-4 text-yellow-400" />
                     Benefits of Referring
                   </h3>
@@ -654,7 +683,7 @@ export default function LearnMorePage() {
 
               <Link
                 href="/user-dashboard/referrals"
-                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all cursor-pointer"
+                className={`${PRIMARY_BTN} px-5 py-2.5`}
               >
                 <Users className="w-4 h-4" />
                 Go to Affiliate Network
@@ -662,16 +691,16 @@ export default function LearnMorePage() {
             </section>
 
             {/* Withdraw Section */}
-            <section id="withdraw" className="bg-card border border-border rounded-[1rem] p-6 md:p-8 space-y-6">
+            <section id="withdraw" className={`${CARD} p-6 md:p-8 space-y-6`}>
               <div className="flex items-center gap-3">
-                <div className="p-3 bg-red-500/10 rounded-xl border border-red-500/20">
-                  <ArrowUpRight className="w-6 h-6 text-red-500" />
+                <div className={`p-3 rounded-xl border ${GREEN_TILE}`}>
+                  <ArrowUpRight className={`w-6 h-6 ${ACCENT}`} />
                 </div>
                 <div>
-                  <h2 className="text-xl font-black uppercase tracking-tight">
+                  <h2 className="text-xl font-extrabold tracking-tight">
                     Withdraw Funds
                   </h2>
-                  <p className="text-[10px] text-muted-foreground uppercase tracking-wider">
+                  <p className="text-xs text-muted-foreground">
                     Securely withdraw your earnings to crypto wallets
                   </p>
                 </div>
@@ -682,8 +711,8 @@ export default function LearnMorePage() {
                   The Withdrawal feature allows you to cash out your earnings securely to your linked cryptocurrency wallets. We support multiple cryptocurrencies including Bitcoin, Ethereum, Solana, USDT, and USDC. All withdrawals are processed with security measures to protect your funds.
                 </p>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <Wallet className="w-4 h-4 text-green-400" />
                     Supported Cryptocurrencies
                   </h3>
@@ -692,8 +721,8 @@ export default function LearnMorePage() {
                   </p>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4 text-yellow-400" />
                     Withdrawal Rules
                   </h3>
@@ -705,8 +734,8 @@ export default function LearnMorePage() {
                   </ul>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-primary" />
                     Security & Authentication
                   </h3>
@@ -715,8 +744,8 @@ export default function LearnMorePage() {
                   </p>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-green-400" />
                     How to Withdraw
                   </h3>
@@ -734,7 +763,7 @@ export default function LearnMorePage() {
 
               <Link
                 href="/user-dashboard/PAYOUT/withdraw"
-                className="inline-flex items-center gap-2 bg-foreground text-background px-4 py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all cursor-pointer"
+                className={`${PRIMARY_BTN} px-5 py-2.5`}
               >
                 <ArrowUpRight className="w-4 h-4 text-red-400" />
                 Go to Withdraw
@@ -742,16 +771,16 @@ export default function LearnMorePage() {
             </section>
 
             {/* Achievements Section */}
-            <section id="achievements" className="bg-card border border-border rounded-[1rem] p-6 md:p-8 space-y-6">
+            <section id="achievements" className={`${CARD} p-6 md:p-8 space-y-6`}>
               <div className="flex items-center gap-3">
-                <div className="p-3 bg-purple-500/10 rounded-xl border border-purple-500/20">
-                  <Trophy className="w-6 h-6 text-purple-500" />
+                <div className={`p-3 rounded-xl border ${GREEN_TILE}`}>
+                  <Trophy className={`w-6 h-6 ${ACCENT}`} />
                 </div>
                 <div>
-                  <h2 className="text-xl font-black uppercase tracking-tight">
+                  <h2 className="text-xl font-extrabold tracking-tight">
                     Achievements
                   </h2>
-                  <p className="text-[10px] text-muted-foreground uppercase tracking-wider">
+                  <p className="text-xs text-muted-foreground">
                     Unlock rewards by reaching platform milestones
                   </p>
                 </div>
@@ -762,8 +791,8 @@ export default function LearnMorePage() {
                   The Achievements system rewards you for your activity on the platform. Complete various milestones to unlock achievements and earn XP. Achievements are organized into categories and have different rarity levels, with higher rarity achievements granting more XP.
                 </p>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <Zap className="w-4 h-4 text-yellow-400" />
                     Achievement Categories
                   </h3>
@@ -777,8 +806,8 @@ export default function LearnMorePage() {
                   </ul>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <Star className="w-4 h-4 text-amber-400" />
                     Rarity Levels
                   </h3>
@@ -790,8 +819,8 @@ export default function LearnMorePage() {
                   </ul>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-green-400" />
                     How It Works
                   </h3>
@@ -803,7 +832,7 @@ export default function LearnMorePage() {
 
               <Link
                 href="/user-dashboard/FREE_USD/achievements"
-                className="inline-flex items-center gap-2 bg-foreground text-background px-4 py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all cursor-pointer"
+                className={`${PRIMARY_BTN} px-5 py-2.5`}
               >
                 <Trophy className="w-4 h-4 text-purple-400" />
                 Go to Achievements
@@ -811,16 +840,16 @@ export default function LearnMorePage() {
             </section>
 
             {/* Daily Streak Section */}
-            <section id="daily-streak" className="bg-card border border-border rounded-[1rem] p-6 md:p-8 space-y-6">
+            <section id="daily-streak" className={`${CARD} p-6 md:p-8 space-y-6`}>
               <div className="flex items-center gap-3">
-                <div className="p-3 bg-orange-500/10 rounded-xl border border-orange-500/20">
-                  <Flame className="w-6 h-6 text-orange-500" />
+                <div className={`p-3 rounded-xl border ${GREEN_TILE}`}>
+                  <Flame className={`w-6 h-6 ${ACCENT}`} />
                 </div>
                 <div>
-                  <h2 className="text-xl font-black uppercase tracking-tight">
+                  <h2 className="text-xl font-extrabold tracking-tight">
                     Daily Streak
                   </h2>
-                  <p className="text-[10px] text-muted-foreground uppercase tracking-wider">
+                  <p className="text-xs text-muted-foreground">
                     Log in daily to earn XP rewards
                   </p>
                 </div>
@@ -831,8 +860,8 @@ export default function LearnMorePage() {
                   The Daily Streak feature rewards you for consistent platform engagement. Log in every day to claim 100 XP and build your streak. The longer your streak, the more XP you accumulate. Your streak progress is tracked in a calendar view, showing completed, missed, and upcoming days.
                 </p>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <Coins className="w-4 h-4 text-yellow-400" />
                     XP Rewards
                   </h3>
@@ -841,8 +870,8 @@ export default function LearnMorePage() {
                   </p>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <Calendar className="w-4 h-4 text-blue-400" />
                     Streak Tracking
                   </h3>
@@ -851,8 +880,8 @@ export default function LearnMorePage() {
                   </p>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4 text-red-400" />
                     Important Rules
                   </h3>
@@ -864,8 +893,8 @@ export default function LearnMorePage() {
                   </ul>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-green-400" />
                     How to Claim
                   </h3>
@@ -881,7 +910,7 @@ export default function LearnMorePage() {
 
               <Link
                 href="/user-dashboard/FREE_USD/daily-streak"
-                className="inline-flex items-center gap-2 bg-foreground text-background px-4 py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all cursor-pointer"
+                className={`${PRIMARY_BTN} px-5 py-2.5`}
               >
                 <Flame className="w-4 h-4 text-orange-400" />
                 Go to Daily Streak
@@ -889,16 +918,16 @@ export default function LearnMorePage() {
             </section>
 
             {/* KYC Section */}
-            <section id="kyc" className="bg-card border border-border rounded-[1rem] p-6 md:p-8 space-y-6">
+            <section id="kyc" className={`${CARD} p-6 md:p-8 space-y-6`}>
               <div className="flex items-center gap-3">
-                <div className="p-3 bg-blue-500/10 rounded-xl border border-blue-500/20">
-                  <ShieldCheck className="w-6 h-6 text-blue-500" />
+                <div className={`p-3 rounded-xl border ${GREEN_TILE}`}>
+                  <ShieldCheck className={`w-6 h-6 ${ACCENT}`} />
                 </div>
                 <div>
-                  <h2 className="text-xl font-black uppercase tracking-tight">
+                  <h2 className="text-xl font-extrabold tracking-tight">
                     KYC Verification
                   </h2>
-                  <p className="text-[10px] text-muted-foreground uppercase tracking-wider">
+                  <p className="text-xs text-muted-foreground">
                     Verify your identity to unlock full platform access
                   </p>
                 </div>
@@ -909,8 +938,8 @@ export default function LearnMorePage() {
                   KYC (Know Your Customer) verification is required to access certain platform features and increase withdrawal limits. The verification process involves submitting personal information and government-issued ID documents for review by our compliance team.
                 </p>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <User className="w-4 h-4 text-blue-400" />
                     Verification Steps
                   </h3>
@@ -922,8 +951,8 @@ export default function LearnMorePage() {
                   </ul>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <FileText className="w-4 h-4 text-green-400" />
                     Accepted Documents
                   </h3>
@@ -932,8 +961,8 @@ export default function LearnMorePage() {
                   </p>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <Clock className="w-4 h-4 text-yellow-400" />
                     Processing Timeline
                   </h3>
@@ -942,8 +971,8 @@ export default function LearnMorePage() {
                   </p>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-green-400" />
                     Benefits of Verification
                   </h3>
@@ -959,7 +988,7 @@ export default function LearnMorePage() {
 
               <Link
                 href="/user-dashboard/kyc"
-                className="inline-flex items-center gap-2 bg-foreground text-background px-4 py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all cursor-pointer"
+                className={`${PRIMARY_BTN} px-5 py-2.5`}
               >
                 <ShieldCheck className="w-4 h-4 text-blue-400" />
                 Go to KYC Verification
@@ -967,16 +996,16 @@ export default function LearnMorePage() {
             </section>
 
             {/* Deposit Section */}
-            <section id="deposit" className="bg-card border border-border rounded-[1rem] p-6 md:p-8 space-y-6">
+            <section id="deposit" className={`${CARD} p-6 md:p-8 space-y-6`}>
               <div className="flex items-center gap-3">
-                <div className="p-3 bg-green-500/10 rounded-xl border border-green-500/20">
-                  <CreditCard className="w-6 h-6 text-green-500" />
+                <div className={`p-3 rounded-xl border ${GREEN_TILE}`}>
+                  <CreditCard className={`w-6 h-6 ${ACCENT}`} />
                 </div>
                 <div>
-                  <h2 className="text-xl font-black uppercase tracking-tight">
+                  <h2 className="text-xl font-extrabold tracking-tight">
                     Fund Balance
                   </h2>
-                  <p className="text-[10px] text-muted-foreground uppercase tracking-wider">
+                  <p className="text-xs text-muted-foreground">
                     Add funds to your account using cryptocurrency
                   </p>
                 </div>
@@ -987,8 +1016,8 @@ export default function LearnMorePage() {
                   The Deposit feature allows you to fund your account balance using various cryptocurrencies. Simply enter the amount you wish to deposit, select your preferred cryptocurrency, and proceed to checkout to receive payment instructions. Deposits are credited to your account after confirmation.
                 </p>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <Wallet className="w-4 h-4 text-green-400" />
                     Supported Cryptocurrencies
                   </h3>
@@ -997,8 +1026,8 @@ export default function LearnMorePage() {
                   </p>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-green-400" />
                     How to Deposit
                   </h3>
@@ -1013,8 +1042,8 @@ export default function LearnMorePage() {
                   </ul>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-primary" />
                     Security & Processing
                   </h3>
@@ -1026,7 +1055,7 @@ export default function LearnMorePage() {
 
               <Link
                 href="/user-dashboard/FUND_ACCOUNT/deposit"
-                className="inline-flex items-center gap-2 bg-foreground text-background px-4 py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all cursor-pointer"
+                className={`${PRIMARY_BTN} px-5 py-2.5`}
               >
                 <CreditCard className="w-4 h-4 text-green-400" />
                 Go to Deposit
@@ -1034,16 +1063,16 @@ export default function LearnMorePage() {
             </section>
 
             {/* Gift Card Section */}
-            <section id="gift-card" className="bg-card border border-border rounded-[1rem] p-6 md:p-8 space-y-6">
+            <section id="gift-card" className={`${CARD} p-6 md:p-8 space-y-6`}>
               <div className="flex items-center gap-3">
-                <div className="p-3 bg-pink-500/10 rounded-xl border border-pink-500/20">
-                  <ShoppingBag className="w-6 h-6 text-pink-500" />
+                <div className={`p-3 rounded-xl border ${GREEN_TILE}`}>
+                  <ShoppingBag className={`w-6 h-6 ${ACCENT}`} />
                 </div>
                 <div>
-                  <h2 className="text-xl font-black uppercase tracking-tight">
+                  <h2 className="text-xl font-extrabold tracking-tight">
                     Gift Card Deposit
                   </h2>
-                  <p className="text-[10px] text-muted-foreground uppercase tracking-wider">
+                  <p className="text-xs text-muted-foreground">
                     Convert gift cards into account balance
                   </p>
                 </div>
@@ -1054,8 +1083,8 @@ export default function LearnMorePage() {
                   The Gift Card Deposit feature allows you to convert physical or digital gift cards into account balance. We accept gift cards from major retailers including Apple, Xbox, Amazon, Steam, Razer Gold, and Google Play. Simply follow the 5-step verification process to submit your gift card.
                 </p>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <ShoppingBag className="w-4 h-4 text-pink-400" />
                     Supported Gift Cards
                   </h3>
@@ -1064,8 +1093,8 @@ export default function LearnMorePage() {
                   </p>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-green-400" />
                     5-Step Submission Process
                   </h3>
@@ -1078,8 +1107,8 @@ export default function LearnMorePage() {
                   </ul>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4 text-yellow-400" />
                     Image Requirements
                   </h3>
@@ -1088,8 +1117,8 @@ export default function LearnMorePage() {
                   </p>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <Clock className="w-4 h-4 text-blue-400" />
                     Processing Timeline
                   </h3>
@@ -1101,7 +1130,7 @@ export default function LearnMorePage() {
 
               <Link
                 href="/user-dashboard/FUND_ACCOUNT/gift-card"
-                className="inline-flex items-center gap-2 bg-foreground text-background px-4 py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all cursor-pointer"
+                className={`${PRIMARY_BTN} px-5 py-2.5`}
               >
                 <ShoppingBag className="w-4 h-4 text-pink-400" />
                 Go to Gift Card Deposit
@@ -1109,16 +1138,16 @@ export default function LearnMorePage() {
             </section>
 
             {/* Investment Section */}
-            <section id="investment" className="bg-card border border-border rounded-[1rem] p-6 md:p-8 space-y-6">
+            <section id="investment" className={`${CARD} p-6 md:p-8 space-y-6`}>
               <div className="flex items-center gap-3">
-                <div className="p-3 bg-cyan-500/10 rounded-xl border border-cyan-500/20">
-                  <TrendingUp className="w-6 h-6 text-cyan-500" />
+                <div className={`p-3 rounded-xl border ${GREEN_TILE}`}>
+                  <TrendingUp className={`w-6 h-6 ${ACCENT}`} />
                 </div>
                 <div>
-                  <h2 className="text-xl font-black uppercase tracking-tight">
+                  <h2 className="text-xl font-extrabold tracking-tight">
                     Investment Plans
                   </h2>
-                  <p className="text-[10px] text-muted-foreground uppercase tracking-wider">
+                  <p className="text-xs text-muted-foreground">
                     Grow your wealth with our high-yield investment plans
                   </p>
                 </div>
@@ -1129,8 +1158,8 @@ export default function LearnMorePage() {
                   Our Investment Plans offer a straightforward way to grow your wealth with a daily ROI that scales with your plan tier — from 40% up to 100%. Choose from 7 different plan tiers based on your investment amount. All plans run for 14 days with daily ROI payouts credited to your account balance.
                 </p>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <Calculator className="w-4 h-4 text-cyan-400" />
                     Investment Calculator
                   </h3>
@@ -1139,8 +1168,8 @@ export default function LearnMorePage() {
                   </p>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <Zap className="w-4 h-4 text-yellow-400" />
                     Plan Tiers
                   </h3>
@@ -1155,8 +1184,8 @@ export default function LearnMorePage() {
                   </ul>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-green-400" />
                     How It Works
                   </h3>
@@ -1171,8 +1200,8 @@ export default function LearnMorePage() {
                   </ul>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-primary" />
                     Investment Security
                   </h3>
@@ -1184,109 +1213,24 @@ export default function LearnMorePage() {
 
               <Link
                 href="/user-dashboard/invest"
-                className="inline-flex items-center gap-2 bg-foreground text-background px-4 py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all cursor-pointer"
+                className={`${PRIMARY_BTN} px-5 py-2.5`}
               >
                 <TrendingUp className="w-4 h-4 text-cyan-400" />
                 Go to Investment Plans
               </Link>
             </section>
 
-            {/* Leaderboard Section */}
-            <section id="leaderboard" className="bg-card border border-border rounded-[1rem] p-6 md:p-8 space-y-6">
-              <div className="flex items-center gap-3">
-                <div className="p-3 bg-amber-500/10 rounded-xl border border-amber-500/20">
-                  <Trophy className="w-6 h-6 text-amber-500" />
-                </div>
-                <div>
-                  <h2 className="text-xl font-black uppercase tracking-tight">
-                    Leaderboard
-                  </h2>
-                  <p className="text-[10px] text-muted-foreground uppercase tracking-wider">
-                    Compare performance against top traders
-                  </p>
-                </div>
-              </div>
-
-              <div className="space-y-4 text-sm leading-relaxed">
-                <p>
-                  The Leaderboard showcases the top-performing traders on Secure Rise. Compare your portfolio metrics, withdrawals, profits, and deposits against the most successful users. The leaderboard updates 24/7 to reflect real-time performance data.
-                </p>
-
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
-                    <Trophy className="w-4 h-4 text-amber-400" />
-                    Top 3 Rankings
-                  </h3>
-                  <p className="text-xs text-muted-foreground">
-                    The top 3 traders are displayed prominently with special rank badges (Gold, Silver, Bronze). These elite performers are ranked by their total withdrawals, representing the most successful users on the platform.
-                  </p>
-                  <ul className="text-xs text-muted-foreground space-y-2 list-disc list-inside">
-                    <li><strong>Rank 1 (Gold):</strong> Highest total withdrawals, featured with special badge and styling</li>
-                    <li><strong>Rank 2 (Silver):</strong> Second-highest performer with silver badge</li>
-                    <li><strong>Rank 3 (Bronze):</strong> Third-place finisher with bronze badge</li>
-                  </ul>
-                </div>
-
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
-                    <Users className="w-4 h-4 text-blue-400" />
-                    Top 10 Traders Table
-                  </h3>
-                  <p className="text-xs text-muted-foreground">
-                    The full leaderboard displays the top 10 traders with comprehensive metrics for comparison.
-                  </p>
-                  <ul className="text-xs text-muted-foreground space-y-2 list-disc list-inside">
-                    <li><strong>Rank:</strong> Position on the leaderboard (1-10)</li>
-                    <li><strong>Player:</strong> Username and profile image</li>
-                    <li><strong>Email:</strong> Partially masked email for identification</li>
-                    <li><strong>Account Balance:</strong> Current wallet balance</li>
-                    <li><strong>Total Withdrawals:</strong> Total amount withdrawn (primary ranking metric)</li>
-                    <li><strong>Total Profits:</strong> Cumulative profit from investments</li>
-                    <li><strong>Total Deposits:</strong> Total amount deposited</li>
-                  </ul>
-                </div>
-
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
-                    <Search className="w-4 h-4 text-purple-400" />
-                    Search & Filter
-                  </h3>
-                  <p className="text-xs text-muted-foreground">
-                    Use the search function to find specific users on the leaderboard. Search by username or email to quickly locate any trader's ranking and performance metrics.
-                  </p>
-                </div>
-
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
-                    <Zap className="w-4 h-4 text-yellow-400" />
-                    Real-Time Updates
-                  </h3>
-                  <p className="text-xs text-muted-foreground">
-                    The leaderboard updates continuously 24/7 to reflect the latest trading activity. Rankings change dynamically as users make withdrawals, profits, and deposits. Check back regularly to see your position and track your progress toward the top.
-                  </p>
-                </div>
-              </div>
-
-              <Link
-                href="/user-dashboard/leaderboard"
-                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all cursor-pointer"
-              >
-                <Trophy className="w-4 h-4" />
-                Go to Leaderboard
-              </Link>
-            </section>
-
             {/* Analytics/Performance Section */}
-            <section id="analytics" className="bg-card border border-border rounded-[1rem] p-6 md:p-8 space-y-6">
+            <section id="analytics" className={`${CARD} p-6 md:p-8 space-y-6`}>
               <div className="flex items-center gap-3">
-                <div className="p-3 bg-blue-500/10 rounded-xl border border-blue-500/20">
-                  <BarChart2 className="w-6 h-6 text-blue-500" />
+                <div className={`p-3 rounded-xl border ${GREEN_TILE}`}>
+                  <BarChart2 className={`w-6 h-6 ${ACCENT}`} />
                 </div>
                 <div>
-                  <h2 className="text-xl font-black uppercase tracking-tight">
+                  <h2 className="text-xl font-extrabold tracking-tight">
                     Performance Analytics
                   </h2>
-                  <p className="text-[10px] text-muted-foreground uppercase tracking-wider">
+                  <p className="text-xs text-muted-foreground">
                     Track investment growth & trade metrics
                   </p>
                 </div>
@@ -1297,8 +1241,8 @@ export default function LearnMorePage() {
                   The Performance Analytics dashboard provides comprehensive insights into your trading performance, portfolio growth, and investment metrics. Track your progress over different time ranges and make data-driven decisions to optimize your investment strategy.
                 </p>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <Wallet className="w-4 h-4 text-green-400" />
                     Overview Statistics
                   </h3>
@@ -1314,8 +1258,8 @@ export default function LearnMorePage() {
                   </ul>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <TrendingUp className="w-4 h-4 text-cyan-400" />
                     Daily Profit Chart
                   </h3>
@@ -1330,8 +1274,8 @@ export default function LearnMorePage() {
                   </ul>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <Target className="w-4 h-4 text-purple-400" />
                     Portfolio Breakdown
                   </h3>
@@ -1346,8 +1290,8 @@ export default function LearnMorePage() {
                   </ul>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <RefreshCw className="w-4 h-4 text-blue-400" />
                     Live Activity Feed
                   </h3>
@@ -1362,8 +1306,8 @@ export default function LearnMorePage() {
                   </ul>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <Zap className="w-4 h-4 text-yellow-400" />
                     Real-Time Updates
                   </h3>
@@ -1378,8 +1322,8 @@ export default function LearnMorePage() {
                   </ul>
                 </div>
 
-                <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <div className={`${TILE} p-4 space-y-3`}>
+                  <h3 className="text-xs font-bold flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-emerald-400" />
                     Key Metrics Summary
                   </h3>
@@ -1398,7 +1342,7 @@ export default function LearnMorePage() {
 
               <Link
                 href="/user-dashboard/analytics"
-                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all cursor-pointer"
+                className={`${PRIMARY_BTN} px-5 py-2.5`}
               >
                 <BarChart2 className="w-4 h-4" />
                 Go to Performance Analytics
@@ -1411,26 +1355,25 @@ export default function LearnMorePage() {
       {/* Contact Popup */}
      {showPopup && (
   <div className="fixed top-20 left-4 right-4 sm:left-auto sm:right-6 z-50 animate-in slide-in-from-right-8 fade-in duration-500">
-    <div className="relative bg-[#229ED9] rounded-2xl p-5 sm:p-6 shadow-2xl w-full sm:max-w-sm border border-white/10">
+    <div className={`${CARD} relative p-5 sm:p-6 shadow-2xl w-full sm:max-w-sm border border-border`}>
       <button
         onClick={() => setShowPopup(false)}
-        className="absolute top-3 right-3 p-1.5 hover:bg-white/20 rounded-lg transition-colors"
+        className="absolute top-3 right-3 p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
       >
         <X className="w-5 h-5 text-white" />
       </button>
 
       <div className="space-y-5">
         <div className="flex items-start gap-3">
-
           <div>
-            <h3 className="text-base font-bold text-white">
+            <h3 className="text-base font-extrabold tracking-tight text-foreground">
               Need Help?
             </h3>
 
-            <p className="text-sm text-white/90 mt-2 leading-6">
-              Can't find the answer you're looking for? Our support team is
+            <p className="text-sm text-muted-foreground mt-1.5 leading-5">
+              Can&apos;t find the answer you&apos;re looking for? Our support team is
               ready to help with account questions or any technical issues you may
-              encounter. Reach out anytime and we'll guide you every step of
+              encounter. Reach out anytime and we&apos;ll guide you every step of
               the way.
             </p>
           </div>
@@ -1439,10 +1382,9 @@ export default function LearnMorePage() {
         <div className="flex flex-wrap gap-3">
   <Link
     href="/landing-page/contact-us"
-    className="inline-flex flex-1 items-center justify-center gap-2 bg-white text-[#229ED9] px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-white/90 transition-all hover:scale-[1.02] active:scale-100"
+    className={`${PRIMARY_BTN} flex-1 px-4 py-2.5`}
     onClick={() => setShowPopup(false)}
   >
-    <Send className="w-4 h-4" />
     Contact Us
   </Link>
 
@@ -1450,10 +1392,9 @@ export default function LearnMorePage() {
     href="https://t.me/SecureRiseOfficial"
     target="_blank"
     rel="noopener noreferrer"
-    className="inline-flex flex-1 items-center justify-center gap-2 bg-neutral-950 hover:bg-neutral-900 text-white border border-white/10 px-4 py-2.5 rounded-lg text-sm font-semibold shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-100"
+    className={`${SECONDARY_BTN} flex-1 px-4 py-2.5`}
     onClick={() => setShowPopup(false)}
   >
-    <MessageCircle className="w-4 h-4" />
     TG Support
   </Link>
 </div>

@@ -16,6 +16,27 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
+// ─── DESIGN TOKENS (same family as gift-member / my-investments) ─────────────
+const CARD =
+  "bg-card border border-border rounded-3xl " +
+  "dark:bg-[#070908] dark:border-white/[0.07] dark:border-t-emerald-400/25 " +
+  "dark:bg-[linear-gradient(180deg,rgba(16,185,129,0.11)_0%,rgba(16,185,129,0.03)_30%,rgba(0,0,0,0)_60%)]";
+
+const ACCENT = "text-emerald-600 dark:text-emerald-300";
+
+const GREEN_TILE =
+  "bg-emerald-900/10 dark:bg-[#0d3b2e] border border-emerald-500/20 dark:border-emerald-400/20";
+
+const PILL_WRAP =
+  "inline-flex items-center rounded-full border border-border bg-muted/40 p-1 " +
+  "dark:border-white/10 dark:bg-white/[0.04]";
+
+const PILL_BTN = (active: boolean) =>
+  `cursor-pointer rounded-full px-4 py-1.5 text-xs font-bold capitalize transition-all border whitespace-nowrap ${
+    active
+      ? "bg-[#0d3b2e] text-emerald-100 border-emerald-400/30"
+      : "text-muted-foreground border-transparent hover:text-foreground"
+  }`;
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface Achievement {
@@ -475,9 +496,9 @@ const AchievementCard = ({ achievement, category }: { achievement: Achievement; 
   return (
     <div
       className={`
-        relative rounded-2xl border-2 p-4 md:p-5 transition-all duration-300 cursor-pointer group
-        bg-gradient-to-br ${achievement.unlocked ? categoryCfg.iconBg : cfg.gradient} ${achievement.unlocked ? categoryCfg.border : cfg.border}
-        ${achievement.unlocked ? `shadow-lg ${cfg.glow} hover:scale-[1.02] hover:shadow-xl` : "opacity-50 grayscale hover:opacity-60"}
+        relative rounded-2xl border p-4 md:p-5 transition-all duration-300 cursor-pointer group
+        bg-card dark:bg-[#0a0c0b] ${achievement.unlocked ? categoryCfg.border : cfg.border}
+        ${achievement.unlocked ? `hover:border-emerald-400/40 hover:shadow-lg ${cfg.glow}` : "opacity-50 grayscale hover:opacity-60"}
       `}
     >
       {/* Lock overlay */}
@@ -497,12 +518,12 @@ const AchievementCard = ({ achievement, category }: { achievement: Achievement; 
       )}
 
       {/* Icon */}
-      <div className={`w-10 h-10 rounded-xl ${achievement.unlocked ? categoryCfg.iconBg : cfg.iconBg} flex items-center justify-center mb-4`}>
-        <Trophy className={`w-5 h-5 ${achievement.unlocked ? categoryCfg.iconColor : cfg.iconColor}`} />
+      <div className={`w-10 h-10 rounded-lg ${GREEN_TILE} flex items-center justify-center mb-4`}>
+        <Trophy className={`w-5 h-5 ${ACCENT}`} />
       </div>
 
       {/* Title */}
-      <h3 className="text-sm font-black italic uppercase tracking-tight leading-tight mb-1">
+      <h3 className="text-sm font-bold tracking-tight leading-tight mb-1 text-foreground">
         {achievement.title}
       </h3>
 
@@ -513,11 +534,11 @@ const AchievementCard = ({ achievement, category }: { achievement: Achievement; 
 
       {/* Footer */}
       <div className="flex items-center justify-between">
-        <span className={`text-[8px] font-black uppercase tracking-widest px-2 py-1 rounded-full ${cfg.badge}`}>
+        <span className={`text-[9px] font-bold uppercase tracking-widest px-2 py-1 rounded-full ${cfg.badge}`}>
           {cfg.label}
         </span>
-        <span className="text-[9px] font-black text-muted-foreground uppercase tracking-widest flex items-center gap-1">
-          <Star className="w-2.5 h-2.5 text-amber-400" />
+        <span className="text-[10px] font-bold text-muted-foreground flex items-center gap-1">
+          <Star className={`w-3 h-3 ${ACCENT}`} />
           {achievement.xp} XP
         </span>
       </div>
@@ -610,17 +631,19 @@ const AchievementsPage = () => {
 
   return (
     <div className="w-full pt-4 md:pt-8">
-          <div className="max-w-7xl mx-auto space-y-10 lg:space-y-10">
+          <div className="max-w-7xl mx-auto space-y-10 lg:space-y-10 mb-5 lg:mb-0">
 
             {/* Page Title */}
-            <section className="space-y-2">
-              <h1 className="text-2xl md:text-3xl font-black uppercase tracking-tighter leading-none flex items-center gap-4">
+            <section>
+              <h1 className="text-2xl font-extrabold tracking-tight text-foreground">
                 Achievements
               </h1>
-              <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] flex items-center gap-2">
-                <ShieldCheck className="w-3 h-3 text-primary" />
-                Unlock rewards by reaching milestones
-              </p>
+              <div className="flex items-center gap-4 mt-1">
+                <p className="text-muted-foreground text-sm whitespace-nowrap">
+                  Unlock rewards by reaching milestones
+                </p>
+                <div className="h-[1px] flex-1 bg-border dark:bg-white/[0.07]" />
+              </div>
             </section>
 
 
@@ -629,70 +652,68 @@ const AchievementsPage = () => {
 
             {/* Stats Row */}
             {loading ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="bg-card border border-border rounded-2xl p-6 animate-pulse">
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="w-8 h-8 bg-muted rounded-lg"></div>
-                      <div className="w-12 h-6 bg-muted rounded-full"></div>
-                    </div>
-                    <div className="w-16 h-8 bg-muted rounded-lg mb-2"></div>
-                    <div className="w-20 h-4 bg-muted rounded"></div>
+                  <div key={i} className={`${CARD} px-5 py-3 animate-pulse`}>
+                    <div className="w-8 h-8 bg-muted rounded-lg mb-3"></div>
+                    <div className="w-16 h-5 bg-muted rounded-lg mb-2"></div>
+                    <div className="w-20 h-3 bg-muted rounded"></div>
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 {/* Unlocked */}
-                <div className="bg-foreground text-background p-5 rounded-2xl relative overflow-hidden group cursor-pointer hover:opacity-90 transition-all">
-                  <Trophy className="absolute -right-3 -top-3 w-20 h-20 opacity-10" />
-                  <p className="text-[9px] font-black uppercase tracking-[0.2em] opacity-60 mb-2">
-                    Achievements Unlocked
-                  </p>
-                  <h3 className="text-3xl font-black tracking-tighter">
+                <div className={`${CARD} group px-5 py-3 transition-colors hover:border-emerald-400/40`}>
+                  <div className={`inline-flex w-fit rounded-lg p-2 ${GREEN_TILE}`}>
+                    <Trophy className={`w-4 h-4 ${ACCENT}`} />
+                  </div>
+                  <p className="text-lg font-extrabold tracking-tight mt-1 text-foreground">
                     {unlockedCount}
-                    <span className="text-lg opacity-50">/{totalCount}</span>
-                  </h3>
+                    <span className="text-xs font-medium text-muted-foreground ml-1">/{totalCount}</span>
+                  </p>
+                  <p className="text-xs font-medium text-muted-foreground">Achievements Unlocked</p>
                 </div>
 
                 {/* XP */}
-                <div className="bg-card border border-border p-5 rounded-2xl relative overflow-hidden group cursor-pointer hover:border-foreground/20 transition-all">
-                  <Star className="absolute -right-3 -top-3 w-20 h-20 opacity-5 text-amber-400" />
-                  <p className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground mb-2">
-                    Total XP Earned
-                  </p>
-                  <h3 className="text-3xl font-black tracking-tighter text-amber-400">
+                <div className={`${CARD} group px-5 py-3 transition-colors hover:border-emerald-400/40`}>
+                  <div className={`inline-flex w-fit rounded-lg p-2 ${GREEN_TILE}`}>
+                    <Star className={`w-4 h-4 ${ACCENT}`} />
+                  </div>
+                  <p className="text-lg font-extrabold tracking-tight mt-1 text-foreground">
                     {totalXP.toLocaleString()}
-                    <span className="text-sm text-muted-foreground font-black ml-1 not-italic">XP</span>
-                  </h3>
+                    <span className="text-xs font-medium text-muted-foreground ml-1">XP</span>
+                  </p>
+                  <p className="text-xs font-medium text-muted-foreground">Total XP Earned</p>
                 </div>
 
                 {/* Progress */}
-                <div className="bg-card border border-border p-5 rounded-2xl cursor-pointer hover:border-foreground/20 transition-all">
-                  <p className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground mb-2">
-                    Completion
-                  </p>
-                  <h3 className="text-3xl font-black tracking-tighter mb-3">
+                <div className={`${CARD} group px-5 py-3 transition-colors hover:border-emerald-400/40`}>
+                  <div className={`inline-flex w-fit rounded-lg p-2 ${GREEN_TILE}`}>
+                    <TrendingUp className={`w-4 h-4 ${ACCENT}`} />
+                  </div>
+                  <p className="text-lg font-extrabold tracking-tight mt-1 text-foreground">
                     {progressPct}%
-                  </h3>
-                  <div className="w-full bg-muted/50 rounded-full h-1.5 overflow-hidden">
+                  </p>
+                  <p className="text-xs font-medium text-muted-foreground mb-2">Completion</p>
+                  <div className="w-full bg-muted/50 dark:bg-white/[0.06] rounded-full h-1.5 overflow-hidden">
                     <div
-                      className="h-full bg-foreground rounded-full transition-all duration-700"
+                      className="h-full bg-emerald-500 rounded-full transition-all duration-700"
                       style={{ width: `${progressPct}%` }}
                     />
                   </div>
                 </div>
 
                 {/* Categories Completed */}
-                <div className="bg-card border border-border p-5 rounded-2xl relative overflow-hidden group cursor-pointer hover:border-foreground/20 transition-all">
-                  <ShieldCheck className="absolute -right-3 -top-3 w-20 h-20 opacity-5 text-primary" />
-                  <p className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground mb-2">
-                    Categories Completed
-                  </p>
-                  <h3 className="text-3xl font-black tracking-tighter text-primary">
+                <div className={`${CARD} group px-5 py-3 transition-colors hover:border-emerald-400/40`}>
+                  <div className={`inline-flex w-fit rounded-lg p-2 ${GREEN_TILE}`}>
+                    <ShieldCheck className={`w-4 h-4 ${ACCENT}`} />
+                  </div>
+                  <p className="text-lg font-extrabold tracking-tight mt-1 text-foreground">
                     {CATEGORIES.filter(cat => cat.achievements.every(ach => ach.unlocked)).length}
-                    <span className="text-lg text-muted-foreground font-black ml-1 not-italic">/{CATEGORIES.length}</span>
-                  </h3>
+                    <span className="text-xs font-medium text-muted-foreground ml-1">/{CATEGORIES.length}</span>
+                  </p>
+                  <p className="text-xs font-medium text-muted-foreground">Categories Completed</p>
                 </div>
               </div>
             )}
@@ -707,31 +728,22 @@ const AchievementsPage = () => {
                 ))}
               </div>
             ) : (
-              <div className="flex flex-wrap gap-3">
-                <button
-                  onClick={() => setActiveCategory("all")}
-                  className={`flex items-center gap-2 px-4 py-3 rounded-xl text-[11px] font-black uppercase tracking-widest border-2 transition-all cursor-pointer ${
-                    activeCategory === "all"
-                      ? "bg-foreground text-background border-transparent"
-                      : "bg-card border-border text-muted-foreground hover:border-foreground/30"
-                  }`}
-                >
-                  <Trophy className="w-4 h-4" /> All
-                </button>
-                {CATEGORIES.map((cat) => (
-                  <button
-                    key={cat.id}
-                    onClick={() => setActiveCategory(cat.id)}
-                    className={`flex items-center gap-2 px-4 py-3 rounded-xl text-[11px] font-black uppercase tracking-widest border-2 transition-all cursor-pointer ${
-                      activeCategory === cat.id
-                        ? "bg-foreground text-background border-transparent"
-                        : "bg-card border-border text-muted-foreground hover:border-foreground/30"
-                    }`}
-                  >
-                    {cat.icon}
-                    {cat.label}
-                  </button>
-                ))}
+              <div className="flex flex-wrap items-center gap-2">
+                <div className={`${PILL_WRAP} max-w-full overflow-x-auto`}>
+                  {(["all", ...CATEGORIES.map((c) => c.id)] as const).map((id) => {
+                    const cat = id === "all" ? null : CATEGORIES.find((c) => c.id === id);
+                    const active = activeCategory === id;
+                    return (
+                      <button
+                        key={id}
+                        onClick={() => setActiveCategory(id)}
+                        className={PILL_BTN(active)}
+                      >
+                        {id === "all" ? "All" : cat?.label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             )}
 
@@ -777,23 +789,23 @@ const AchievementsPage = () => {
                     {/* Section Header */}
                     <div className="flex items-center justify-between mb-5">
                       <div className="flex items-center gap-3">
-                        <div className={`w-10 h-10 rounded-xl ${CATEGORY_CONFIG[cat.id as keyof typeof CATEGORY_CONFIG].iconBg} ${CATEGORY_CONFIG[cat.id as keyof typeof CATEGORY_CONFIG].border} border-2 flex items-center justify-center`}>
-                          {cat.icon}
+                        <div className={`w-10 h-10 rounded-lg ${GREEN_TILE} flex items-center justify-center`}>
+                          {React.cloneElement(cat.icon as React.ReactElement<{ className?: string }>, { className: `w-4 h-4 ${ACCENT}` })}
                         </div>
                         <div>
-                          <h2 className="text-sm font-black uppercase italic tracking-tight">
+                          <h2 className="text-sm font-extrabold tracking-tight text-foreground">
                             {cat.label}
                           </h2>
-                          <p className="text-[9px] text-muted-foreground font-black uppercase tracking-widest">
+                          <p className="text-xs font-medium text-muted-foreground">
                             {cat.achievements.filter((a) => a.unlocked).length}/{cat.achievements.length} unlocked
                           </p>
                         </div>
                       </div>
                       <button
                         onClick={() => setActiveCategory(cat.id)}
-                        className="flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-primary border-b border-primary/30 cursor-pointer hover:opacity-80 transition-opacity"
+                        className={`flex items-center gap-1 text-xs font-bold ${ACCENT} cursor-pointer hover:opacity-80 transition-opacity`}
                       >
-                        View All <ChevronRight className="w-3 h-3" />
+                        View All <ChevronRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
 

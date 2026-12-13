@@ -19,6 +19,30 @@ import {
   AlertTriangle,
 } from "lucide-react";
 
+// ─── DESIGN TOKENS (same family as gift-member / my-investments) ─────────────
+const CARD =
+  "bg-card border border-border rounded-3xl " +
+  "dark:bg-[#070908] dark:border-white/[0.07] dark:border-t-emerald-400/25 " +
+  "dark:bg-[linear-gradient(180deg,rgba(16,185,129,0.11)_0%,rgba(16,185,129,0.03)_30%,rgba(0,0,0,0)_60%)]";
+
+const TILE =
+  "bg-muted/50 dark:bg-white/[0.03] border border-border dark:border-white/[0.06] rounded-2xl";
+
+const ACCENT = "text-emerald-600 dark:text-emerald-300";
+
+const GREEN_TILE =
+  "bg-emerald-900/10 dark:bg-[#0d3b2e] border border-emerald-500/20 dark:border-emerald-400/20";
+
+const SECONDARY_BTN =
+  "inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 " +
+  "bg-card border border-border text-foreground text-xs font-bold " +
+  "dark:border-white/10 dark:bg-white/[0.04] " +
+  "hover:border-emerald-400/40 transition-colors cursor-pointer";
+
+const PRIMARY_BTN =
+  "inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 " +
+  "bg-[#0d3b2e] text-emerald-100 border border-emerald-400/30 text-xs font-bold " +
+  "hover:bg-emerald-800/60 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
 
 // ─── Types ─────────────────────────────────────────────────────────────────
 type DayStatus = "completed" | "missed" | "today" | "upcoming";
@@ -196,16 +220,16 @@ function DayCard({ day, onClaim, claiming }: { day: DayEntry; onClaim: (date: st
         ${claiming && day.status === "today" ? "opacity-50 cursor-not-allowed" : ""}
       `}
     >
-      <span className={`text-[9px] font-black uppercase tracking-widest ${cfg.text}`}>
+      <span className={`text-[10px] font-bold uppercase tracking-widest ${cfg.text}`}>
         {day.day}
       </span>
       <div className="my-0.5">
         <DayIcon status={day.status} />
       </div>
-      <span className={`text-[7px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full whitespace-nowrap ${cfg.badge}`}>
+      <span className={`text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full whitespace-nowrap ${cfg.badge}`}>
         {badgeLabel}
       </span>
-      <span className={`text-[11px] font-black ${cfg.text}`}>{day.date}</span>
+      <span className={`text-xs font-extrabold ${cfg.text}`}>{day.date}</span>
     </div>
   );
 }
@@ -309,83 +333,73 @@ const DailyStreakPage = () => {
       label: "Total XP Earned",
       value: `${totalXP.toLocaleString()}`,
       unit: "XP",
-      icon: <Coins className="w-5 h-5 text-yellow-400" />,
-      dark: true,
+      icon: Coins,
     },
     {
       label: "Current Streak",
       value: `${userXP?.currentStreak || 0}`,
       unit: "Days",
-      icon: <Flame className="w-5 h-5 text-orange-400" />,
-      dark: false,
+      icon: Flame,
     },
     {
       label: "Total Completed",
       value: `${completedCount}`,
       unit: "Days",
-      icon: <CheckCircle2 className="w-5 h-5 text-green-400" />,
-      dark: false,
+      icon: CheckCircle2,
     },
     {
       label: "Days Missed",
       value: `${missedCount}`,
       unit: "Days",
-      icon: <XCircle className="w-5 h-5 text-red-400" />,
-      dark: false,
+      icon: XCircle,
     },
     {
       label: "Ahead to Claim",
       value: `${upcomingCount}`,
       unit: "Days",
-      icon: <Target className="w-5 h-5 text-sky-400" />,
-      dark: false,
+      icon: Target,
     },
   ];
 
   return (
     <div className="w-full pt-4 md:pt-8">
-          <div className="max-w-7xl mx-auto space-y-10 lg:space-y-10">
+          <div className="max-w-7xl mx-auto space-y-10 lg:space-y-10 mb-5 lg:mb-0">
 
 
 
             {/* ── Title ── */}
-            <section className="space-y-1.5">
-              <h1 className="text-2xl md:text-3xl font-black uppercase tracking-tighter  leading-none flex items-center gap-3">
-                {/* <Flame className="w-8 h-8 text-yellow-400" /> */}
+            <section>
+              <h1 className="text-2xl font-extrabold tracking-tight text-foreground">
                 Daily Streak
               </h1>
-              <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] flex items-center gap-2">
-                <Coins className="w-3 h-3 text-yellow-400" />
-                Log in every day to earn 100 XP &mdash; don&apos;t break the chain
-              </p>
+              <div className="flex items-center gap-4 mt-1">
+                <p className="text-muted-foreground text-sm whitespace-nowrap">
+                  Log in every day to earn 100 XP — don&apos;t break the chain
+                </p>
+                <div className="h-[1px] flex-1 bg-border dark:bg-white/[0.07]" />
+              </div>
             </section>
 
 
 
 
             {/* ── Stats ── */}
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
               {stats.map((s, i) => (
                 <div
                   key={i}
-                  className={`
-                    rounded-[1rem] p-4 md:p-5 relative overflow-hidden border
-                    ${s.dark
-                      ? "bg-foreground text-background border-transparent"
-                      : "bg-card border-border"
-                    }
-                  `}
+                  className={`${CARD} group px-5 py-3 transition-colors hover:border-emerald-400/40`}
                 >
-                  <div className="mb-3">{s.icon}</div>
-                  <h3 className="text-2xl font-black tracking-tighter leading-none">
+                  <div className={`inline-flex w-fit rounded-lg p-2 ${GREEN_TILE}`}>
+                    <s.icon className={`w-4 h-4 ${ACCENT}`} />
+                  </div>
+                  <p className="text-lg font-extrabold tracking-tight mt-1 text-foreground">
                     {s.value}
-                    <span className={`text-xs ml-2 font-black ${s.dark ? "opacity-50" : "text-muted-foreground"}`}>
+                    <span className="text-xs font-medium text-muted-foreground ml-1.5">
                       {s.unit}
                     </span>
-                  </h3>
-                  <p className={`text-[9px] font-black uppercase tracking-[0.18em] mt-1 ${s.dark ? "opacity-55" : "text-muted-foreground"}`}>
-                    {s.label}
                   </p>
+                  <p className="text-xs font-medium text-muted-foreground">{s.label}</p>
                 </div>
               ))}
             </div>
@@ -393,20 +407,20 @@ const DailyStreakPage = () => {
 
 
             {/* ── Today Banner ── */}
-            <div className="relative bg-foreground text-background rounded-[1rem] p-5 md:p-6 overflow-hidden">
+            <div className={`${CARD} relative p-5 md:p-6 overflow-hidden`}>
               {/* decorative coin cluster */}
               <div className="absolute right-5 top-1/2 -translate-y-1/2 flex items-center gap-1 opacity-15 pointer-events-none">
-                <Coins className="w-16 h-16" />
+                <Coins className="w-16 h-16 text-emerald-400" />
               </div>
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <p className="text-[9px] font-black uppercase tracking-[0.2em] opacity-55 mb-1">Today</p>
-                  <h3 className="text-xl font-black  tracking-tighter">
+                  <p className={`text-[9px] font-black uppercase tracking-[0.2em] ${ACCENT} mb-1`}>Today</p>
+                  <h3 className="text-xl font-extrabold tracking-tight text-foreground">
                     {FULL_DAY_NAMES[today.getDay()]},{" "}
                     {today.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
                   </h3>
                   {userXP && (
-                    <p className="text-sm font-black mt-1 opacity-75">
+                    <p className="text-sm font-medium text-muted-foreground mt-1">
                       Current Streak: {userXP.currentStreak} days | Longest: {userXP.longestStreak} days
                     </p>
                   )}
@@ -417,10 +431,10 @@ const DailyStreakPage = () => {
                     claimDailyXP(dateString);
                   }}
                   disabled={claiming}
-                  className="w-full lg:w-auto flex justify-center cursor-pointer flex items-center gap-2.5 bg-background/25 transition-all rounded-xl px-5 py-3 border border-background/20 self-start sm:self-center disabled:opacity-50 disabled:cursor-not-allowed"
+                  className={`${PRIMARY_BTN} w-full sm:w-auto self-start sm:self-center`}
                 >
-                  <Coins className="w-4 h-4 text-yellow-300" />
-                  <span className="text-[10px] font-black uppercase tracking-widest">
+                  <Coins className="w-4 h-4" />
+                  <span className="uppercase tracking-widest">
                     {claiming ? "Claiming..." : "Claim Today +100 XP"}
                   </span>
                 </button>
@@ -430,11 +444,12 @@ const DailyStreakPage = () => {
 
 
             {/* ── Month Navigation ── */}
-            <div className="flex items-center justify-between mb-6">
+            <div className={`${CARD} flex items-center justify-between p-3`}>
               <button
                 onClick={() => setCurrentMonthOffset(Math.max(-1, currentMonthOffset - 1))}
                 disabled={currentMonthOffset <= -1}
-                className="p-2 rounded-lg border cursor-pointer border-border bg-card hover:bg-muted transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="p-2.5 rounded-full border border-border bg-card hover:border-emerald-400/40 transition-colors disabled:opacity-50 disabled:cursor-not-allowed dark:border-white/10"
+                aria-label="Previous month"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -442,14 +457,14 @@ const DailyStreakPage = () => {
               </button>
 
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-muted/30 border border-border flex items-center justify-center">
-                  <Calendar className="w-4 h-4 text-muted-foreground" />
+                <div className={`w-9 h-9 rounded-lg flex items-center justify-center ${GREEN_TILE}`}>
+                  <Calendar className={`w-4 h-4 ${ACCENT}`} />
                 </div>
                 <div>
-                  <p className="text-sm font-black uppercase  tracking-tight">
+                  <p className="text-sm font-extrabold tracking-tight text-foreground">
                     {currentMonthData.month} {currentMonthData.year}
                   </p>
-                  <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground mt-0.5">
+                  <p className="text-xs font-medium text-muted-foreground mt-0.5">
                     {completedCount}/{allDays.length} days completed
                     {isCurrentMonth && " • Current"}
                     {isPastMonth && " • Past"}
@@ -460,7 +475,8 @@ const DailyStreakPage = () => {
 
               <button
                 onClick={() => setCurrentMonthOffset(currentMonthOffset + 1)}
-                className="p-2 rounded-lg cursor-pointer border border-border bg-card hover:bg-muted transition-colors"
+                className="p-2.5 rounded-full border border-border bg-card hover:border-emerald-400/40 transition-colors dark:border-white/10"
+                aria-label="Next month"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -483,20 +499,20 @@ const DailyStreakPage = () => {
                       {/* Week Header */}
                       <div className="flex items-center justify-between mb-4 pb-3 border-b border-border/50">
                         <div className="flex items-center gap-2.5">
-                          <Trophy className={`w-4 h-4 ${hasToday ? "text-yellow-400" : "text-muted-foreground"}`} />
-                          <span className="text-[10px] font-black uppercase tracking-widest">{week.label}</span>
-                          <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                          <Trophy className={`w-4 h-4 ${hasToday ? "text-yellow-400" : ACCENT}`} />
+                          <span className="text-xs font-bold uppercase tracking-widest text-foreground">{week.label}</span>
+                          <span className="text-xs font-medium text-muted-foreground">
                             ({week.days[0].date}–{week.days[week.days.length - 1].date})
                           </span>
                           {hasToday && (
-                            <span className="text-[8px] font-black uppercase tracking-widest bg-yellow-400/20 text-yellow-400 px-2 py-0.5 rounded-full border border-yellow-400/30">
+                            <span className="text-[10px] font-bold uppercase tracking-widest bg-yellow-400/15 text-yellow-500 dark:text-yellow-300 px-2 py-0.5 rounded-full border border-yellow-400/30">
                               Current
                             </span>
                           )}
                         </div>
-                        <div className="flex items-center gap-1">
-                          <Coins className="w-5 h-5 text-yellow-400" />
-                          <span className="text-[9px] font-black text-muted-foreground uppercase tracking-widest">
+                        <div className="flex items-center gap-1.5">
+                          <Coins className={`w-4 h-4 ${ACCENT}`} />
+                          <span className="text-xs font-bold text-muted-foreground">
                             {weekCompleted * 100} XP
                           </span>
                         </div>
@@ -523,9 +539,9 @@ const DailyStreakPage = () => {
 
 
             {/* ── Legend ── */}
-            <div className="bg-card border border-border rounded-[1rem] p-4 md:p-5">
-              <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground mb-3 flex items-center gap-2">
-                <Star className="w-3 h-3 text-yellow-400" /> Legend
+            <div className={`${CARD} p-4 md:p-5`}>
+              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3 flex items-center gap-2">
+                <Star className={`w-3.5 h-3.5 ${ACCENT}`} /> Legend
               </p>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 {[
@@ -534,7 +550,7 @@ const DailyStreakPage = () => {
                   { status: "missed" as DayStatus, label: "Missed — Streak broken", color: "bg-red-950/30 border-red-500/30 text-red-400" },
                   { status: "upcoming" as DayStatus, label: "Upcoming — Not yet available", color: "bg-muted/10 border-border/40 text-muted-foreground" },
                 ].map((item) => (
-                  <div key={item.status} className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-[9px] font-black uppercase tracking-widest ${item.color}`}>
+                  <div key={item.status} className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-[10px] font-bold uppercase tracking-widest ${item.color}`}>
                     <DayIcon status={item.status} />
                     <span>{item.label}</span>
                   </div>

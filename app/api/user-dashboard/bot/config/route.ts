@@ -5,7 +5,7 @@ import { BOT_CONFIGS, getUserByAuth, logBotActivity, publicConfig } from '@/lib/
 
 export const dynamic = 'force-dynamic';
 
-const ALLOWED_STRATEGIES = ['SR_DEMO_STRATEGY_V1'];
+const ALLOWED_STRATEGIES = ['SR_DEMO_STRATEGY_V2'];
 
 function sanitizeConfig(body: unknown) {
   const b = (body ?? {}) as Record<string, unknown>;
@@ -19,7 +19,7 @@ function sanitizeConfig(body: unknown) {
       : {};
   const strategyVersion = ALLOWED_STRATEGIES.includes(b.strategyVersion as string)
     ? (b.strategyVersion as string)
-    : 'SR_DEMO_STRATEGY_V1';
+    : 'SR_DEMO_STRATEGY_V2';
 
   const cleanRisk: Record<string, number | null> = {};
   for (const key of ['maxOpenContracts', 'maxStake', 'durationSec', 'strategyLookbackTicks', 'takeProfit', 'stopLoss']) {

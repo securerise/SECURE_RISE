@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { ObjectId } from 'mongodb';
 import jwt from 'jsonwebtoken';
 import clientPromise from '@/lib/mongodb';
-import { XPRedemption } from '@/lib/models/XPRedemption';
+import { XPRedemption, XPType } from '@/lib/models/XPRedemption';
 import { sendXPRedemptionEmail } from '@/lib/email';
 
 const CONVERSION_RATE = 0.02; // 100 XP = $2
@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { xpType, xpAmount } = body;
 
-    if (!xpType || !['daily', 'achievement', 'prediction'].includes(xpType)) {
+    if (!xpType || !['daily', 'achievement', 'prediction', 'referral'].includes(xpType)) {
       return NextResponse.json(
         { success: false, message: 'Invalid XP type' },
         { status: 400 }
@@ -83,6 +83,23 @@ export async function POST(request: NextRequest) {
       const userAchievements = await db.collection('userachievements').findOne({ userId: userObjectId });
       currentXPBalance = userAchievements?.totalXP || 0;
       xpCollectionName = 'userachievements';
+    } else if (xpType === 'referral') {
+      // Referral XP is derived: sum of xpEarned on referral docs minus already redeemed
+      const referrals = await db.collection('referrals')
+        .find({ userId: userObjectId })
+        .toArray();
+      const totalReferralXP = referrals.reduce((sum, ref) => sum + (ref.xpEarned || ref.xp || 0), 0);
+
+      const redeemedReferrals = await db.collection('xpredemptions')
+        .find({
+          userId: userObjectId,
+          xpType: 'referral'
+        })
+        .toArray();
+      const redeemedReferralXP = redeemedReferrals.reduce((sum, red) => sum + (red.xpAmount || 0), 0);
+
+      currentXPBalance = totalReferralXP - redeemedReferralXP;
+      xpCollectionName = 'referrals'; // Special handling for referrals
     } else {
       // For prediction XP, calculate from won predictions minus already redeemed
       const wonPredictions = await db.collection('predictions')
@@ -124,8 +141,8 @@ export async function POST(request: NextRequest) {
     
     try {
       await session.withTransaction(async () => {
-        // Debit XP from the appropriate collection (skip for predictions)
-        if (xpType !== 'prediction') {
+        // Debit XP from the appropriate collection (skip for derived types)
+        if (xpType !== 'prediction' && xpType !== 'referral') {
           await db.collection(xpCollectionName).updateOne(
             { userId: userObjectId },
             { $inc: { totalXP: -xpAmount }, $set: { updatedAt: new Date() } }
@@ -141,7 +158,7 @@ export async function POST(request: NextRequest) {
         // Create redemption history record
         const redemptionRecord: Omit<XPRedemption, '_id'> = {
           userId: userObjectId,
-          xpType: xpType as 'daily' | 'achievement' | 'prediction',
+          xpType: xpType as XPType,
           xpAmount,
           usdtAmount,
           conversionRate: CONVERSION_RATE,
@@ -157,7 +174,7 @@ export async function POST(request: NextRequest) {
       // Send email notification
       try {
         await sendXPRedemptionEmail(user.email, user.username, {
-          xpType: xpType as 'daily' | 'achievement' | 'prediction',
+          xpType: xpType as XPType,
           xpAmount,
           usdtAmount,
           transactionId,

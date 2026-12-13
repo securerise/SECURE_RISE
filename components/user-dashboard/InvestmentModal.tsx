@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { X, DollarSign, TrendingUp, Calendar, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 
@@ -28,6 +28,13 @@ export default function InvestmentModal({
   const [amount, setAmount] = useState<string | number>(plan.min);
   const [isProcessing, setIsProcessing] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
+
+  // Reset state whenever a different plan is opened
+  useEffect(() => {
+    setAmount(plan.min);
+    setShowSuccess(false);
+    setIsProcessing(false);
+  }, [plan.id, isOpen]);
 
   if (!isOpen) return null;
 

@@ -17,6 +17,26 @@ import {
   ChevronUp,
 } from "lucide-react";
 
+// ─── DESIGN TOKENS ────────────────────────────────────────────────────────────
+const CARD =
+  "bg-card border border-border rounded-3xl " +
+  "dark:bg-[#070908] dark:border-white/[0.07] dark:border-t-emerald-400/25 " +
+  "dark:bg-[linear-gradient(180deg,rgba(16,185,129,0.11)_0%,rgba(16,185,129,0.03)_30%,rgba(0,0,0,0)_60%)]";
+
+const TILE =
+  "bg-muted/50 dark:bg-white/[0.03] border border-border dark:border-white/[0.06] rounded-2xl";
+
+const ACCENT = "text-emerald-600 dark:text-emerald-300";
+
+const GREEN_TILE =
+  "bg-emerald-900/10 dark:bg-[#0d3b2e] border border-emerald-500/20 dark:border-emerald-400/20";
+
+const PILL_WRAP =
+  "inline-flex items-center gap-1 rounded-full bg-muted/40 p-1 border border-border/60 dark:border-white/[0.07]";
+
+const PILL_BTN =
+  "px-3.5 py-1.5 rounded-full text-[11px] font-bold transition-all cursor-pointer";
+
 
 // ─── Types ─────────────────────────────────────────────────────────────────────
 
@@ -68,7 +88,7 @@ const NotificationIcon = ({ type }: { type: NotificationType }) => {
 
   const { icon, bg, border } = map[type];
   return (
-    <div className={`w-10 h-10 rounded-xl flex items-center justify-center border ${bg} ${border} ${colorMap[type]} flex-shrink-0`}>
+    <div className={`w-10 h-10 rounded-lg flex items-center justify-center border ${bg} ${border} ${colorMap[type]} flex-shrink-0`}>
       {icon}
     </div>
   );
@@ -101,15 +121,15 @@ const NotificationCard = ({
 
   return (
     <div
-      className={`group relative flex flex-col gap-3 rounded-2xl border p-4 transition-all duration-200 hover:shadow-md hover:border-foreground/20 ${
+      className={`group relative flex flex-col gap-3 rounded-2xl border p-4 transition-all duration-200 hover:border-emerald-400/40 ${
         !notification.isRead
-          ? "bg-card border-border/80"
+          ? `${TILE} border-emerald-500/20 dark:border-emerald-400/20`
           : "bg-muted/20 border-border/40"
       }`}
     >
       {/* Unread dot */}
       {!notification.isRead && (
-        <span className="absolute top-4 right-4 w-2 h-2 rounded-full bg-primary" />
+        <span className="absolute top-4 right-4 w-2 h-2 rounded-full bg-emerald-500" />
       )}
 
       {/* Top row: icon + title */}
@@ -117,7 +137,7 @@ const NotificationCard = ({
         <NotificationIcon type={notification.type} />
         <div className="flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2 mb-0.5">
-            <span className={`text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full ${typeBadgeColors[notification.type]}`}>
+            <span className={`text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full ${typeBadgeColors[notification.type]}`}>
               {notification.type.replace("_", " ")}
             </span>
           </div>
@@ -140,7 +160,7 @@ const NotificationCard = ({
                 onMarkRead(notification.id);
               }
             }}
-            className="mt-1.5 flex items-center cursor-pointer gap-1 text-[10px] font-black uppercase tracking-widest text-primary hover:opacity-70 transition-opacity"
+            className="mt-1.5 flex items-center cursor-pointer gap-1 text-[10px] font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 hover:opacity-70 transition-opacity"
           >
             {expanded ? (
               <><ChevronUp className="w-3 h-3" /> Show less</>
@@ -155,20 +175,20 @@ const NotificationCard = ({
       <div className="flex items-center justify-between pt-1 border-t border-border/40">
         <div className="flex items-center gap-1.5 text-muted-foreground">
           <Clock className="w-3 h-3" />
-          <span className="text-[9px] font-black uppercase tracking-widest">{notification.time}</span>
+          <span className="text-[9px] font-bold uppercase tracking-widest">{notification.time}</span>
         </div>
         <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
           {!notification.isRead && (
             <button
               onClick={() => onMarkRead(notification.id)}
-              className="text-[9px] font-black uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
+              className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
             >
               <CheckCircle2 className="w-3 h-3" /> Mark read
             </button>
           )}
           <button
             onClick={() => onDelete(notification.id)}
-            className="text-[9px] font-black uppercase tracking-widest text-muted-foreground hover:text-red-500 transition-colors flex items-center gap-1"
+            className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground hover:text-red-500 transition-colors flex items-center gap-1"
           >
             <Trash2 className="w-3 h-3" />
           </button>
@@ -179,9 +199,9 @@ const NotificationCard = ({
 };
 
 const SkeletonCard = () => (
-  <div className="rounded-2xl border border-border bg-card p-4 animate-pulse space-y-3">
+  <div className={`${TILE} p-4 animate-pulse space-y-3`}>
     <div className="flex items-center gap-3">
-      <div className="w-10 h-10 rounded-xl bg-muted flex-shrink-0" />
+      <div className="w-10 h-10 rounded-lg bg-muted flex-shrink-0" />
       <div className="space-y-2 flex-1">
         <div className="h-3 bg-muted rounded w-1/4" />
         <div className="h-4 bg-muted rounded w-1/2" />
@@ -341,7 +361,7 @@ const NotificationsPage = () => {
               id: `redemption-${r._id}`,
               type: "redeem_xp",
               title: "XP Redeemed",
-              message: `You redeemed ${r.xpAmount.toLocaleString()} ${r.xpType === "daily" ? "Daily Streak" : "Achievement"} XP for $${r.usdtAmount.toFixed(2)} USDT, credited to your account.`,
+              message: `You redeemed ${r.xpAmount.toLocaleString()} ${({ daily: "Daily Streak", achievement: "Achievement", prediction: "Prediction", referral: "Referral" } as Record<string, string>)[r.xpType] ?? r.xpType} XP for $${r.usdtAmount.toFixed(2)} USDT, credited to your account.`,
               time: formatTimeAgo(new Date(r.createdAt)),
               isRead: false,
               rawData: r,
@@ -433,42 +453,41 @@ const NotificationsPage = () => {
           <div className="max-w-7xl mx-auto space-y-6">
 
             {/* ── Page Header ── */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <h1 className="text-2xl md:text-3xl font-black uppercase tracking-tighter leading-none">
-                  Alert Center
-                </h1>
-                <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mt-1">
-                  Live updates from your financial network
-                </p>
-              </div>
+            <div>
+              <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight leading-none">
+                Notifications
+              </h1>
+              <p className="text-xs text-muted-foreground mt-1">
+                Live updates from your financial network
+              </p>
+              <div className="h-[1px] bg-border dark:bg-white/[0.07] mt-4" />
+            </div>
 
-              <div className="flex items-center gap-2">
+            <div className="flex items-center justify-end gap-2">
                 <button
                   onClick={markAllRead}
-                  className="flex items-center gap-2 bg-muted/60 hover:bg-muted text-foreground px-4 py-3 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all"
+                  className="flex items-center gap-2 border border-border bg-card hover:border-emerald-400/40 text-foreground px-4 py-2 rounded-full text-[11px] font-bold transition-all"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" /> Mark All Read
                 </button>
                 <button
                   onClick={deleteAll}
-                  className="bg-muted/60 hover:bg-red-500/10 hover:text-red-500 text-muted-foreground p-3 rounded-lg transition-all"
+                  className="bg-muted/60 hover:bg-red-500/10 hover:text-red-500 text-muted-foreground p-2.5 rounded-full transition-all"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
-              </div>
             </div>
 
             {/* ── Summary Strip ── */}
             {!loading && notifications.length > 0 && (
               <div className="flex flex-wrap gap-2">
-                <div className="flex items-center gap-2 bg-primary/10 border border-primary/20 text-primary rounded-xl px-3 py-1.5">
+                <div className={`flex items-center gap-2 ${GREEN_TILE} text-emerald-700 dark:text-emerald-300 rounded-full px-3 py-1.5`}>
                   <Bell className="w-3 h-3" />
-                  <span className="text-[9px] font-black uppercase tracking-widest">{unreadCount} Unread</span>
+                  <span className="text-[10px] font-bold">{unreadCount} Unread</span>
                 </div>
                 {Object.entries(typeCounts).map(([type, count]) => (
-                  <div key={type} className="bg-muted/60 border border-border rounded-xl px-3 py-1.5">
-                    <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">
+                  <div key={type} className={`${TILE} rounded-full px-3 py-1.5`}>
+                    <span className="text-[10px] font-medium text-muted-foreground">
                       {TYPE_LABELS[type as NotificationType] || type}: {count}
                     </span>
                   </div>
@@ -477,20 +496,19 @@ const NotificationsPage = () => {
             )}
 
             {/* ── Tabs ── */}
-            <div className="flex items-center border-b border-border">
+            <div className={PILL_WRAP}>
               {(["all", "unread"] as const).map(tab => (
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
-                  className={`relative px-6 py-3 text-[10px] font-black uppercase tracking-widest transition-colors ${
-                    activeTab === tab ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                  className={`${PILL_BTN} ${
+                    activeTab === tab
+                      ? "bg-[#0d3b2e] dark:bg-[#0d3b2e] text-emerald-100 border border-emerald-400/30"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  {tab === "all" ? "All Activity" : (
-                    <>Unread <span className="ml-1.5 bg-primary text-background px-1.5 py-0.5 rounded text-[8px]">{unreadCount}</span></>
-                  )}
-                  {activeTab === tab && (
-                    <div className="absolute bottom-0 left-0 w-full h-[2px] bg-foreground rounded-t-full" />
+                  {tab === "all" ? "All" : (
+                    <>Unread <span className="ml-1.5 bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 px-1.5 py-0.5 rounded-full text-[9px] font-bold">{unreadCount}</span></>
                   )}
                 </button>
               ))}
@@ -503,9 +521,11 @@ const NotificationsPage = () => {
                 {[...Array(10)].map((_, i) => <SkeletonCard key={i} />)}
               </div>
             ) : filtered.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-24 gap-4 border-2 border-dashed border-border rounded-3xl opacity-30">
-                <Bell className="w-14 h-14" />
-                <p className="text-[10px] font-black uppercase tracking-[0.4em]">
+              <div className="flex flex-col items-center justify-center py-24 gap-4 rounded-3xl border border-dashed border-border">
+                <div className={`w-14 h-14 rounded-2xl ${GREEN_TILE} flex items-center justify-center`}>
+                  <Bell className={`w-6 h-6 ${ACCENT}`} />
+                </div>
+                <p className="text-xs font-bold text-muted-foreground">
                   {activeTab === "unread" ? "No unread notifications" : "Nothing here yet"}
                 </p>
               </div>
@@ -542,7 +562,7 @@ const NotificationsPage = () => {
             {!loading && filtered.length > 0 && (
               <div className="flex items-center gap-3 pt-4">
                 <div className="flex-1 h-px bg-border" />
-                <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">
+                <p className="text-[10px] font-medium text-muted-foreground">
                   End of history
                 </p>
                 <div className="flex-1 h-px bg-border" />

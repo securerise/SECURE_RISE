@@ -62,7 +62,7 @@ export default function TermsAndConditions() {
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage:
-              "url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop')",
+              "url('/BANNER_IMG/banner5.jfif')",
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/65 to-black/90" />
@@ -85,7 +85,7 @@ export default function TermsAndConditions() {
             transition={{ duration: 0.45 }}
             className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/6 backdrop-blur-sm px-4 py-1.5 mb-6"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 animate-pulse" />
             <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/70">
               Legal Framework
             </span>
@@ -95,10 +95,10 @@ export default function TermsAndConditions() {
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="text-4xl md:text-6xl font-black uppercase  tracking-tighter mb-5 text-white leading-none"
+            className="text-2xl md:text-4xl font-black uppercase  tracking-tighter mb-5 text-white leading-none"
           >
             Terms of{" "}
-            <span className="text-primary">Service</span>
+            <span className="text-emerald-600 dark:text-emerald-400">Service</span>
           </motion.h1>
 
           <motion.p
@@ -124,9 +124,9 @@ export default function TermsAndConditions() {
                 aria-label={s.title}
                 className={`h-[3px] rounded-full transition-all duration-300 ${
                   s.id === activeSection
-                    ? "bg-primary w-8"
+                    ? "bg-emerald-600 w-8"
                     : i < activeIndex
-                    ? "bg-primary/40 w-4"
+                    ? "bg-emerald-500/40 w-4"
                     : "bg-white/20 w-4"
                 }`}
               />
@@ -154,7 +154,7 @@ export default function TermsAndConditions() {
         {/* ── Sidebar (desktop) ── */}
         <aside className="hidden lg:block w-72 shrink-0">
           <div className="sticky top-32 space-y-1.5">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary mb-5 px-1">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-5 px-1">
               Legal Framework
             </p>
 
@@ -167,7 +167,7 @@ export default function TermsAndConditions() {
                   onClick={() => scrollTo(item.id)}
                   className={`group w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium transition-all duration-200 ${
                     isActive
-                      ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
+                      ? "bg-emerald-600 text-white shadow-lg shadow-emerald-500/20"
                       : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                   }`}
                 >
@@ -175,7 +175,7 @@ export default function TermsAndConditions() {
                     className={`flex items-center justify-center w-6 h-6 rounded-md text-xs font-mono shrink-0 transition-colors ${
                       isActive
                         ? "bg-white/15 text-white"
-                        : "bg-secondary text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary"
+                        : "bg-secondary text-muted-foreground group-hover:bg-emerald-500/10 group-hover:text-emerald-600 dark:group-hover:text-emerald-400"
                     }`}
                   >
                     {String(i + 1).padStart(2, "0")}
@@ -199,7 +199,7 @@ export default function TermsAndConditions() {
               </div>
               <div className="h-[3px] bg-secondary rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-primary rounded-full transition-all duration-500"
+                  className="h-full bg-emerald-600 rounded-full transition-all duration-500"
                   style={{ width: `${((activeIndex + 1) / sections.length) * 100}%` }}
                 />
               </div>
@@ -218,7 +218,7 @@ export default function TermsAndConditions() {
                   onClick={() => scrollTo(s.id)}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all shrink-0 ${
                     activeSection === s.id
-                      ? "bg-primary text-primary-foreground"
+                      ? "bg-emerald-600 text-white"
                       : "bg-secondary text-muted-foreground"
                   }`}
                 >
@@ -291,7 +291,10 @@ export default function TermsAndConditions() {
             <Clause number="3.4">
               All investment cycles have specific maturity periods. Returns are calculated based on the selected investment tier's parameters and the actual performance of our trading algorithms. While we strive to optimize returns, actual performance may vary based on market conditions, volatility, and other factors beyond our control.
             </Clause>
-            <blockquote className="border-l-4 border-primary bg-primary/5 px-6 py-5 rounded-r-2xl text-foreground/80 leading-relaxed text-sm">
+            <Clause number="3.5">
+              In addition to investment plans, the Platform offers optional broker account integration and the SR Trading Bot, an automated trading system. Users may link and fund their own broker accounts to trade synthetic volatility instruments (currently Volatility 100, with additional instruments being added). The SR Trading Bot executes trades on the user's funded broker account according to the risk parameters the user configures, including stop-loss, take-profit, daily loss limits, and maximum positions. Users may pause or stop the bot at any time. Trading through broker accounts and the SR Trading Bot involves market risk, including the risk of loss, and is subject to the same risk disclosures in this Agreement.
+            </Clause>
+            <blockquote className="border-l-4 border-emerald-500 bg-emerald-500/5 px-6 py-5 rounded-r-2xl text-foreground/80 leading-relaxed text-sm">
               &ldquo;The Platform tops user income daily based on trading performance. These accruals are reflected in your dashboard in real-time but are subject to the specific maturity periods of your selected investment tier. Past performance does not guarantee future results.&rdquo;
             </blockquote>
           </TermsCard>
@@ -311,16 +314,16 @@ export default function TermsAndConditions() {
               Bonus abuse, including but not limited to creating multiple accounts to claim bonuses, exploiting promotional offers, or engaging in any form of bonus manipulation, is strictly prohibited. Detected bonus abuse will result in immediate forfeiture of all bonuses, suspension of associated accounts, and potential legal action.
             </Clause>
             {/* Bonus highlight */}
-            <div className="relative overflow-hidden rounded-2xl border border-primary/25 bg-gradient-to-br from-primary/8 via-primary/4 to-transparent p-6">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl pointer-events-none" />
+            <div className="relative overflow-hidden rounded-2xl border border-emerald-500/25 bg-gradient-to-br from-emerald-500/8 via-emerald-500/4 to-transparent p-6">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl pointer-events-none" />
               <div className="flex flex-col lg:flex-row items-start gap-4">
-                <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-primary/15 shrink-0">
-                  <Coins className="w-5 h-5 text-primary" />
+                <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-500/15 shrink-0">
+                  <Coins className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                 </div>
                 <div>
                   <div className="flex items-baseline gap-1.5 mb-1">
-                    <span className="text-3xl font-black text-primary tracking-tight">$20</span>
-                    <span className="text-xs font-semibold uppercase tracking-widest text-primary/70">Welcome Credit</span>
+                    <span className="text-3xl font-black text-emerald-600 dark:text-emerald-400 tracking-tight">$20</span>
+                    <span className="text-xs font-semibold uppercase tracking-widest text-emerald-600/70 dark:text-emerald-400/70">Welcome Credit</span>
                   </div>
                   <p className="text-muted-foreground text-sm leading-relaxed">
                     The bonus credit becomes eligible for withdrawal only when bundled with the payout of your first successful principal investment cycle. Users may not withdraw the bonus independently without a prior active investment.
@@ -355,8 +358,8 @@ export default function TermsAndConditions() {
                   key={item.number}
                   className="group flex items-start gap-4 p-4 bg-secondary/40 hover:bg-secondary/70 rounded-xl border border-border/40 hover:border-border transition-all duration-200"
                 >
-                  <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary/10 shrink-0 mt-0.5">
-                    <Landmark className="w-3.5 h-3.5 text-primary" />
+                  <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-500/10 shrink-0 mt-0.5">
+                    <Landmark className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                   </div>
                   <div>
                     <div className="text-xs font-bold uppercase tracking-wider text-foreground/70 mb-0.5">{item.label}</div>
@@ -414,7 +417,7 @@ export default function TermsAndConditions() {
               If any provision of these terms is found to be invalid, illegal, or unenforceable, the remaining provisions shall continue in full force and effect. The invalid provision shall be modified to the minimum extent necessary to make it valid and enforceable while preserving its original intent to the greatest extent possible.
             </Clause>
             <div className="flex items-center gap-3 p-4 rounded-xl bg-secondary/40 border border-border/50">
-              <Gavel className="w-5 h-5 text-primary shrink-0" />
+              <Gavel className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
               <p className="text-xs text-muted-foreground leading-relaxed">
                 By using Secure Rise, you irrevocably consent to dispute resolution through binding international arbitration and waive any right to a jury trial or class action participation.
               </p>
@@ -422,18 +425,15 @@ export default function TermsAndConditions() {
           </TermsCard>
 
           {/* ── CTA footer card ── */}
-          <div className="p-8 md:p-10 bg-primary/5 border border-primary/20 rounded-[1.5rem] text-center">
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 mb-5">
-              <Scale className="w-5 h-5 text-primary" />
-            </div>
+          <div className="p-8 md:p-10 bg-emerald-500/5 border border-emerald-500/20 rounded-[1.5rem] text-center">
             <h4 className="font-black text-2xl  uppercase tracking-tighter mb-2">
               Secure Your Future
             </h4>
             <p className="text-muted-foreground mb-8 max-w-sm mx-auto text-sm">
               By clicking &ldquo;Accept&rdquo; or using the platform, you agree to the terms above.
             </p>
-            <button className="bg-primary cursor-pointer text-primary-foreground px-5 py-3 rounded-xl font-black uppercase  tracking-tighter hover:scale-105 transition-all shadow-lg shadow-primary/20">
-              I Agree to Terms
+            <button className="bg-emerald-600 text-sm cursor-pointer text-white px-5 py-3 rounded-full font-black uppercase  tracking-tighter hover:scale-105 transition-all shadow-lg shadow-emerald-500/20">
+              Agree to Our Terms & Conditions
             </button>
           </div>
 
@@ -481,12 +481,12 @@ function TermsCard({
     >
       {/* Card header */}
       <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
-        <span className="text-[10px] font-mono font-bold text-primary/60 tracking-widest leading-none">
+        <span className="text-[10px] font-mono font-bold text-emerald-600/60 dark:text-emerald-400/60 tracking-widest leading-none">
           {number}
         </span>
         <div className="w-px h-4 bg-border" />
-        <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary/10">
-          <Icon className="w-4 h-4 text-primary" />
+        <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10">
+          <Icon className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
         </div>
         <h3 className="text-base font-bold tracking-tight text-foreground">{title}</h3>
       </div>
@@ -501,7 +501,7 @@ function TermsCard({
 function Clause({ number, children }: { number: string; children: React.ReactNode }) {
   return (
     <div className="flex gap-4">
-      <span className="text-[11px] font-bold text-primary/60 uppercase tracking-widest mt-1 shrink-0 w-6">
+      <span className="text-[11px] font-bold text-emerald-600/60 dark:text-emerald-400/60 uppercase tracking-widest mt-1 shrink-0 w-6">
         {number}
       </span>
       <p className="text-muted-foreground leading-relaxed text-sm">{children}</p>

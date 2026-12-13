@@ -52,8 +52,8 @@ const steps: Step[] = [
     pill: "Step 03 · Funding",
     figure: "24/7",
     unit: "Gateways",
-    title: "Add Capital",
-    desc: "Deposit funds via crypto or approved channels and choose the capital you want to allocate.",
+    title: "Add Capital or Fund Broker",
+    desc: "Deposit funds for an investment plan, or link and fund your own broker account for the SR Bot to trade.",
     icon: <PlusCircle className="h-3.5 w-3.5 text-emerald-400" />,
   },
   {
@@ -61,8 +61,8 @@ const steps: Step[] = [
     pill: "Step 04 · Execution",
     figure: "AI + Pro",
     unit: "Desk",
-    title: "Professional Trading",
-    desc: "Expert traders and AI algorithms execute trades across markets to pursue consistent returns.",
+    title: "Bot Trades Your Account",
+    desc: "The SR Trading Bot executes trades on your funded broker account — currently on Volatility 100.",
     icon: <TrendingUp className="h-3.5 w-3.5 text-emerald-400" />,
   },
   {
@@ -70,8 +70,8 @@ const steps: Step[] = [
     pill: "Step 05 · Payout Cycle",
     figure: "24",
     unit: "hours",
-    title: "Daily Accumulation",
-    desc: "Profits are calculated and credited to your account every 24 hours automatically.",
+    title: "Daily Returns",
+    desc: "Plan ROI is credited every 24 hours, and bot trading activity is tracked live in your dashboard.",
     icon: <Zap className="h-3.5 w-3.5 text-emerald-400" />,
   },
   {
@@ -112,13 +112,13 @@ export default function WhyPlatformSection() {
       {/* Header */}
       <div className="mb-5">
 
-        <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter mb-1 text-foreground">
+        <h2 className="text-2xl md:text-2xl font-black uppercase tracking-tighter mb-1 text-foreground">
           How It Works
         </h2>
 
         <p className="text-muted-foreground max-w-xl text-base md:text-lg font-light leading-relaxed">
-          An 8-step journey — from sign-up and your $20 bonus to 24-hour
-          cycles, capital protection, and flexible withdrawals.
+          An 8-step journey — from sign-up and your $20 bonus to funding your
+          broker account, automated bot trading, daily payouts, and withdrawals.
         </p>
       </div>
 

@@ -10,7 +10,7 @@ export default function PromoSection() {
         
         {/* Background Image - Positioned at right end corner */}
         <img 
-          src="https://i.postimg.cc/Y0Jy39TC/install-pwa.png" 
+          src="/bonus.png" 
           alt="" 
           className="absolute bottom-0 right-0 w-[200px] md:w-[280px] h-auto object-contain opacity-60 md:opacity-100 pointer-events-none translate-x-10 translate-y-10 lg:translate-x-0 lg:translate-y-5"
         />
@@ -20,13 +20,12 @@ export default function PromoSection() {
 
         <div className="relative z-10 max-w-2xl">
           
-          <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter leading-none mb-4 text-primary-foreground">
+          <h2 className="text-2xl md:text-2xl font-black uppercase tracking-tighter leading-none mb-4 text-primary-foreground">
             Claim $20 Bonus
           </h2>
           
-          <p className="text-primary-foreground/90 text-sm md:text-base max-w-md mb-8 leading-relaxed">
-            Register today and receive an instant $20 credit. 
-            Bonus becomes withdrawable alongside your first investment payout.
+          <p className="text-primary-foreground/90 text-sm md:text-base max-w-md mb-5 leading-relaxed">
+            Register today and receive an instant $20 credit. Bonus becomes withdrawable alongside your first payout — or fund your broker account and let the SR Trading Bot trade it for you.
           </p>
 
           <Link href="/auth-page/register">

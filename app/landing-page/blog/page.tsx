@@ -26,6 +26,7 @@ import {
   BarChart2,
   Link as LinkIcon,
   Star,
+  Bot,
 } from "lucide-react";
 import GiveAway from "@/components/landing-page/GiveAway";
 import Header from "@/components/landing-page/Header";
@@ -79,7 +80,7 @@ export default function BlogPage() {
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: "url('https://i.postimg.cc/gkW8VrZk/Banner-1.jpg')",
+            backgroundImage: "url('/BANNER_IMG/banner6.jfif')",
           }}
         />
         {/* Dark gradient overlay */}
@@ -103,7 +104,7 @@ export default function BlogPage() {
             transition={{ duration: 0.45 }}
             className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/6 backdrop-blur-sm px-4 py-1.5 mb-6"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 animate-pulse" />
             <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/70">
               Blog & Resources
             </span>
@@ -113,7 +114,7 @@ export default function BlogPage() {
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="text-4xl md:text-6xl font-black uppercase  tracking-tighter mb-5 text-white leading-none"
+            className="text-2xl md:text-4xl font-black uppercase  tracking-tighter mb-5 text-white leading-none"
           >
             Our Blog 
           </motion.h1>
@@ -141,9 +142,9 @@ export default function BlogPage() {
                 aria-label={s.title}
                 className={`h-[3px] rounded-full transition-all duration-300 ${
                   s.id === activeSection
-                    ? "bg-primary w-8"
+                    ? "bg-emerald-600 w-8"
                     : i < activeIndex
-                    ? "bg-primary/40 w-4"
+                    ? "bg-emerald-500/40 w-4"
                     : "bg-white/20 w-4"
                 }`}
               />
@@ -172,7 +173,7 @@ export default function BlogPage() {
         <aside className="hidden lg:block w-72 shrink-0">
           <div className="sticky top-32 space-y-1.5">
             {/* Header label */}
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary mb-5 px-1">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-5 px-1">
               Sections
             </p>
 
@@ -185,7 +186,7 @@ export default function BlogPage() {
                   onClick={() => scrollTo(item.id)}
                   className={`group w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium transition-all duration-200 ${
                     isActive
-                      ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
+                      ? "bg-emerald-600 text-white shadow-lg shadow-emerald-500/20"
                       : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                   }`}
                 >
@@ -193,7 +194,7 @@ export default function BlogPage() {
                     className={`flex items-center justify-center w-6 h-6 rounded-md text-xs font-mono shrink-0 transition-colors ${
                       isActive
                         ? "bg-white/15 text-white"
-                        : "bg-secondary text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary"
+                        : "bg-secondary text-muted-foreground group-hover:bg-emerald-500/10 group-hover:text-emerald-600 dark:group-hover:text-emerald-400"
                     }`}
                   >
                     {String(i + 1).padStart(2, "0")}
@@ -217,7 +218,7 @@ export default function BlogPage() {
               </div>
               <div className="h-[3px] bg-secondary rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-primary rounded-full transition-all duration-500"
+                  className="h-full bg-emerald-600 rounded-full transition-all duration-500"
                   style={{ width: `${((activeIndex + 1) / sections.length) * 100}%` }}
                 />
               </div>
@@ -236,7 +237,7 @@ export default function BlogPage() {
                   onClick={() => scrollTo(s.id)}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all shrink-0 ${
                     activeSection === s.id
-                      ? "bg-primary text-primary-foreground"
+                      ? "bg-emerald-600 text-white"
                       : "bg-secondary text-muted-foreground"
                   }`}
                 >
@@ -253,19 +254,19 @@ export default function BlogPage() {
           {/* NLOG Section */}
           <motion.div
             id="nlog"
-            className="scroll-mt-32 bg-gradient-to-br from-primary/10 via-card to-card border border-border rounded-3xl overflow-hidden"
+            className="scroll-mt-32 bg-gradient-to-br from-emerald-500/10 via-card to-card border border-border rounded-3xl overflow-hidden"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.4 }}
           >
             <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
-              <span className="text-[10px] font-mono font-bold text-primary/60 tracking-widest leading-none">
+              <span className="text-[10px] font-mono font-bold text-emerald-600/60 dark:text-emerald-400/60 tracking-widest leading-none">
                 01
               </span>
               <div className="w-px h-4 bg-border" />
-              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary/10">
-                <BookOpen className="w-4 h-4 text-primary" />
+              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10">
+                <BookOpen className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               </div>
               <h3 className="text-base font-bold tracking-tight text-foreground">NLOG - Next Level of Growth</h3>
             </div>
@@ -365,6 +366,24 @@ export default function BlogPage() {
                   <li><strong>Crypto Exchanges:</strong> Direct integration with major cryptocurrency exchanges</li>
                 </ul>
               </div>
+
+              <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
+                <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                  <Bot className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  Broker Accounts & SR Trading Bot
+                </h3>
+                <p className="text-xs text-muted-foreground">
+                  Alongside managed investment plans, Secure Rise now offers self-directed automated trading:
+                </p>
+                <ul className="text-xs text-muted-foreground space-y-2 list-disc list-inside">
+                  <li><strong>Fund Your Broker Account:</strong> Link and fund your own broker account from the dashboard — your capital stays under your control</li>
+                  <li><strong>SR Trading Bot:</strong> An automated bot that trades your funded account around the clock — currently on Volatility 100, with more instruments being added</li>
+                  <li><strong>You Set the Limits:</strong> Stop Loss, Take Profit, daily loss limits and max positions are yours to configure; pause or stop the bot anytime</li>
+                  <li><strong>Free Demo Forever:</strong> Test the bot on a demo account with virtual funds before using real money</li>
+                  <li><strong>Bot Bonus:</strong> Investments of $500+ include 30–180 days of free SR Bot access</li>
+                  <li><strong>Still Prefer Passive?</strong> Investment plans pay daily ROI every 24 hours for 14 days — no broker account needed</li>
+                </ul>
+              </div>
             </div>
           </motion.div>
 
@@ -378,12 +397,12 @@ export default function BlogPage() {
             transition={{ duration: 0.4 }}
           >
             <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
-              <span className="text-[10px] font-mono font-bold text-primary/60 tracking-widest leading-none">
+              <span className="text-[10px] font-mono font-bold text-emerald-600/60 dark:text-emerald-400/60 tracking-widest leading-none">
                 02
               </span>
               <div className="w-px h-4 bg-border" />
-              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary/10">
-                <Briefcase className="w-4 h-4 text-primary" />
+              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10">
+                <Briefcase className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               </div>
               <h3 className="text-base font-bold tracking-tight text-foreground">Careers at Secure Rise</h3>
             </div>
@@ -413,11 +432,11 @@ export default function BlogPage() {
                   Open Positions
                 </h3>
                 <div className="space-y-3">
-                  <div className="bg-background/50 p-3 rounded-lg border-l-2 border-primary">
-                    <p className="text-[10px] font-black uppercase text-primary mb-1">Senior Trading Analyst</p>
+                  <div className="bg-background/50 p-3 rounded-lg border-l-2 border-emerald-500">
+                    <p className="text-[10px] font-black uppercase text-emerald-600 dark:text-emerald-400 mb-1">Senior Trading Analyst</p>
                     <p className="text-[9px] text-muted-foreground mb-2">Lead market analysis and develop trading strategies using AI-powered tools.</p>
                     <div className="flex flex-wrap gap-1">
-                      <span className="text-[8px] bg-primary/10 text-primary px-2 py-0.5 rounded-full">Remote</span>
+                      <span className="text-[8px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-full">Remote</span>
                       <span className="text-[8px] bg-secondary text-muted-foreground px-2 py-0.5 rounded-full">Full-time</span>
                       <span className="text-[8px] bg-secondary text-muted-foreground px-2 py-0.5 rounded-full">$80k-$120k</span>
                     </div>
@@ -426,7 +445,7 @@ export default function BlogPage() {
                     <p className="text-[10px] font-black uppercase text-blue-400 mb-1">AI/ML Engineer</p>
                     <p className="text-[9px] text-muted-foreground mb-2">Build and optimize machine learning models for trading predictions.</p>
                     <div className="flex flex-wrap gap-1">
-                      <span className="text-[8px] bg-primary/10 text-primary px-2 py-0.5 rounded-full">Remote</span>
+                      <span className="text-[8px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-full">Remote</span>
                       <span className="text-[8px] bg-secondary text-muted-foreground px-2 py-0.5 rounded-full">Full-time</span>
                       <span className="text-[8px] bg-secondary text-muted-foreground px-2 py-0.5 rounded-full">$100k-$150k</span>
                     </div>
@@ -435,7 +454,7 @@ export default function BlogPage() {
                     <p className="text-[10px] font-black uppercase text-purple-400 mb-1">Full Stack Developer</p>
                     <p className="text-[9px] text-muted-foreground mb-2">Develop and maintain our web platform using Next.js and modern technologies.</p>
                     <div className="flex flex-wrap gap-1">
-                      <span className="text-[8px] bg-primary/10 text-primary px-2 py-0.5 rounded-full">Remote</span>
+                      <span className="text-[8px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-full">Remote</span>
                       <span className="text-[8px] bg-secondary text-muted-foreground px-2 py-0.5 rounded-full">Full-time</span>
                       <span className="text-[8px] bg-secondary text-muted-foreground px-2 py-0.5 rounded-full">$70k-$100k</span>
                     </div>
@@ -444,7 +463,7 @@ export default function BlogPage() {
                     <p className="text-[10px] font-black uppercase text-orange-400 mb-1">Customer Success Manager</p>
                     <p className="text-[9px] text-muted-foreground mb-2">Provide exceptional support and guidance to our investor community.</p>
                     <div className="flex flex-wrap gap-1">
-                      <span className="text-[8px] bg-primary/10 text-primary px-2 py-0.5 rounded-full">Remote</span>
+                      <span className="text-[8px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-full">Remote</span>
                       <span className="text-[8px] bg-secondary text-muted-foreground px-2 py-0.5 rounded-full">Full-time</span>
                       <span className="text-[8px] bg-secondary text-muted-foreground px-2 py-0.5 rounded-full">$50k-$70k</span>
                     </div>
@@ -453,7 +472,7 @@ export default function BlogPage() {
                     <p className="text-[10px] font-black uppercase text-pink-400 mb-1">Marketing Specialist</p>
                     <p className="text-[9px] text-muted-foreground mb-2">Drive growth through digital marketing, content creation, and community engagement.</p>
                     <div className="flex flex-wrap gap-1">
-                      <span className="text-[8px] bg-primary/10 text-primary px-2 py-0.5 rounded-full">Remote</span>
+                      <span className="text-[8px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-full">Remote</span>
                       <span className="text-[8px] bg-secondary text-muted-foreground px-2 py-0.5 rounded-full">Full-time</span>
                       <span className="text-[8px] bg-secondary text-muted-foreground px-2 py-0.5 rounded-full">$55k-$75k</span>
                     </div>
@@ -521,12 +540,12 @@ export default function BlogPage() {
             transition={{ duration: 0.4 }}
           >
             <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
-              <span className="text-[10px] font-mono font-bold text-primary/60 tracking-widest leading-none">
+              <span className="text-[10px] font-mono font-bold text-emerald-600/60 dark:text-emerald-400/60 tracking-widest leading-none">
                 03
               </span>
               <div className="w-px h-4 bg-border" />
-              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary/10">
-                <Users className="w-4 h-4 text-primary" />
+              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10">
+                <Users className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               </div>
               <h3 className="text-base font-bold tracking-tight text-foreground">Affiliate Program</h3>
             </div>
@@ -569,7 +588,7 @@ export default function BlogPage() {
                       <li>• Standard support</li>
                     </ul>
                   </div>
-                  <div className="bg-background/50 p-3 rounded-lg border border-primary/50">
+                  <div className="bg-background/50 p-3 rounded-lg border border-emerald-500/50">
                     <p className="text-[10px] font-black uppercase text-purple-400 mb-1">Silver</p>
                     <p className="text-[9px] text-muted-foreground mb-2">11-50 active referrals</p>
                     <ul className="text-[8px] text-muted-foreground space-y-1">
@@ -579,7 +598,7 @@ export default function BlogPage() {
                       <li>• Marketing materials</li>
                     </ul>
                   </div>
-                  <div className="bg-background/50 p-3 rounded-lg border border-primary">
+                  <div className="bg-background/50 p-3 rounded-lg border border-emerald-500">
                     <p className="text-[10px] font-black uppercase text-yellow-400 mb-1">Gold</p>
                     <p className="text-[9px] text-muted-foreground mb-2">50+ active referrals</p>
                     <ul className="text-[8px] text-muted-foreground space-y-1">
@@ -667,9 +686,9 @@ export default function BlogPage() {
                 </ul>
               </div>
 
-              <div className="bg-primary/10 border border-primary/30 rounded-xl p-4 space-y-3">
+              <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4 space-y-3">
                 <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
-                  <Zap className="w-4 h-4 text-primary" />
+                  <Zap className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   Pro Tips for Success
                 </h3>
                 <ul className="text-xs text-muted-foreground space-y-2 list-disc list-inside">

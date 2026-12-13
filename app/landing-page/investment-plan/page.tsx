@@ -38,7 +38,6 @@ type Plan = {
   price: number; // USD
   duration: string;
   roi: number;
-  totalEarnings: number;
   /** Bonus SR Trading Bot days — only for $500+ investments, activated by funding your broker. */
   botDays: number;
   isFree?: boolean;
@@ -58,7 +57,6 @@ const PLANS: Plan[] = [
     price: 0,
     duration: "Forever",
     roi: 0,
-    totalEarnings: 0,
     botDays: 0,
     isFree: true,
     includesBot: true,
@@ -77,7 +75,6 @@ const PLANS: Plan[] = [
     price: 300,
     duration: "14 Days",
     roi: 40,
-    totalEarnings: 420,
     botDays: 0,
     includesBot: false,
     description: "A low-cost way to start earning daily returns on your investment.",
@@ -94,7 +91,6 @@ const PLANS: Plan[] = [
     price: 500,
     duration: "14 Days",
     roi: 50,
-    totalEarnings: 750,
     botDays: 30,
     includesBot: true,
     description: "Daily returns plus a free SR Trading Bot bonus when you fund your broker account.",
@@ -111,7 +107,6 @@ const PLANS: Plan[] = [
     price: 800,
     duration: "14 Days",
     roi: 60,
-    totalEarnings: 1280,
     botDays: 45,
     popular: true,
     includesBot: true,
@@ -129,7 +124,6 @@ const PLANS: Plan[] = [
     price: 1000,
     duration: "14 Days",
     roi: 70,
-    totalEarnings: 1700,
     botDays: 60,
     includesBot: true,
     description: "Bigger returns and an extended free bot bonus for serious, consistent growth.",
@@ -146,7 +140,6 @@ const PLANS: Plan[] = [
     price: 2000,
     duration: "14 Days",
     roi: 80,
-    totalEarnings: 3600,
     botDays: 90,
     includesBot: true,
     description: "Institutional-scale returns with a full quarter of free bot access.",
@@ -163,7 +156,6 @@ const PLANS: Plan[] = [
     price: 5000,
     duration: "14 Days",
     roi: 90,
-    totalEarnings: 9500,
     botDays: 120,
     includesBot: true,
     description: "Premium returns with months of free bot access — built for long-term growth.",
@@ -180,7 +172,6 @@ const PLANS: Plan[] = [
     price: 10000,
     duration: "14 Days",
     roi: 100,
-    totalEarnings: 20000,
     botDays: 180,
     includesBot: true,
     description: "Maximum returns and six months of free bot access — built for long-term partners.",
@@ -195,6 +186,11 @@ const PLANS: Plan[] = [
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 const money = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+
+// Est. total = principal + daily ROI compounded daily over the 14-day plan.
+// ROI is a daily rate: profit = price × (roi/100) × 14.
+const PLAN_DAYS = 14;
+const estTotalEarnings = (p: Plan) => p.price + p.price * (p.roi / 100) * PLAN_DAYS;
 
 const PAYMENT_METHODS = [
   { name: "Mastercard", src: "https://cdn.simpleicons.org/mastercard/EB001B" },
@@ -524,12 +520,12 @@ export default function SubscriptionPage() {
       {/* Header */}
       <section className="mx-auto w-full max-w-[1500px] px-4 pb-8 pt-30 sm:pt-40 lg:px-10">
         <h1
-          className={`${montserrat.className} max-w-3xl text-3xl font-black uppercase leading-[1.02] tracking-tight text-foreground sm:text-4xl md:text-4xl`}
+          className={`${montserrat.className} max-w-3xl text-2xl font-black uppercase leading-[1.02] tracking-tight text-foreground sm:text-3xl md:text-2xl`}
         >
           Invest and Get Free SR Trading Bot
         </h1>
 
-        <p className="mt-5 max-w-2xl text-sm font-normal leading-relaxed text-muted-foreground md:text-base">
+        <p className="mt-1 max-w-2xl text-sm font-normal leading-relaxed text-muted-foreground md:text-base">
           Two ways to earn: invest and receive daily profit returns every 24 hours, or fund your
           broker account and let the Secure Rise Trading Bot trade it — a free bonus on investments of $500 and above.
         </p>
@@ -598,7 +594,7 @@ export default function SubscriptionPage() {
                     {!plan.isFree && (
                       <>
                         <Row label="ROI" value={`${plan.roi}%`} accent="text-emerald-500" />
-                        <Row label="Est. Total Earnings" value={`+${money(plan.totalEarnings)}`} accent="text-emerald-500" />
+                        <Row label="Est. Total Earnings" value={`+${money(estTotalEarnings(plan))}`} accent="text-emerald-500" />
                         <Row label="Payout Cycle" value="Every 24 hours" />
                       </>
                     )}
@@ -719,8 +715,8 @@ export default function SubscriptionPage() {
                     {plan.isFree
                       ? "Unlimited demo trading, free forever"
                       : plan.includesBot
-                        ? `Est. +${money(plan.totalEarnings)} earnings + ${plan.botDays}d SR Bot bonus`
-                        : `Est. +${money(plan.totalEarnings)} earnings over ${plan.duration}`}
+                        ? `Est. +${money(estTotalEarnings(plan))} earnings + ${plan.botDays}d SR Bot bonus`
+                        : `Est. +${money(estTotalEarnings(plan))} earnings over ${plan.duration}`}
                   </span>
                 </li>
                 {plan.benefits.map((b) => (

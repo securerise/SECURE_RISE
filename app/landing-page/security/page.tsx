@@ -38,6 +38,7 @@ import {
   Upload,
   Copy,
   ExternalLink,
+  Bot,
 } from "lucide-react";
 import GiveAway from "@/components/landing-page/GiveAway";
 import Header from "@/components/landing-page/Header";
@@ -51,6 +52,7 @@ const sections = [
   { id: "account-data", title: "Account Data", icon: User },
   { id: "data-storage", title: "Data Storage", icon: Database },
   { id: "privacy-protection", title: "Privacy & Protection", icon: Lock },
+  { id: "broker-bot-security", title: "Broker & Bot Security", icon: Bot },
 ];
 
 export default function SecurityPage() {
@@ -92,7 +94,7 @@ export default function SecurityPage() {
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: "url('https://i.postimg.cc/mk3VsGYp/2.jpg')",
+            backgroundImage: "url('/BANNER_IMG/banner1.jfif')",
           }}
         />
         {/* Dark gradient overlay */}
@@ -116,7 +118,7 @@ export default function SecurityPage() {
             transition={{ duration: 0.45 }}
             className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/6 backdrop-blur-sm px-4 py-1.5 mb-6"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 animate-pulse" />
             <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/70">
               Security Center
             </span>
@@ -126,7 +128,7 @@ export default function SecurityPage() {
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="text-4xl md:text-6xl font-black uppercase  tracking-tighter mb-5 text-white leading-none"
+            className="text-2xl md:text-4xl font-black uppercase  tracking-tighter mb-5 text-white leading-none"
           >
             Account Security
           </motion.h1>
@@ -154,9 +156,9 @@ export default function SecurityPage() {
                 aria-label={s.title}
                 className={`h-[3px] rounded-full transition-all duration-300 ${
                   s.id === activeSection
-                    ? "bg-primary w-8"
+                    ? "bg-emerald-600 w-8"
                     : i < activeIndex
-                    ? "bg-primary/40 w-4"
+                    ? "bg-emerald-500/40 w-4"
                     : "bg-white/20 w-4"
                 }`}
               />
@@ -185,7 +187,7 @@ export default function SecurityPage() {
         <aside className="hidden lg:block w-72 shrink-0">
           <div className="sticky top-32 space-y-1.5">
             {/* Header label */}
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary mb-5 px-1">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-5 px-1">
               Sections
             </p>
 
@@ -198,7 +200,7 @@ export default function SecurityPage() {
                   onClick={() => scrollTo(item.id)}
                   className={`group w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium transition-all duration-200 ${
                     isActive
-                      ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
+                      ? "bg-emerald-600 text-white shadow-lg shadow-emerald-500/20"
                       : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                   }`}
                 >
@@ -206,7 +208,7 @@ export default function SecurityPage() {
                     className={`flex items-center justify-center w-6 h-6 rounded-md text-xs font-mono shrink-0 transition-colors ${
                       isActive
                         ? "bg-white/15 text-white"
-                        : "bg-secondary text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary"
+                        : "bg-secondary text-muted-foreground group-hover:bg-emerald-500/10 group-hover:text-emerald-600 dark:group-hover:text-emerald-400"
                     }`}
                   >
                     {String(i + 1).padStart(2, "0")}
@@ -230,7 +232,7 @@ export default function SecurityPage() {
               </div>
               <div className="h-[3px] bg-secondary rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-primary rounded-full transition-all duration-500"
+                  className="h-full bg-emerald-600 rounded-full transition-all duration-500"
                   style={{ width: `${((activeIndex + 1) / sections.length) * 100}%` }}
                 />
               </div>
@@ -249,7 +251,7 @@ export default function SecurityPage() {
                   onClick={() => scrollTo(s.id)}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all shrink-0 ${
                     activeSection === s.id
-                      ? "bg-primary text-primary-foreground"
+                      ? "bg-emerald-600 text-white"
                       : "bg-secondary text-muted-foreground"
                   }`}
                 >
@@ -266,19 +268,19 @@ export default function SecurityPage() {
           {/* Account Security Section */}
           <motion.div
             id="account-security"
-            className="scroll-mt-32 bg-gradient-to-br from-primary/10 via-card to-card border border-border rounded-3xl overflow-hidden"
+            className="scroll-mt-32 bg-gradient-to-br from-emerald-500/10 via-card to-card border border-border rounded-3xl overflow-hidden"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.4 }}
           >
             <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
-              <span className="text-[10px] font-mono font-bold text-primary/60 tracking-widest leading-none">
+              <span className="text-[10px] font-mono font-bold text-emerald-600/60 dark:text-emerald-400/60 tracking-widest leading-none">
                 01
               </span>
               <div className="w-px h-4 bg-border" />
-              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary/10">
-                <Shield className="w-4 h-4 text-primary" />
+              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10">
+                <Shield className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               </div>
               <h3 className="text-base font-bold tracking-tight text-foreground">Account Security</h3>
             </div>
@@ -396,12 +398,12 @@ export default function SecurityPage() {
             transition={{ duration: 0.4 }}
           >
             <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
-              <span className="text-[10px] font-mono font-bold text-primary/60 tracking-widest leading-none">
+              <span className="text-[10px] font-mono font-bold text-emerald-600/60 dark:text-emerald-400/60 tracking-widest leading-none">
                 02
               </span>
               <div className="w-px h-4 bg-border" />
-              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary/10">
-                <User className="w-4 h-4 text-primary" />
+              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10">
+                <User className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               </div>
               <h3 className="text-base font-bold tracking-tight text-foreground">Account Data</h3>
             </div>
@@ -536,12 +538,12 @@ export default function SecurityPage() {
             transition={{ duration: 0.4 }}
           >
             <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
-              <span className="text-[10px] font-mono font-bold text-primary/60 tracking-widest leading-none">
+              <span className="text-[10px] font-mono font-bold text-emerald-600/60 dark:text-emerald-400/60 tracking-widest leading-none">
                 03
               </span>
               <div className="w-px h-4 bg-border" />
-              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary/10">
-                <Database className="w-4 h-4 text-primary" />
+              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10">
+                <Database className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               </div>
               <h3 className="text-base font-bold tracking-tight text-foreground">Data Storage</h3>
             </div>
@@ -672,12 +674,12 @@ export default function SecurityPage() {
             transition={{ duration: 0.4 }}
           >
             <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
-              <span className="text-[10px] font-mono font-bold text-primary/60 tracking-widest leading-none">
+              <span className="text-[10px] font-mono font-bold text-emerald-600/60 dark:text-emerald-400/60 tracking-widest leading-none">
                 04
               </span>
               <div className="w-px h-4 bg-border" />
-              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary/10">
-                <Lock className="w-4 h-4 text-primary" />
+              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10">
+                <Lock className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               </div>
               <h3 className="text-base font-bold tracking-tight text-foreground">Privacy & Protection</h3>
             </div>
@@ -810,9 +812,9 @@ export default function SecurityPage() {
                 </ul>
               </div>
 
-              <div className="bg-primary/10 border border-primary/30 rounded-xl p-4 space-y-3">
+              <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4 space-y-3">
                 <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
-                  <Zap className="w-4 h-4 text-primary" />
+                  <Zap className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   Security Tips for Users
                 </h3>
                 <ul className="text-xs text-muted-foreground space-y-2 list-disc list-inside">
@@ -824,6 +826,75 @@ export default function SecurityPage() {
                   <li>Use a VPN when accessing your account from public networks</li>
                   <li>Regularly review your account statements for unauthorized activity</li>
                   <li>Report any suspicious emails claiming to be from Secure Rise</li>
+                </ul>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Broker & Bot Security Section */}
+          <motion.div
+            id="broker-bot-security"
+            className="scroll-mt-32 bg-card border border-border rounded-3xl overflow-hidden"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.4 }}
+          >
+            <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
+              <span className="text-[10px] font-mono font-bold text-emerald-600/60 dark:text-emerald-400/60 tracking-widest leading-none">
+                05
+              </span>
+              <div className="w-px h-4 bg-border" />
+              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10">
+                <Bot className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              </div>
+              <h3 className="text-base font-bold tracking-tight text-foreground">Broker & Trading Bot Security</h3>
+            </div>
+            <div className="p-5 lg:p-6 space-y-4 text-sm leading-relaxed">
+              <p>
+                When you fund a broker account or run the SR Trading Bot, additional security layers protect your trading capital and account credentials. This section explains how broker connections, automated trading, and your funds are safeguarded.
+              </p>
+
+              <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
+                <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                  <Building2 className="w-4 h-4 text-blue-400" />
+                  Broker Account Protection
+                </h3>
+                <ul className="text-xs text-muted-foreground space-y-2 list-disc list-inside">
+                  <li><strong>Encrypted Connections:</strong> All broker API connections use TLS encryption</li>
+                  <li><strong>Scoped Permissions:</strong> Broker credentials are stored encrypted and accessed only for trade execution</li>
+                  <li><strong>No Withdrawal Access:</strong> The platform never has permission to withdraw funds from your broker account</li>
+                  <li><strong>Your Capital:</strong> Funds remain in your own broker account — we cannot move them</li>
+                  <li><strong>Instrument Scope:</strong> Trading is limited to approved volatility instruments (currently Volatility 100)</li>
+                  <li><strong>Connection Monitoring:</strong> Active monitoring detects unauthorized or abnormal trading activity</li>
+                </ul>
+              </div>
+
+              <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
+                <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                  <Bot className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  SR Trading Bot Safeguards
+                </h3>
+                <ul className="text-xs text-muted-foreground space-y-2 list-disc list-inside">
+                  <li><strong>User-Defined Limits:</strong> Stop Loss, Take Profit, daily loss limits and max positions are set by you</li>
+                  <li><strong>Full Activity Log:</strong> Every quote, decision, order and fill is recorded and reviewable</li>
+                  <li><strong>Instant Pause/Stop:</strong> You can halt the bot at any time from your dashboard</li>
+                  <li><strong>No Hidden Orders:</strong> The bot cannot place trades outside your configured rules</li>
+                  <li><strong>Demo First:</strong> Test the bot risk-free on a demo account before using real funds</li>
+                </ul>
+              </div>
+
+              <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4 space-y-3">
+                <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  Best Practices for Broker & Bot Use
+                </h3>
+                <ul className="text-xs text-muted-foreground space-y-2 list-disc list-inside">
+                  <li>Never share your broker account password — use API credentials only</li>
+                  <li>Start with the free demo to understand bot behavior before funding real capital</li>
+                  <li>Set conservative risk limits (stop loss, daily loss cap) before activating the bot</li>
+                  <li>Review the activity log regularly to monitor every trade the bot makes</li>
+                  <li>Keep your account email and 2FA secure — they protect both platform and broker access</li>
                 </ul>
               </div>
             </div>

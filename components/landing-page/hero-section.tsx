@@ -20,11 +20,11 @@ const plexMono = IBM_Plex_Mono({
 // File lives in /public — change the name/case here if yours differs (case-sensitive on Vercel).
 const HERO_VIDEO = "/VIDEOS/MTR.mp4";
 
-const PILLS = ["AI Execution", "Volatility Index", "5+ Markets"];
+const PILLS = ["SR Trading Bot", "Volatility 100", "Broker Accounts"];
 
 const BULLETS = [
-  "Trade on Bitcoin, Gold, Oil, Apple, Tesla and 6,400+ other world-renowned markets.",
-  "Our institutional-grade platform ensures your capital scales with precision.",
+  "Fund your own broker account and let the SR Trading Bot trade it automatically — currently on Volatility 100, more instruments coming.",
+  "Prefer passive income? Invest in a plan and earn daily ROI credited every 24 hours for 14 days.",
 ];
 
 const Counter = ({ target }: { target: number }) => {
@@ -111,11 +111,11 @@ export default function HeroSection() {
           <div className="mt-4 border-t border-emerald-400/15 pt-3">
             <div className="mb-1 inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
               <ShieldCheck className="h-3.5 w-3.5" />
-              AI Execution
+              SR Bot Live
             </div>
             <p className="text-xs leading-relaxed text-white/70">
-              We are bringing the future of AI trading technology to companies
-              worldwide.
+              The SR Trading Bot executes trades on your funded broker account
+              around the clock — you set the risk limits, it does the trading.
             </p>
           </div>
         </motion.div>
@@ -147,9 +147,9 @@ export default function HeroSection() {
 
           {/* Headline */}
           <h1
-            className={`${montserrat.className} mb-8 text-3xl font-black uppercase leading-[1.1] tracking-tight md:text-[34px]`}
+            className={`${montserrat.className} mb-8 text-2xl font-black uppercase leading-[1.30] tracking-tight md:text-[30px]`}
           >
-            We connect your funds to skilled traders.
+            Your broker account, traded by our SECURE RISE AI bot.
           </h1>
 
           {/* CTAs */}

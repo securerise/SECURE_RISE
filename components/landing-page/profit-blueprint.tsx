@@ -48,8 +48,8 @@ const BROKERS: Broker[] = [
 
 const REWARDS = [
   { icon: Gift, tag: "$20", title: "Instant $20 Bonus", text: "Unlocks with your first payout", action: "Claim", href: "#" },
-  { icon: Coins, tag: "Daily", title: "Daily Passive Income", text: "You invest, we trade", action: "Start", href: "#" },
-  { icon: Cpu, tag: "Tech", title: "In-House Technology", text: "Alongside MT4 and MT5", action: "View", href: "#" },
+  { icon: Coins, tag: "Daily", title: "Daily Passive Income", text: "Invest once, earn ROI every 24 hours", action: "Start", href: "#" },
+  { icon: Cpu, tag: "Bot", title: "SR Trading Bot", text: "Trades your funded broker account automatically", action: "View", href: "#" },
 ];
 
 type TabId = "overview" | "platforms" | "rewards";

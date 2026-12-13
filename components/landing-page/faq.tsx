@@ -6,12 +6,32 @@ const faqs = [
   {
     question: "What is SECURE RISE?",
     answer:
-      "SECURE RISE is an investment platform designed for individuals who want exposure to the financial markets without actively trading themselves. Our experienced trading team and advanced analytical tools manage trading activities on behalf of investors, allowing members to participate in potential market opportunities while tracking their portfolio performance through a dedicated dashboard.",
+      "SECURE RISE is a broker trading platform where automated bots trade volatility indices on your behalf — starting with Volatility 100, with more instruments being added. You can also invest capital into daily-ROI plans and track everything through a dedicated dashboard.",
   },
   {
-    question: "How does the SECURE RISE investment process work?",
+    question: "How does the SR Bot trading work?",
     answer:
-      "Our process is simple: when you deposit capital, our institutional-grade AI and expert traders use those funds to execute high-frequency trades across global markets. We manage the risk, and you receive a portion of the trading profits credited to your account every 24 hours.",
+      "You fund your broker account, set your risk limits — Stop Loss, Take Profit and daily loss cap — and activate the SR Bot. It trades Volatility 100 automatically on your account while you watch. The demo account is free forever, so you can see it work before risking real money.",
+  },
+  {
+    question: "What is the broker account?",
+    answer:
+      "Your broker account is where your trading capital lives and where the SR Bot executes trades. It's fully yours — the bot trades within the risk limits you define, and you can monitor every position, P&L and trade history in real time from your dashboard.",
+  },
+  {
+    question: "What instruments does the bot trade?",
+    answer:
+      "The SR Bot currently trades Volatility 100 — a synthetic volatility index available 24/7 — and we're continuously adding more instruments. The same bot and risk framework apply to every market it trades.",
+  },
+  {
+    question: "Can I try it for free first?",
+    answer:
+      "Yes. Every user gets a free demo broker account with virtual funds that never expires. Activate the bot on demo and watch it trade Volatility 100 with zero risk before deciding to fund a live account.",
+  },
+  {
+    question: "How does investing for daily ROI work?",
+    answer:
+      "Alternatively, you can invest capital into one of our plans and earn daily returns credited to your wallet every 24 hours until the plan expires. Investments and broker trading are two separate ways to use the platform — you can use either or both.",
   },
   {
     question: "How do I claim and withdraw my $20 registration bonus?",
@@ -19,34 +39,24 @@ const faqs = [
       "The $20 credit is added to your trading wallet immediately upon registration. To ensure platform security, this bonus becomes eligible for withdrawal at the same time you receive the payout from your first successful investment cycle.",
   },
   {
-    question: "How does the SECURE RISE investment process work?",
-    answer:
-      "Getting started is simple. After funding your account and activating an investment plan, your capital is allocated to our trading operations. Any eligible earnings generated from active investment plans are credited to your account balance according to the terms of your selected plan, allowing you to monitor your growth in real time.",
-  },
-  {
     question: "Can I invest using gifted capital?",
     answer:
       "Yes. Gifted funds received from other members can be used to activate investment plans and participate in available opportunities. Once eligibility requirements have been met and the account qualifies for withdrawals, any available profits and approved earnings may be withdrawn according to platform policies.",
   },
   {
-    question: "Why choose SECURE RISE instead of trading on my own?",
+    question: "What is the risk of bot trading?",
     answer:
-      "Many investors lack the time, experience, or technical knowledge required to trade consistently. SECURE RISE provides access to experienced market participants, strategic analysis, and continuous market monitoring, allowing members to participate in the markets without actively managing trades themselves.",
+      "Trading always carries risk — the bot can lose money, and past performance never guarantees future results. That's why every user sets their own Stop Loss, Take Profit and daily loss limits before the bot places a single trade.",
   },
   {
-    question: "Can I withdraw my initial capital at any time?",
+    question: "Why choose SECURE RISE instead of trading on my own?",
     answer:
-      "Yes. Your money is your control. While profit payouts happen daily, you can request a withdrawal of your available capital through your dashboard, and it will be processed directly to your preferred payment method.",
+      "Many users lack the time, experience, or technical knowledge to trade consistently. SECURE RISE provides an automated bot, defined risk limits and continuous market monitoring — and for those who prefer it, managed investment plans with daily payouts.",
   },
   {
     question: "How long do deposits take to be approved?",
     answer:
       "Most cryptocurrency deposits are reviewed and credited within a short period after network confirmation. Processing times may vary depending on blockchain congestion, payment method, and verification requirements.",
-  },
-  {
-    question: "What happens if a trade results in a loss of my capital?",
-    answer:
-      "We stand by our strategies. If a trade results in a loss of your initial capital, SECURE RISE covers it 100%. Not only do we refund your full investment immediately, but we also credit an additional 20% of your capital as compensation—fully withdrawable the moment it hits your account.",
   },
   {
     question: "What payment methods are supported?",
@@ -82,8 +92,8 @@ export default function FAQSection() {
           </h2>
 
           <p className="mb-5 max-w-md text-base font-light leading-relaxed text-muted-foreground md:text-lg">
-            Everything you need to know about the SECURE RISE ecosystem. From
-            registration bonuses to our institutional-grade trading cycles.
+            Everything you need to know about SECURE RISE — broker accounts,
+            the SR Bot, Volatility 100 trading and daily-ROI investments.
           </p>
 
           {/* Contact card */}
@@ -116,7 +126,7 @@ export default function FAQSection() {
         </div>
 
         {/* RIGHT — scrolls normally */}
-        <div className="rounded-[2rem] border border-primary/15 bg-card/30 p-2 backdrop-blur md:p-3">
+        <div className="rounded-[2rem] border border-emerald-500/15 bg-card/30 p-2 backdrop-blur md:p-3">
           {faqs.map((faq, index) => (
             <FAQItem
               key={index}
@@ -152,7 +162,7 @@ function FAQItem({
     <div
       className={`group relative rounded-[1.5rem] border transition-all duration-500 ${
         isOpen
-          ? "border-primary/40 bg-gradient-to-br from-primary/15 via-card to-card shadow-lg shadow-primary/10"
+          ? "border-emerald-500/40 bg-gradient-to-br from-emerald-500/15 via-card to-card shadow-lg shadow-emerald-500/10"
           : "border-transparent"
       }`}
     >
@@ -164,7 +174,7 @@ function FAQItem({
       >
         <span
           className={`mt-0.5 w-6 shrink-0 text-xs font-bold tabular-nums transition-colors duration-300 ${
-            isOpen ? "text-primary" : "text-muted-foreground"
+            isOpen ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground"
           }`}
         >
           {num}
@@ -184,8 +194,8 @@ function FAQItem({
         <span
           className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
             isOpen
-              ? "rotate-180 border-primary bg-primary text-primary-foreground"
-              : "border-border text-foreground group-hover:border-primary/60 group-hover:text-primary"
+              ? "rotate-180 border-emerald-600 bg-emerald-600 text-emerald-50 dark:border-emerald-500 dark:bg-emerald-500"
+              : "border-border text-foreground group-hover:border-emerald-500/60 group-hover:text-emerald-600 dark:group-hover:text-emerald-400"
           }`}
         >
           {isOpen ? (

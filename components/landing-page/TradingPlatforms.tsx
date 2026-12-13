@@ -20,8 +20,8 @@ const PLATFORMS = [
   {
     badge: "SR",
     name: "Secure Rise Terminal",
-    desc: "Our dedicated trading terminal built for automated execution, real-time portfolio tracking, and seamless synchronization with SECURE RISE investment cycles.",
-    chips: ["Automated Trading", "Real-Time Analytics", "Instant Sync"],
+    desc: "Your broker account, traded by the SR Bot. Automated execution on Volatility 100 with real-time tracking and full activity logs.",
+    chips: ["Volatility 100", "Bot Execution", "Activity Log"],
     available: [
       { icon: Monitor, label: "Desktop" },
       { icon: Globe, label: "Web" },
@@ -32,7 +32,7 @@ const PLATFORMS = [
   {
     badge: "5",
     name: "MetaTrader 5",
-    desc: "The next-generation trading platform with deeper market analysis tools, expanded timeframes, and advanced order management for precision execution.",
+    desc: "The next-generation trading platform with deeper market analysis tools, expanded timeframes, and advanced order management.",
     chips: ["Advanced Charting", "21 Timeframes", "All Order Types"],
     available: [
       { icon: Monitor, label: "Desktop" },
@@ -53,12 +53,12 @@ export default function TradingPlatforms() {
         {/* Header */}
         <div className="mb-12 text-center md:mb-10">
           <h2
-            className={`${montserrat.className} text-2xl font-black uppercase leading-tight tracking-tight text-foreground md:text-3xl`}
+            className={`${montserrat.className} text-2xl font-black uppercase leading-tight tracking-tight text-foreground md:text-2xl`}
           >
             Available Trading Platforms
           </h2>
           <p className="mx-auto mt-2 max-w-xl text-base text-muted-foreground md:text-lg">
-            Two professional-grade platforms, fully synced with your SECURE RISE account. Monitor and trade from anywhere, on any device.
+            Your broker account and investment plans, fully synced with SECURE RISE. Monitor and trade from anywhere, on any device.
           </p>
         </div>
 

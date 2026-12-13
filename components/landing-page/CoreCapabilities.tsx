@@ -11,30 +11,30 @@ const montserrat = Montserrat({
 const LEFT_FEATURES = [
   {
     title: "Comprehensive Portfolio",
-    desc: "Access detailed analytics that empower you to make informed investment decisions at every step.",
+    desc: "Access detailed analytics that empower you to make informed decisions — whether you invest or run the bot.",
   },
   {
-    title: "Real Time Market Data",
-    desc: "Monitor trends, track asset performance, and seize opportunities as they unfold in live markets.",
+    title: "Live Volatility Feeds",
+    desc: "Monitor Volatility 100 and upcoming instruments in real time, with every bot decision logged transparently.",
   },
   {
-    title: "Trailing Features",
-    desc: "Follow price movements and execute sell/buy orders automatically wherever the market moves.",
+    title: "Automated Bot Execution",
+    desc: "The SR Trading Bot places and manages trades on your funded broker account — no manual orders needed.",
   },
 ];
 
 const RIGHT_FEATURES = [
   {
     title: "Speed",
-    desc: "Our lightweight data architecture makes Scale Rise one of the fastest platforms for processing transactions.",
+    desc: "Our lightweight architecture makes SECURE RISE one of the fastest platforms for processing trades and payouts.",
   },
   {
     title: "Privacy",
-    desc: "Scale Rise will never share your data without your explicit permission. Your security is our priority.",
+    desc: "SECURE RISE will never share your data without your explicit permission. Your security is our priority.",
   },
   {
-    title: "Diversified Portfolio",
-    desc: "Our risk management approach invests across every sector to deliver consistent returns for our investors.",
+    title: "Two Ways to Earn",
+    desc: "Trade automatically via the SR Bot on your broker account, or invest in plans for daily ROI every 24 hours.",
   },
 ];
 
@@ -111,13 +111,13 @@ export default function FeaturesSection() {
         }}
       >
         <h2
-          className={`${montserrat.className} text-2xl mb-1 md:text-3xl xl:text-3xl font-black uppercase tracking-tight text-foreground`}
+          className={`${montserrat.className} text-2xl mb-1 md:text-2xl xl:text-2xl font-black uppercase tracking-tight text-foreground`}
         >
           Core Capabilities
         </h2>
         <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">
-          Connect with an elite network of global investors leveraging our institutional-grade infrastructure for seamless execution, 
-          deep market liquidity, and dedicated 24/7 technical expertise
+          Connect your broker account or pick an investment plan — our automated
+          infrastructure handles execution, deep market data, and dedicated 24/7 technical expertise
         </p>
       </div>
 

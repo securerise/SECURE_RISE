@@ -58,7 +58,7 @@ const disclaimers = [
   },
   {
     title: "SR Broker Notice",
-    text: "SR Broker lets you test the bot on a demo account with virtual funds, then trade real money once your account is funded. Its Gold instrument is a proprietary, platform-generated market and does not represent the international spot Gold market. Trading bots can lose money, and no bot, strategy or market design can guarantee profit. Demo performance does not predict real-money results.",
+    text: "SR Broker lets you test the bot on a demo account with virtual funds, then trade real money once your account is funded. It currently trades Volatility 100, a synthetic volatility index, with more instruments being added. Trading bots can lose money, and no bot, strategy or market design can guarantee profit. Demo performance does not predict real-money results.",
   },
   {
     title: "Deposits & Withdrawals",
@@ -143,9 +143,9 @@ export default function Footer() {
               <p className="mt-4 text-sm font-normal leading-relaxed text-emerald-100/75">
                 SECURE RISE is a managed investment platform connecting your capital with experienced
                 traders in global markets, now expanding with{" "}
-                <span className="font-bold text-emerald-50">Secure Rise Broker</span>, our bot-led Gold
-                trading environment. Choose a plan, follow your portfolio from one dashboard and stay
-                in control with your own risk settings.
+                <span className="font-bold text-emerald-50">Secure Rise Broker</span>, our bot-led
+                volatility trading environment. Choose a plan, follow your portfolio from one
+                dashboard and stay in control with your own risk settings.
               </p>
 
               {/* Social Icons */}
@@ -194,7 +194,7 @@ export default function Footer() {
                           href="#"
                           className="inline-flex items-center gap-1 text-sm font-bold text-emerald-300 transition-all duration-200 hover:translate-x-1 hover:text-emerald-200"
                         >
-                          SR Broker (Gold Bot) <ArrowUpRight size={14} />
+                          SR Broker (Vol 100 Bot) <ArrowUpRight size={14} />
                         </Link>
                       </li>
                     )}
@@ -213,19 +213,18 @@ export default function Footer() {
                 Introducing <span className="text-emerald-400">SR Broker</span>
               </h2>
               <p className="mt-1 max-w-full text-sm leading-relaxed text-emerald-100/80 md:text-sm">
-                A bot-led Gold trading experience built into SECURE RISE. Watch a live proprietary Gold
-                market feed with candles shared by every user, activate an approved trading bot that
-                handles every execution — no manual trades — set your own Stop Loss, Take Profit, daily
-                loss limits and max positions, pause automation anytime, and track every decision in a
-                transparent activity log. Test on a demo account with virtual funds first, then trade
-                real money once funded.
+                A bot-led volatility trading experience built into SECURE RISE. Fund your broker
+                account, set your own Stop Loss, Take Profit, daily loss limits and max positions,
+                and let the SR Bot trade Volatility 100 automatically — no manual trades needed.
+                Pause automation anytime and track every decision in a transparent activity log.
+                Test on a free demo account with virtual funds first, then trade real money once
+                funded.
               </p>
             </div>
 
             <p className="mt-4 text-[12px] text-emerald-200/60">
               Test SR Broker risk-free on a demo account, then trade real money once funded. The
-              Gold market is platform-generated, not the international spot Gold market, and no bot
-              can guarantee profit.
+              bot trades volatility indices such as Volatility 100, and no bot can guarantee profit.
             </p>
           </div>
 

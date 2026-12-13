@@ -53,7 +53,7 @@ const BOT_MODULES: BotModule[] = [
     riskCap: "1.5% Max",
     trainingScope: "Order Flow",
     summary:
-      "Trained on multi-year institutional order-book depth and liquidity sweeps across XAUUSD, major FX pairs, and digital assets.",
+      "Trained on multi-year institutional order-book depth and liquidity sweeps across Volatility indices, major FX pairs, and digital assets.",
     chart: CHARTS[0],
   },
   {
@@ -124,14 +124,14 @@ const BOT_MODULES: BotModule[] = [
   {
     name: "Cross-Asset Correlation Matrix",
     engine: "Portfolio Balance",
-    trainingDataset: "Gold, DXY & Crypto Flows",
+    trainingDataset: "Vol 100, FX & Crypto Flows",
     executionLayer: "H1 – H4",
     cycleWindow: "24h Cycle",
     signalPrecision: "98.5%",
     riskCap: "1.4% Max",
     trainingScope: "Correlation",
     summary:
-      "Trained on inverse correlations between XAUUSD, the US Dollar Index, and BTC/ETH liquidity to prevent overlapping exposure.",
+      "Trained on volatility-index price behaviour, macro sentiment flows, and cross-asset correlations to prevent overlapping exposure.",
     chart: CHARTS[6],
   },
   {
@@ -373,14 +373,15 @@ export default function BrokerBotArchitecture() {
           <div className="max-w-2xl">
 
             <h2
-              className={`${montserrat.className} text-2xl font-black leading-[1.1] uppercase tracking-tight text-foreground md:text-3xl`}
+              className={`${montserrat.className} text-2xl font-black leading-[1.1] uppercase tracking-tight text-foreground md:text-2xl`}
             >
               How Our Broker Bot Works &amp; What It&apos;s Trained With.
             </h2>
 
             <p className="mt-2 max-w-2xl text-base text-muted-foreground md:text-lg">
-              Trained on 10+ years of institutional order flow, 4.2M+ historical candles, macro news events, and 50,000+
-              Monte Carlo risk simulations to execute automated 24-hour trading cycles.
+              The SR Trading Bot trades your funded broker account on Volatility 100 — trained on 10+ years of
+              institutional order flow, 4.2M+ historical candles, macro news events, and 50,000+ Monte Carlo risk
+              simulations to execute automated trading cycles.
             </p>
           </div>
         </div>
@@ -435,7 +436,7 @@ export default function BrokerBotArchitecture() {
             href="/auth-page/register"
             className={`${montserrat.className} group inline-flex items-center gap-2 border-b-2 border-emerald-500 pb-1 text-sm font-bold text-foreground transition-colors hover:text-emerald-600 dark:hover:text-emerald-400`}
           >
-            Start a 24-hour cycle with SR Broker Bot
+            Start a trading cycle with the SR Broker Bot
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
           </Link>
           <p className="mt-3 text-sm italic text-muted-foreground">

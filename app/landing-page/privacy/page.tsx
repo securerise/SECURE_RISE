@@ -71,7 +71,7 @@ export default function TermsOfService() {
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage:
-              "url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop')",
+              "url('/BANNER_IMG/banner4.jfif')",
           }}
         />
         {/* Dark gradient overlay */}
@@ -95,7 +95,7 @@ export default function TermsOfService() {
             transition={{ duration: 0.45 }}
             className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/6 backdrop-blur-sm px-4 py-1.5 mb-6"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 animate-pulse" />
             <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/70">
               Legal Documentation
             </span>
@@ -105,10 +105,10 @@ export default function TermsOfService() {
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="text-4xl md:text-6xl font-black uppercase  tracking-tighter mb-5 text-white leading-none"
+            className="text-2xl md:text-4xl font-black uppercase  tracking-tighter mb-5 text-white leading-none"
           >
             Privacy{" "}
-            <span className="text-primary">Policy</span>
+            <span className="text-emerald-600 dark:text-emerald-400">Policy</span>
           </motion.h1>
 
           <motion.p
@@ -134,9 +134,9 @@ export default function TermsOfService() {
                 aria-label={s.title}
                 className={`h-[3px] rounded-full transition-all duration-300 ${
                   s.id === activeSection
-                    ? "bg-primary w-8"
+                    ? "bg-emerald-600 w-8"
                     : i < activeIndex
-                    ? "bg-primary/40 w-4"
+                    ? "bg-emerald-500/40 w-4"
                     : "bg-white/20 w-4"
                 }`}
               />
@@ -165,7 +165,7 @@ export default function TermsOfService() {
         <aside className="hidden lg:block w-72 shrink-0">
           <div className="sticky top-32 space-y-1.5">
             {/* Header label */}
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary mb-5 px-1">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-5 px-1">
               Sections
             </p>
 
@@ -178,7 +178,7 @@ export default function TermsOfService() {
                   onClick={() => scrollTo(item.id)}
                   className={`group w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium transition-all duration-200 ${
                     isActive
-                      ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
+                      ? "bg-emerald-600 text-white shadow-lg shadow-emerald-500/20"
                       : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                   }`}
                 >
@@ -186,7 +186,7 @@ export default function TermsOfService() {
                     className={`flex items-center justify-center w-6 h-6 rounded-md text-xs font-mono shrink-0 transition-colors ${
                       isActive
                         ? "bg-white/15 text-white"
-                        : "bg-secondary text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary"
+                        : "bg-secondary text-muted-foreground group-hover:bg-emerald-500/10 group-hover:text-emerald-600 dark:group-hover:text-emerald-400"
                     }`}
                   >
                     {String(i + 1).padStart(2, "0")}
@@ -210,7 +210,7 @@ export default function TermsOfService() {
               </div>
               <div className="h-[3px] bg-secondary rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-primary rounded-full transition-all duration-500"
+                  className="h-full bg-emerald-600 rounded-full transition-all duration-500"
                   style={{ width: `${((activeIndex + 1) / sections.length) * 100}%` }}
                 />
               </div>
@@ -229,7 +229,7 @@ export default function TermsOfService() {
                   onClick={() => scrollTo(s.id)}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all shrink-0 ${
                     activeSection === s.id
-                      ? "bg-primary text-primary-foreground"
+                      ? "bg-emerald-600 text-white"
                       : "bg-secondary text-muted-foreground"
                   }`}
                 >
@@ -291,16 +291,16 @@ export default function TermsOfService() {
           {/* 3. Investment & Bonus */}
           <TermsCard id="investment" number="03" title="Investment & Registration Bonus" icon={Wallet}>
             {/* Bonus highlight */}
-            <div className="relative overflow-hidden rounded-2xl border border-primary/25 bg-gradient-to-br from-primary/8 via-primary/4 to-transparent p-6">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl pointer-events-none" />
+            <div className="relative overflow-hidden rounded-2xl border border-emerald-500/25 bg-gradient-to-br from-emerald-500/8 via-emerald-500/4 to-transparent p-6">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl pointer-events-none" />
               <div className="flex flex-col lg:flex-row items-start gap-4">
-                <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-primary/15 shrink-0">
-                  <Wallet className="w-5 h-5 text-primary" />
+                <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-500/15 shrink-0">
+                  <Wallet className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                 </div>
                 <div>
                   <div className="flex items-baseline gap-1.5 mb-1">
-                    <span className="text-3xl font-black text-primary tracking-tight">$20</span>
-                    <span className="text-xs font-semibold uppercase tracking-widest text-primary/70">Welcome Credit</span>
+                    <span className="text-3xl font-black text-emerald-600 dark:text-emerald-400 tracking-tight">$20</span>
+                    <span className="text-xs font-semibold uppercase tracking-widest text-emerald-600/70 dark:text-emerald-400/70">Welcome Credit</span>
                   </div>
                   <p className="text-muted-foreground text-sm leading-relaxed">
                     New users receive a one-time registration bonus to facilitate initial platform engagement. This credit is locked until your first successful investment cycle is complete — it becomes withdrawable only upon your first payout.
@@ -344,6 +344,9 @@ export default function TermsOfService() {
             <p className="text-muted-foreground leading-relaxed text-base">
               External factors beyond Secure Rise's control, including but not limited to regulatory changes, technological failures, cybersecurity incidents, and macroeconomic events, may impact the performance of your investments. Secure Rise is not responsible for losses resulting from such external factors. By using our platform, you agree to assume all risks associated with cryptocurrency trading and automated investment services.
             </p>
+            <p className="text-muted-foreground leading-relaxed text-base">
+              Where you connect a broker account or use the SR Trading Bot, additional data is processed to provide automated trading services — including broker account identifiers, balances, trade history, order records, and your bot risk-limit settings. This data is handled under the same security and confidentiality standards described in this policy and is shared only with the broker and technology providers strictly necessary to execute trades on your behalf.
+            </p>
           </TermsCard>
 
           {/* 5. Withdrawals */}
@@ -371,8 +374,8 @@ export default function TermsOfService() {
                   key={i}
                   className="group flex items-start gap-4 p-4 bg-secondary/40 hover:bg-secondary/70 rounded-xl border border-border/40 hover:border-border transition-all duration-200"
                 >
-                  <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary/10 shrink-0 mt-0.5">
-                    <RefreshCcw className="w-3.5 h-3.5 text-primary" />
+                  <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-500/10 shrink-0 mt-0.5">
+                    <RefreshCcw className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                   </div>
                   <div>
                     <div className="text-xs font-bold uppercase tracking-wider text-foreground/70 mb-0.5">{item.label}</div>
@@ -406,7 +409,7 @@ export default function TermsOfService() {
                 const TipIcon = tip.icon;
                 return (
                   <div key={i} className="flex flex-col items-center gap-2 p-4 bg-secondary/40 rounded-xl border border-border/40 text-center">
-                    <TipIcon className="w-5 h-5 text-primary" />
+                    <TipIcon className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                     <span className="text-xs font-semibold text-foreground/80 leading-tight">{tip.label}</span>
                   </div>
                 );
@@ -477,7 +480,7 @@ export default function TermsOfService() {
               If any provision of these terms is found to be invalid, illegal, or unenforceable, the remaining provisions shall continue in full force and effect. The invalid provision shall be modified to the minimum extent necessary to make it valid and enforceable while preserving its original intent to the greatest extent possible.
             </p>
             <div className="flex items-center gap-3 p-4 rounded-xl bg-secondary/40 border border-border/50">
-              <Gavel className="w-5 h-5 text-primary shrink-0" />
+              <Gavel className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
               <p className="text-xs text-muted-foreground leading-relaxed">
                 By using Secure Rise, you irrevocably consent to dispute resolution through binding international arbitration and waive any right to a jury trial or class action participation.
               </p>
@@ -528,12 +531,12 @@ function TermsCard({
     >
       {/* Card header */}
       <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
-        <span className="text-[10px] font-mono font-bold text-primary/60 tracking-widest leading-none">
+        <span className="text-[10px] font-mono font-bold text-emerald-600/60 dark:text-emerald-400/60 tracking-widest leading-none">
           {number}
         </span>
         <div className="w-px h-4 bg-border" />
-        <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary/10">
-          <Icon className="w-4 h-4 text-primary" />
+        <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10">
+          <Icon className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
         </div>
         <h3 className="text-base font-bold tracking-tight text-foreground">{title}</h3>
       </div>
@@ -558,13 +561,13 @@ function InfoBox({
       className={`flex items-start gap-3 p-4 rounded-xl text-sm leading-relaxed ${
         isDestructive
           ? "bg-destructive/6 border border-destructive/20 text-destructive/80"
-          : "bg-primary/5 border border-primary/15 text-muted-foreground"
+          : "bg-emerald-500/5 border border-emerald-500/15 text-muted-foreground"
       }`}
     >
       {isDestructive ? (
         <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-destructive" />
       ) : (
-        <Scale className="w-4 h-4 shrink-0 mt-0.5 text-primary" />
+        <Scale className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600 dark:text-emerald-400" />
       )}
       {children}
     </div>

@@ -1,15 +1,18 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
-import { motion } from "framer-motion";
-import { Plus, X, Search, HelpCircle, Send, MessageCircle } from "lucide-react";
+import { useState, useMemo, useEffect, useRef } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  Plus, X, Search, HelpCircle, Send, MessageCircle, Star, ArrowRight,
+  Link2, Check, Rocket, Wallet, Banknote, TrendingUp, Gift, ShieldCheck, LifeBuoy, Bot,
+} from "lucide-react";
+import Link from "next/link";
 import GiveAway from "@/components/landing-page/GiveAway";
 import Header from "@/components/landing-page/Header";
 import ThemeAndScroll from "@/components/landing-page/ThemeAndScroll";
 import CookieConsent from "@/components/landing-page/CookieConsent";
 import FloatingSidebar from "@/components/landing-page/FloatingSidebar";
 import Footer from "@/components/landing-page/Footer";
-import Link from "next/link";
 
 const faqs = [
   {
@@ -615,189 +618,278 @@ const faqs = [
   {
     question: "What happens if I have questions not covered in FAQ?",
     answer: "If your question isn't covered in our FAQ, contact our support team. We're happy to help with any questions about the platform. You can reach support through the dashboard, Telegram, or email. We continuously update our FAQ based on common questions, so your question may be added in the future."
+  },
+  {
+    question: "What is a broker account and how do I fund it?",
+    answer: "A broker account is your own trading account that you link and fund through your Secure Rise dashboard. Once funded, it becomes the account your SR Trading Bot trades on. You stay in full control of the funds — the platform never has withdrawal access to your broker account."
+  },
+  {
+    question: "What is the SR Trading Bot and how does it work?",
+    answer: "The SR Trading Bot is an automated trading system that trades your funded broker account for you. It monitors the market, places orders and manages positions around the clock — you just watch. Before it trades, you set your own risk limits: Stop Loss, Take Profit, daily loss limit and maximum positions. You can pause or stop the bot at any time, and every quote, decision, order and fill is recorded in a transparent activity log."
+  },
+  {
+    question: "What markets does the bot trade?",
+    answer: "The bot currently trades synthetic volatility indices, starting with Volatility 100, and additional instruments are being added soon. All trading happens inside your linked broker account."
+  },
+  {
+    question: "Is the demo account really free forever?",
+    answer: "Yes. The Free Demo plan gives you full SR Bot access on a demo account with virtual funds. It is free forever, requires no card, and has no expiry — use it to learn how the bot trades before risking real money."
+  },
+  {
+    question: "Do I need a broker account to earn money on SECURE RISE?",
+    answer: "No. You have two options. You can invest in a plan and earn daily ROI credited to your account every 24 hours for the full 14-day duration — completely hands-off. Or you can fund a broker account and let the SR Trading Bot trade it automatically under the risk limits you set."
+  },
+  {
+    question: "How is the SR Bot different from investing in a plan?",
+    answer: "With a plan, you earn a fixed daily ROI for 14 days with no trading required. With the bot, you fund your own broker account and the bot trades it — returns depend on market performance and the risk limits you configure, and you can lose money if trades go against you. Plans of $500 and above also include a free SR Bot bonus of 30 to 180 days."
+  },
+  {
+    question: "Can I lose money using the SR Trading Bot?",
+    answer: "Yes — trading always carries risk, including the risk of loss. The bot executes trades automatically, but you control the risk limits before it starts: Stop Loss, Take Profit, daily loss limit and max positions. We strongly recommend trying the free demo first and starting with conservative limits."
   }
 ];
 
+type Faq = { question: string; answer: string };
+
+// Order matters: the first matching rule wins (tested against the question only).
+const CATEGORIES = [
+  { id: "start", label: "Getting started", icon: Rocket, match: /what is secure rise|make its money|investment process|why choose|countries|mobile app/i },
+  { id: "bot", label: "SR Bot & Broker", icon: Bot, match: /bot|broker|volatility/i },
+  { id: "rewards", label: "Rewards", icon: Gift, match: /bonus|\bxp\b|gift|referral|streak/i },
+  { id: "withdrawals", label: "Withdrawals", icon: Banknote, match: /withdraw|cash out|money out|payout|refund/i },
+  { id: "deposits", label: "Deposits", icon: Wallet, match: /deposit|add money|add funds|fund my|top up|send money|payment method|usdt|wrong address|congestion/i },
+  { id: "account", label: "Your account", icon: ShieldCheck, match: /account|password|email|2fa|two-factor|kyc|verify|identity|secur(?!e rise)|safe|phishing|scam|privacy|data|legal name|\bage\b/i },
+  { id: "plans", label: "Plans & trading", icon: TrendingUp, match: /plan|invest|trad|profit|market|capital/i },
+  { id: "support", label: "Platform & support", icon: LifeBuoy, match: /.*/ },
+];
+
+// Edit these to choose what shows in the "Most asked" panel (must match exactly).
+const MOST_ASKED = [
+  "What is SECURE RISE?",
+  "How do I make a deposit?",
+  "How long do withdrawals take to process?",
+  "What is the minimum withdrawal amount?",
+  "Are there any fees for deposits or withdrawals?",
+  "How do I verify my account (KYC)?",
+];
+
+const slugify = (text: string) =>
+  text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+const categoryOf = (question: string) =>
+  CATEGORIES.find((c) => c.match.test(question))!.id;
+
+const panel = "rounded-2xl border border-border bg-card";
+
 export default function FAQPage() {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [query, setQuery] = useState("");
+  const [active, setActive] = useState("all");
+  const [openId, setOpenId] = useState<string | null>(null);
   const [showPopup, setShowPopup] = useState(false);
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  const openQuestion = (question: string) => {
+    const id = slugify(question);
+    setQuery("");
+    setActive("all");
+    setOpenId(id);
+    // wait for the list to re-render before scrolling
+    setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "center" }), 100);
+  };
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowPopup(true);
-    }, 5 * 60 * 1000); // 5 minutes
-
+    const timer = setTimeout(() => setShowPopup(true), 5 * 60 * 1000);
     return () => clearTimeout(timer);
   }, []);
 
-  const filteredFAQs = useMemo(() => {
-    if (!searchQuery.trim()) return faqs;
-    const query = searchQuery.toLowerCase();
-    return faqs.filter(
-      (faq) =>
-        faq.question.toLowerCase().includes(query) ||
-        faq.answer.toLowerCase().includes(query)
-    );
-  }, [searchQuery]);
+  // Open the question named in the URL (#slug)
+  useEffect(() => {
+    const hash = window.location.hash.slice(1);
+    const found = faqs.find((f) => slugify(f.question) === hash);
+    if (found) openQuestion(found.question);
+  }, []);
+
+  // Press "/" to jump to search
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement;
+      if (e.key !== "/" || /INPUT|TEXTAREA/.test(el.tagName) || el.isContentEditable) return;
+      e.preventDefault();
+      searchRef.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const counts = useMemo(() => {
+    const result: Record<string, number> = {};
+    faqs.forEach((f) => {
+      const id = categoryOf(f.question);
+      result[id] = (result[id] ?? 0) + 1;
+    });
+    return result;
+  }, []);
+
+  const groups = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const matches = q
+      ? faqs.filter((f) => f.question.toLowerCase().includes(q) || f.answer.toLowerCase().includes(q))
+      : faqs;
+    return CATEGORIES.filter((c) => active === "all" || c.id === active)
+      .map((c) => ({ ...c, items: matches.filter((f) => categoryOf(f.question) === c.id) }))
+      .filter((c) => c.items.length > 0);
+  }, [query, active]);
+
+  const showHighlights = active === "all" && !query.trim();
+  const mostAsked = MOST_ASKED.filter((q) => faqs.some((f) => f.question === q));
+  const chips = [{ id: "all", label: "All", icon: null }, ...CATEGORIES];
 
   return (
-    <main className="min-h-screen bg-background text-foreground transition-colors duration-300 flex flex-col">
+    <main className="min-h-screen bg-background text-foreground flex flex-col">
       <GiveAway />
       <Header />
 
-      {/* ── Hero ──────────────────────────────────────────────────── */}
-      <section className="relative h-[40vh] min-h-[500px] w-full flex items-center justify-center overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: "url('https://i.postimg.cc/MTCrwDhY/4.jpg')",
-          }}
-        />
-        {/* <div className="absolute inset-0 bg-gradient-to-b from-emerald-950/85 via-emerald-900/70 to-emerald-950/90" /> */}
-
-        {/* Subtle grid texture */}
-        <div
-          className="absolute inset-0 opacity-[0.04]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
-            backgroundSize: "40px 40px",
-          }}
-        />
-
-        <div className="relative z-10 text-center text-white px-4 max-w-3xl mx-auto mt-20">
-        
-
-          <motion.h1
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.1 }}
-            className="text-4xl md:text-5xl font-black uppercase tracking-tighter mb-5 text-white leading-none"
-          >
-            Frequently Asked Questions
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.22 }}
-            className="text-sm md:text-base font-light tracking-wide text-white/60 max-w-lg mx-auto leading-relaxed"
-          >
-            Find answers to common questions about SECURE RISE. From account setup to withdrawals, we&apos;ve got you covered.
-          </motion.p>
-
-          {/* Scroll cue */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.9 }}
-            className="absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5"
-          >
-            <span className="text-[9px] uppercase tracking-[0.25em] text-white/35 font-medium">
-              Scroll
-            </span>
-            <div className="w-[1px] h-7 bg-gradient-to-b from-white/35 to-transparent" />
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── Search Section ──────────────────────────────────────────── */}
-      <section className="max-w-[1500px] mx-auto px-4 lg:px-8 py-12 w-full">
-        <div className="max-w-2xl mx-auto">
-          <div className="relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-            <input
-              type="text"
-              placeholder="Search for questions..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-card border border-border rounded-2xl pl-12 pr-4 py-4 text-sm focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none shadow-lg transition-colors"
-            />
-          </div>
-          <p className="text-center text-muted-foreground text-sm mt-3">
-            {searchQuery
-              ? `Found ${filteredFAQs.length} ${filteredFAQs.length === 1 ? 'result' : 'results'} for "${searchQuery}"`
-              : `${faqs.length} questions answered`}
+      <div className="w-full max-w-4xl mx-auto px-4 lg:px-8 pt-28 pb-24 space-y-5">
+        {/* Hero card */}
+        <section className="relative overflow-hidden rounded-3xl border border-emerald-500/20 bg-gradient-to-br from-emerald-950 via-neutral-950 to-emerald-900 p-6 sm:p-10 text-white">
+          <HelpCircle aria-hidden className="absolute -right-6 -top-6 w-48 h-48 text-emerald-400/10 rotate-12" />
+          <h1 className="mt-4 text-2xl sm:text-3xl font-semibold tracking-tight">How can we help?</h1>
+          <p className="mt-2 text-sm text-white/60">
+            Answers about SECURE RISE, all in one place. Search, or pick a topic.
           </p>
-        </div>
-      </section>
-
-      {/* ── FAQ Section ─────────────────────────────────────────────── */}
-      <section className="max-w-[1400px] mx-auto px-4 lg:px-8 pb-24 w-full">
-        {filteredFAQs.length === 0 ? (
-          <div className="text-center py-16">
-            <HelpCircle className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-            <h3 className="text-xl font-bold mb-2">No results found</h3>
-            <p className="text-muted-foreground">Try adjusting your search query</p>
+          <div className="relative mt-6">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/50" />
+            <input
+              ref={searchRef}
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setActive("all");
+              }}
+              placeholder="Search the FAQs"
+              aria-label="Search the FAQs"
+              className="w-full rounded-full border border-white/10 bg-black/40 py-3.5 pl-11 pr-12 text-sm text-white placeholder:text-white/40 outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/30"
+            />
+            <kbd className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md border border-white/15 px-2 py-0.5 text-xs text-white/50">/</kbd>
           </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {filteredFAQs.map((faq, index) => (
-              <FAQItem
-                key={index}
-                faq={faq}
-                isOpen={openIndex === index}
-                onClick={() => setOpenIndex(openIndex === index ? null : index)}
-              />
-            ))}
+        </section>
+
+        {/* Category chips */}
+        <nav className="flex flex-wrap gap-2 pb-1">
+          {chips.map(({ id, label }) => (
+            <button
+              key={id}
+              onClick={() => setActive(id)}
+              aria-pressed={active === id}
+              className={`flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                active === id
+                  ? "border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                  : "border-border bg-card text-muted-foreground hover:border-emerald-500/40"
+              }`}
+            >
+              {label}
+              <span className="rounded-full bg-emerald-500/10 px-1.5 text-[10px]">
+                {id === "all" ? faqs.length : counts[id] ?? 0}
+              </span>
+            </button>
+          ))}
+        </nav>
+
+        {/* Start here + Most asked */}
+        {showHighlights && (
+          <section className="grid gap-4">
+            <div className={`${panel} p-5`}>
+              <h2 className="flex items-center gap-2 text-sm font-bold">
+                <Star className="w-4 h-4 text-emerald-500" /> Most asked
+              </h2>
+              <ol className="mt-2 divide-y divide-border">
+                {mostAsked.map((q, i) => (
+                  <li key={q}>
+                    <button onClick={() => openQuestion(q)} className="group w-full flex items-center gap-3 py-3 text-left text-sm cursor-pointer">
+                      <span className="text-xs font-bold text-emerald-500">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="flex-1">{q}</span>
+                      <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:translate-x-1 group-hover:text-emerald-500 transition" />
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+        )}
+
+        {/* Grouped questions */}
+        {groups.length === 0 && (
+          <div className={`${panel} py-16 text-center`}>
+            <p className="font-bold">No results found</p>
+            <p className="text-sm text-muted-foreground">Try a different search.</p>
           </div>
         )}
-      </section>
+
+        {groups.map(({ id, label, icon: Icon, items }) => (
+          <section key={id}>
+            <div className="flex items-center gap-3 py-3">
+              <span className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
+                <Icon className="w-4 h-4" />
+              </span>
+              <h2 className="font-bold">{label}</h2>
+              <span className="ml-auto text-xs text-muted-foreground">
+                {items.length} {items.length === 1 ? "answer" : "answers"}
+              </span>
+            </div>
+            <div className={`${panel} divide-y divide-border overflow-hidden`}>
+              {items.map((faq) => {
+                const slug = slugify(faq.question);
+                return (
+                  <FAQItem
+                    key={slug}
+                    id={slug}
+                    faq={faq}
+                    isOpen={openId === slug}
+                    onClick={() => setOpenId(openId === slug ? null : slug)}
+                  />
+                );
+              })}
+            </div>
+          </section>
+        ))}
+
+        {/* Still stuck */}
+        <section className="flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-500/10 to-transparent p-5">
+          <span className="w-11 h-11 shrink-0 rounded-full bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
+            <MessageCircle className="w-5 h-5" />
+          </span>
+          <div className="flex-1">
+            <h2 className="font-bold">Still stuck?</h2>
+            <p className="text-sm text-muted-foreground">Contact our support team and we&apos;ll help you.</p>
+          </div>
+          <Link href="/landing-page/contact-us" className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-500 px-5 py-2.5 text-sm font-bold text-emerald-950 hover:bg-emerald-400">
+            <Send className="w-4 h-4" /> Contact us
+          </Link>
+        </section>
+      </div>
 
       <ThemeAndScroll />
       <FloatingSidebar />
       <CookieConsent />
       <Footer />
 
-      {/* Contact Popup */}
       {showPopup && (
-        <div className="fixed top-20 left-4 right-4 sm:left-auto sm:right-6 z-900 animate-in slide-in-from-right-8 fade-in duration-500">
-          <div className="relative bg-gradient-to-br from-emerald-800 via-emerald-900 to-emerald-950 rounded-2xl p-5 sm:p-6 shadow-2xl w-full sm:max-w-sm border border-emerald-400/20">
-            <button
-              onClick={() => setShowPopup(false)}
-              className="absolute top-3 right-3 p-1.5 hover:bg-white/20 rounded-lg transition-colors"
-            >
-              <X className="w-5 h-5 text-white" />
+        <div className="fixed top-20 left-4 right-4 sm:left-auto sm:right-6 z-900">
+          <div className="relative w-full sm:max-w-sm rounded-2xl border border-emerald-400/20 bg-gradient-to-br from-emerald-800 to-emerald-950 p-5 shadow-2xl text-white">
+            <button onClick={() => setShowPopup(false)} aria-label="Close" className="absolute top-3 right-3 p-1.5 rounded-lg hover:bg-white/20">
+              <X className="w-5 h-5" />
             </button>
-
-            <div className="space-y-5">
-              <div className="flex items-start gap-3">
-                <div>
-                  <h3 className="text-base font-bold text-white">
-                    Need Help?
-                  </h3>
-
-                  <p className="text-sm text-white/90 mt-2 leading-6">
-                    Can&apos;t find the answer you&apos;re looking for? Our support team is
-                    ready to help with account questions or any technical issues you may
-                    encounter. Reach out anytime and we&apos;ll guide you every step of
-                    the way.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-3">
-                <Link
-                  href="/landing-page/contact-us"
-                  className="inline-flex flex-1 items-center justify-center gap-2 bg-white text-emerald-800 px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-emerald-50 transition-all hover:scale-[1.02] active:scale-100"
-                  onClick={() => setShowPopup(false)}
-                >
-                  <Send className="w-4 h-4" />
-                  Contact Us
-                </Link>
-
-                <Link
-                  href="https://t.me/SecureRiseOfficial"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-2 bg-neutral-950 hover:bg-neutral-900 text-white border border-white/10 px-4 py-2.5 rounded-lg text-sm font-semibold shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-100"
-                  onClick={() => setShowPopup(false)}
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  TG Support
-                </Link>
-              </div>
+            <h3 className="font-bold">Need Help?</h3>
+            <p className="mt-2 text-sm leading-6 text-white/90">
+              Can&apos;t find the answer you&apos;re looking for? Our support team is ready to help.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Link href="/landing-page/contact-us" onClick={() => setShowPopup(false)} className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-emerald-800">
+                <Send className="w-4 h-4" /> Contact Us
+              </Link>
+              <Link href="https://t.me/SecureRiseOfficial" target="_blank" rel="noopener noreferrer" onClick={() => setShowPopup(false)} className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-neutral-950 px-4 py-2.5 text-sm font-semibold">
+                <MessageCircle className="w-4 h-4" /> TG Support
+              </Link>
             </div>
           </div>
         </div>
@@ -806,49 +898,40 @@ export default function FAQPage() {
   );
 }
 
-function FAQItem({ faq, isOpen, onClick }: { faq: { question: string; answer: string }; isOpen: boolean; onClick: () => void }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
-      className={`group transition-all duration-300 rounded-2xl border ${
-        isOpen
-          ? "bg-card border-emerald-500/50 shadow-lg shadow-emerald-500/5"
-          : "bg-card/60 border-border hover:border-emerald-500/30 hover:bg-card"
-      }`}
-    >
-      <button
-        onClick={onClick}
-        className="w-full flex items-center cursor-pointer justify-between px-4 py-3.5 lg:px-5 text-left"
-      >
-        <span className={`text-sm font-semibold tracking-tight ${isOpen ? "text-emerald-600 dark:text-emerald-400" : "text-foreground"}`}>
-          {faq.question}
-        </span>
-        <div className={`flex-shrink-0 ml-4 h-8 w-8 flex items-center justify-center rounded-full border transition-all duration-300 ${isOpen ? "border-emerald-500/40 bg-emerald-500/10" : "border-border group-hover:border-emerald-500/30"}`}>
-          {isOpen ? (
-            <X className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-          ) : (
-            <Plus className="w-4 h-4 text-muted-foreground group-hover:text-emerald-500" />
-          )}
-        </div>
-      </button>
+function FAQItem({ id, faq, isOpen, onClick }: { id: string; faq: Faq; isOpen: boolean; onClick: () => void }) {
+  const [copied, setCopied] = useState(false);
 
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: "auto" }}
-          exit={{ opacity: 0, height: 0 }}
-          transition={{ duration: 0.3 }}
-        >
-          <div className="px-5 pb-5">
-            <div className="h-px bg-emerald-500/15 mb-3" />
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              {faq.answer}
-            </p>
-          </div>
-        </motion.div>
-      )}
-    </motion.div>
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}#${id}`);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // clipboard unavailable
+    }
+  };
+
+  return (
+    <div id={id} className={isOpen ? "bg-emerald-500/5" : ""}>
+      <button onClick={onClick} aria-expanded={isOpen} className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer">
+        <span className="text-sm font-semibold">{faq.question}</span>
+        <span className={`w-7 h-7 shrink-0 rounded-full border flex items-center justify-center transition ${isOpen ? "rotate-45 border-emerald-500 bg-emerald-500 text-emerald-950" : "border-border text-muted-foreground"}`}>
+          <Plus className="w-4 h-4" />
+        </span>
+      </button>
+      <AnimatePresence initial={false}>
+        {isOpen && (
+          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
+            <div className="px-5 pb-5">
+              <p className="text-sm leading-relaxed text-muted-foreground">{faq.answer}</p>
+              <button onClick={copyLink} className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-semibold cursor-pointer hover:border-emerald-500/40">
+                {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Link2 className="w-3.5 h-3.5" />}
+                {copied ? "Copied" : "Copy link"}
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }

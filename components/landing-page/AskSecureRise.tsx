@@ -22,9 +22,9 @@ interface AskShillmongerProps {
 }
 
 const FEATURES = [
-    { icon: BookOpen, label: "Bot rules explained in plain words" },
-    { icon: Layers, label: "Plans and pricing side by side" },
-    { icon: Calculator, label: "Lot size, risk & P&L worked out" },
+    { icon: BookOpen, label: "Broker setup & bot rules in plain words" },
+    { icon: Layers, label: "Plans, broker funding & pricing side by side" },
+    { icon: Calculator, label: "Risk limits, position size & P&L worked out" },
 ];
 
 const LANGUAGES = ["English", "Deutsch", "Español", "Français", "Português", "Bahasa Melayu", "日本語", "العربية"];
@@ -40,7 +40,7 @@ export default function AskShillmonger({ onChatClick, onTalkClick }: AskShillmon
                 {/* Header */}
                 <div className="mb-5 md:mb-5">
                     <h2
-                        className={`${montserrat.className} text-3xl font-extrabold tracking-tight md:text-4xl`}
+                        className={`${montserrat.className} text-2xl font-extrabold tracking-tight md:text-3xl`}
                     >
                         Ask Me{" "}
                         <span className="bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 bg-clip-text text-transparent dark:from-emerald-400 dark:via-emerald-300 dark:to-teal-300">
@@ -87,8 +87,8 @@ export default function AskShillmonger({ onChatClick, onTalkClick }: AskShillmon
                                         <Bot size={15} className="text-emerald-600 dark:text-emerald-300" />
                                     </div>
                                     <p className="max-w-[85%] text-sm leading-relaxed text-neutral-700 dark:text-white/80">
-                                        <strong className="font-bold text-neutral-900 dark:text-white">Yes.</strong> We recommend starting on a Capital.com demo
-                                        account so you can watch the bot trade XAUUSD before any real funds are involved.
+                                        <strong className="font-bold text-neutral-900 dark:text-white">Yes.</strong> Start on the free demo account —
+                                        virtual funds, no card — and watch the SR Bot trade Volatility 100 before any real money is involved.
                                     </p>
                                 </motion.div>
 
@@ -101,7 +101,7 @@ export default function AskShillmonger({ onChatClick, onTalkClick }: AskShillmon
                                     className="flex justify-end"
                                 >
                                     <div className="max-w-[85%] rounded-2xl rounded-br-md bg-gradient-to-r from-emerald-600 to-emerald-800 px-4 py-2.5 text-sm font-medium text-emerald-50 shadow-lg shadow-emerald-950/30">
-                                        What lot size risks $300 with a $5 stop on XAUUSD?
+                                        How do I fund my broker account for the bot?
                                     </div>
                                 </motion.div>
 
@@ -117,8 +117,9 @@ export default function AskShillmonger({ onChatClick, onTalkClick }: AskShillmon
                                         <Bot size={15} className="text-emerald-600 dark:text-emerald-300" />
                                     </div>
                                     <p className="max-w-[85%] text-sm leading-relaxed text-neutral-700 dark:text-white/80">
-                                        <strong className="font-bold text-neutral-900 dark:text-white">About 0.60 lots</strong> on a 100 oz contract. Here&apos;s the
-                                        working, so you can check it yourself.
+                                        <strong className="font-bold text-neutral-900 dark:text-white">From your dashboard.</strong> Link your broker
+                                        account, deposit funds, set your risk limits — Stop Loss, Take Profit and daily loss cap — and the bot
+                                        trades Volatility 100 for you. Here&apos;s the setup, so you can check it yourself.
                                     </p>
                                 </motion.div>
                             </div>
@@ -133,32 +134,28 @@ export default function AskShillmonger({ onChatClick, onTalkClick }: AskShillmon
                             >
                                 <div className="border-b border-emerald-800/60 p-4">
                                     <p className={`${montserrat.className} text-xs font-bold text-emerald-50`}>Position size</p>
-                                    <p className={`${plexMono.className} mt-0.5 text-[10px] text-emerald-300`}>XAUUSD · $300.00</p>
-                                    <p className={`${plexMono.className} mt-3 text-[10px] text-emerald-200/60`}>Lot size</p>
-                                    <p className={`${plexMono.className} text-3xl font-semibold text-emerald-50 tracking-tight`}>0.60 lots</p>
+                                    <p className={`${plexMono.className} mt-0.5 text-[10px] text-emerald-300`}>Volatility 100 · $300.00</p>
+                                    <p className={`${plexMono.className} mt-3 text-[10px] text-emerald-200/60`}>Risk limit</p>
+                                    <p className={`${plexMono.className} text-3xl font-semibold text-emerald-50 tracking-tight`}>$300.00</p>
                                 </div>
 
                                 <div className={`${plexMono.className} grid grid-cols-2 gap-3 border-b border-emerald-800/60 p-4 text-[10px]`}>
                                     <div>
-                                        <p className="text-emerald-300/80">Risk</p>
+                                        <p className="text-emerald-300/80">Daily loss cap</p>
                                         <p className="mt-0.5 font-semibold text-emerald-50">$300.00</p>
                                     </div>
                                     <div>
-                                        <p className="text-emerald-300/80">Stop ($ move)</p>
-                                        <p className="mt-0.5 font-semibold text-emerald-50">$5.00</p>
+                                        <p className="text-emerald-300/80">Instrument</p>
+                                        <p className="mt-0.5 font-semibold text-emerald-50">Vol 100</p>
                                     </div>
                                     <div>
-                                        <p className="text-emerald-300/80">Value per $1</p>
-                                        <p className="mt-0.5 font-semibold text-emerald-50">$100.00</p>
-                                    </div>
-                                    <div>
-                                        <p className="text-emerald-300/80">Money at risk</p>
-                                        <p className="mt-0.5 font-semibold text-emerald-50">$300.00</p>
+                                        <p className="text-emerald-300/80">Bot status</p>
+                                        <p className="mt-0.5 font-semibold text-emerald-50">Auto</p>
                                     </div>
                                 </div>
 
                                 <p className={`${plexMono.className} p-4 text-[10px] text-emerald-200/65`}>
-                                    $300 ÷ ($5.00 × 100 oz) = 0.60 lots
+                                    Broker linked → funded → limits set → SR Bot trades Volatility 100 automatically
                                 </p>
                             </motion.div>
                         </div>

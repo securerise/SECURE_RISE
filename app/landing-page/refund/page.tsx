@@ -62,7 +62,7 @@ export default function RefundPolicy() {
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage:
-              "url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=2070&auto=format&fit=crop')",
+              "url('/BANNER_IMG/banner3.jfif')",
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/65 to-black/90" />
@@ -85,7 +85,7 @@ export default function RefundPolicy() {
             transition={{ duration: 0.45 }}
             className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/6 backdrop-blur-sm px-4 py-1.5 mb-6"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 animate-pulse" />
             <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/70">
               Financial Policy
             </span>
@@ -95,10 +95,10 @@ export default function RefundPolicy() {
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="text-4xl md:text-6xl font-black uppercase  tracking-tighter mb-5 text-white leading-none"
+            className="text-2xl md:text-4xl font-black uppercase  tracking-tighter mb-5 text-white leading-none"
           >
             Refund{" "}
-            <span className="text-primary">Policy</span>
+            <span className="text-emerald-600 dark:text-emerald-400">Policy</span>
           </motion.h1>
 
           <motion.p
@@ -124,9 +124,9 @@ export default function RefundPolicy() {
                 aria-label={s.title}
                 className={`h-[3px] rounded-full transition-all duration-300 ${
                   s.id === activeSection
-                    ? "bg-primary w-8"
+                    ? "bg-emerald-600 w-8"
                     : i < activeIndex
-                    ? "bg-primary/40 w-4"
+                    ? "bg-emerald-500/40 w-4"
                     : "bg-white/20 w-4"
                 }`}
               />
@@ -154,7 +154,7 @@ export default function RefundPolicy() {
         {/* ── Sidebar (desktop) ── */}
         <aside className="hidden lg:block w-72 shrink-0">
           <div className="sticky top-32 space-y-1.5">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary mb-5 px-1">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-5 px-1">
               Financial Policy
             </p>
 
@@ -167,7 +167,7 @@ export default function RefundPolicy() {
                   onClick={() => scrollTo(item.id)}
                   className={`group w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium transition-all duration-200 ${
                     isActive
-                      ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
+                      ? "bg-emerald-600 text-white shadow-lg shadow-emerald-500/20"
                       : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                   }`}
                 >
@@ -175,7 +175,7 @@ export default function RefundPolicy() {
                     className={`flex items-center justify-center w-6 h-6 rounded-md text-xs font-mono shrink-0 transition-colors ${
                       isActive
                         ? "bg-white/15 text-white"
-                        : "bg-secondary text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary"
+                        : "bg-secondary text-muted-foreground group-hover:bg-emerald-500/10 group-hover:text-emerald-600 dark:group-hover:text-emerald-400"
                     }`}
                   >
                     {String(i + 1).padStart(2, "0")}
@@ -199,7 +199,7 @@ export default function RefundPolicy() {
               </div>
               <div className="h-[3px] bg-secondary rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-primary rounded-full transition-all duration-500"
+                  className="h-full bg-emerald-600 rounded-full transition-all duration-500"
                   style={{ width: `${((activeIndex + 1) / sections.length) * 100}%` }}
                 />
               </div>
@@ -218,7 +218,7 @@ export default function RefundPolicy() {
                   onClick={() => scrollTo(s.id)}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all shrink-0 ${
                     activeSection === s.id
-                      ? "bg-primary text-primary-foreground"
+                      ? "bg-emerald-600 text-white"
                       : "bg-secondary text-muted-foreground"
                   }`}
                 >
@@ -302,8 +302,8 @@ export default function RefundPolicy() {
                   key={item.number}
                   className="group flex items-start gap-4 p-4 bg-secondary/40 hover:bg-secondary/70 rounded-xl border border-border/40 hover:border-border transition-all duration-200"
                 >
-                  <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary/10 shrink-0 mt-0.5">
-                    <CreditCard className="w-3.5 h-3.5 text-primary" />
+                  <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-500/10 shrink-0 mt-0.5">
+                    <CreditCard className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                   </div>
                   <div>
                     <div className="text-xs font-bold uppercase tracking-wider text-foreground/70 mb-0.5">{item.label}</div>
@@ -328,7 +328,10 @@ export default function RefundPolicy() {
             <Clause number="4.4">
               Early termination of investment cycles is not permitted under normal circumstances. In exceptional cases where early termination may be considered (such as platform-wide technical issues or regulatory changes), Secure Rise reserves the right to process early withdrawals at its sole discretion, subject to applicable fees and adjustments.
             </Clause>
-            <blockquote className="border-l-4 border-primary bg-primary/5 px-6 py-5 rounded-r-2xl text-foreground/80 leading-relaxed text-sm">
+            <Clause number="4.5">
+              Funds held in linked broker accounts and trading outcomes generated by the SR Trading Bot are not eligible for platform refunds. Broker account balances are controlled by the user and managed under the broker's own terms; profits or losses incurred through automated bot trading are the user's responsibility and are not refundable by Secure Rise. Only unused platform balances that have not been allocated to investments or broker funding may be refunded under the standard refund policy.
+            </Clause>
+            <blockquote className="border-l-4 border-emerald-500 bg-emerald-500/5 px-6 py-5 rounded-r-2xl text-foreground/80 leading-relaxed text-sm">
               &ldquo;Once funds are allocated to an investment plan and trading has commenced, they are no longer eligible for refund. Users must wait for the investment cycle to complete before accessing their funds through the standard withdrawal process.&rdquo;
             </blockquote>
           </TermsCard>
@@ -348,16 +351,16 @@ export default function RefundPolicy() {
               Gift transfers and commissions earned from sending gifts are not eligible for refund. Once a gift transfer is completed, it is irreversible. The 5% commission earned by the sender is credited instantly and becomes part of the user's withdrawable balance.
             </Clause>
             {/* Bonus highlight */}
-            <div className="relative overflow-hidden rounded-2xl border border-primary/25 bg-gradient-to-br from-primary/8 via-primary/4 to-transparent p-6">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl pointer-events-none" />
+            <div className="relative overflow-hidden rounded-2xl border border-emerald-500/25 bg-gradient-to-br from-emerald-500/8 via-emerald-500/4 to-transparent p-6">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl pointer-events-none" />
               <div className="flex flex-col lg:flex-row items-start gap-4">
-                <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-primary/15 shrink-0">
-                  <FileText className="w-5 h-5 text-primary" />
+                <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-500/15 shrink-0">
+                  <FileText className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                 </div>
                 <div>
                   <div className="flex items-baseline gap-1.5 mb-1">
-                    <span className="text-3xl font-black text-primary tracking-tight">$20</span>
-                    <span className="text-xs font-semibold uppercase tracking-widest text-primary/70">Bonus Policy</span>
+                    <span className="text-3xl font-black text-emerald-600 dark:text-emerald-400 tracking-tight">$20</span>
+                    <span className="text-xs font-semibold uppercase tracking-widest text-emerald-600/70 dark:text-emerald-400/70">Bonus Policy</span>
                   </div>
                   <p className="text-muted-foreground text-sm leading-relaxed">
                     The welcome bonus is not eligible for independent refund. It becomes withdrawable only when bundled with the payout of your first successful principal investment cycle.
@@ -382,7 +385,7 @@ export default function RefundPolicy() {
               Once confirmed, refunds are processed within 24-48 hours. Cryptocurrency refunds are subject to blockchain confirmation times, which may vary depending on network congestion. Users can track their refund status through their account dashboard or by contacting support.
             </Clause>
             <div className="flex items-center gap-3 p-4 rounded-xl bg-secondary/40 border border-border/50">
-              <Clock className="w-5 h-5 text-primary shrink-0" />
+              <Clock className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
               <p className="text-xs text-muted-foreground leading-relaxed">
                 Refund requests are reviewed within 24-48 hours. Processing takes an additional 24-48 hours after approval. Total turnaround time is typically 2-4 business days from request submission.
               </p>
@@ -419,9 +422,9 @@ export default function RefundPolicy() {
           </TermsCard>
 
           {/* ── CTA footer card ── */}
-          {/* <div className="p-8 md:p-10 bg-primary/5 border border-primary/20 rounded-[1.5rem] text-center">
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 mb-5">
-              <CheckCircle className="w-5 h-5 text-primary" />
+          {/* <div className="p-8 md:p-10 bg-emerald-500/5 border border-emerald-500/20 rounded-[1.5rem] text-center">
+            <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/10 mb-5">
+              <CheckCircle className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
             </div>
             <h4 className="font-black text-2xl  uppercase tracking-tighter mb-2">
               Understand Your Rights
@@ -429,7 +432,7 @@ export default function RefundPolicy() {
             <p className="text-muted-foreground mb-8 max-w-sm mx-auto text-sm">
               By using Secure Rise, you acknowledge that you have read and understood this refund policy.
             </p>
-            <button className="bg-primary cursor-pointer text-primary-foreground px-5 py-3 rounded-xl font-black uppercase  tracking-tighter hover:scale-105 transition-all shadow-lg shadow-primary/20">
+            <button className="bg-emerald-600 cursor-pointer text-white px-5 py-3 rounded-xl font-black uppercase  tracking-tighter hover:scale-105 transition-all shadow-lg shadow-emerald-500/20">
               I Understand
             </button>
           </div> */}
@@ -478,12 +481,12 @@ function TermsCard({
     >
       {/* Card header */}
       <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
-        <span className="text-[10px] font-mono font-bold text-primary/60 tracking-widest leading-none">
+        <span className="text-[10px] font-mono font-bold text-emerald-600/60 dark:text-emerald-400/60 tracking-widest leading-none">
           {number}
         </span>
         <div className="w-px h-4 bg-border" />
-        <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary/10">
-          <Icon className="w-4 h-4 text-primary" />
+        <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10">
+          <Icon className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
         </div>
         <h3 className="text-base font-bold tracking-tight text-foreground">{title}</h3>
       </div>
@@ -498,7 +501,7 @@ function TermsCard({
 function Clause({ number, children }: { number: string; children: React.ReactNode }) {
   return (
     <div className="flex gap-4">
-      <span className="text-[11px] font-bold text-primary/60 uppercase tracking-widest mt-1 shrink-0 w-6">
+      <span className="text-[11px] font-bold text-emerald-600/60 dark:text-emerald-400/60 uppercase tracking-widest mt-1 shrink-0 w-6">
         {number}
       </span>
       <p className="text-muted-foreground leading-relaxed text-sm">{children}</p>

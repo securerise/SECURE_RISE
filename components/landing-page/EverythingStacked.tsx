@@ -21,10 +21,10 @@ const ITEMS = [
     img: "/STACKED/Trading_robot_hovering_over_chart.jpg",
   },
   {
-    highlight: "One",
-    title: "Gold Market",
-    desc: "A single XAUUSD-style Gold feed, clearly labelled as platform-simulated and identical for every user.",
-    label: "Gold specialist",
+    highlight: "Vol 100",
+    title: "Volatility 100 Market",
+    desc: "The bot trades synthetic volatility indices on your funded broker account — starting with Volatility 100, more instruments being added.",
+    label: "Volatility specialist",
     img: "/STACKED/Gold_bars_and_trading.jpg",
   },
   {
@@ -282,13 +282,13 @@ export default function WhyShillmonger() {
         {/* Header */}
         <div className="mb-12 text-left md:mb-5">
           <h2
-            className={`${montserrat.className} mt-5 text-3xl font-black uppercase leading-tight tracking-tight text-foreground md:text-5xl xl:text-3xl`}
+            className={`${montserrat.className} mt-5 text-2xl font-black uppercase leading-tight tracking-tight text-foreground md:text-5xl xl:text-2xl`}
           >
-            Automated Gold trading, fully in view
+            Automated volatility trading, fully in view
           </h2>
           <p className="mt-4 max-w-xl text-base text-muted-foreground md:text-lg">
-            A bot-led Gold experience with transparent rules, strict risk limits and a clearly labelled simulated
-            market. Bots can lose money, and nothing is guaranteed.
+            A bot-led experience on your own broker account with transparent rules, strict risk limits and live
+            visibility into every trade. Trading carries risk, and nothing is guaranteed.
           </p>
         </div>
       </div>
@@ -436,8 +436,8 @@ export default function WhyShillmonger() {
             The line ends where your demo begins
           </h2>
           <p className="mt-3 text-sm text-muted-foreground md:text-base">
-            Create a demo account, activate your bot and watch it work on the simulated Gold market. No real funds
-            involved.
+            Create a free demo account, activate your bot and watch it trade Volatility 100 with virtual funds. No real
+            money involved.
           </p>
         </div>
       </div>

@@ -36,6 +36,7 @@ import {
   Scale,
   Building2,
   Landmark,
+  Bot,
 } from "lucide-react";
 import GiveAway from "@/components/landing-page/GiveAway";
 import Header from "@/components/landing-page/Header";
@@ -57,6 +58,7 @@ const sections = [
   { id: "deposit", title: "Deposit Funds", icon: CreditCard },
   { id: "gift-card", title: "Gift Card Deposit", icon: ShoppingBag },
   { id: "investment", title: "Investment Plans", icon: TrendingUp },
+  { id: "broker-bot", title: "Broker Account & SR Bot", icon: Bot },
   { id: "analytics", title: "Performance Analytics", icon: BarChart2 },
 ];
 
@@ -99,7 +101,7 @@ export default function LearnMorePage() {
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: "url('https://i.postimg.cc/CKFgjjwZ/BANNA.jpg')",
+            backgroundImage: "url('/BANNER_IMG/banner2.jfif')",
           }}
         />
         {/* Dark gradient overlay */}
@@ -123,7 +125,7 @@ export default function LearnMorePage() {
             transition={{ duration: 0.45 }}
             className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/6 backdrop-blur-sm px-4 py-1.5 mb-6"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 animate-pulse" />
             <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/70">
               Platform Guide
             </span>
@@ -133,10 +135,10 @@ export default function LearnMorePage() {
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="text-4xl md:text-6xl font-black uppercase  tracking-tighter mb-5 text-white leading-none"
+            className="text-2xl md:text-4xl font-black uppercase  tracking-tighter mb-5 text-white leading-none"
           >
             Learn{" "}
-            <span className="text-primary">More</span>
+            <span className="text-emerald-600 dark:text-emerald-400">More</span>
           </motion.h1>
 
           <motion.p
@@ -162,9 +164,9 @@ export default function LearnMorePage() {
                 aria-label={s.title}
                 className={`h-[3px] rounded-full transition-all duration-300 ${
                   s.id === activeSection
-                    ? "bg-primary w-8"
+                    ? "bg-emerald-600 w-8"
                     : i < activeIndex
-                    ? "bg-primary/40 w-4"
+                    ? "bg-emerald-500/40 w-4"
                     : "bg-white/20 w-4"
                 }`}
               />
@@ -193,7 +195,7 @@ export default function LearnMorePage() {
         <aside className="hidden lg:block w-72 shrink-0">
           <div className="sticky top-32 space-y-1.5">
             {/* Header label */}
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary mb-5 px-1">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-5 px-1">
               Sections
             </p>
 
@@ -206,7 +208,7 @@ export default function LearnMorePage() {
                   onClick={() => scrollTo(item.id)}
                   className={`group w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium transition-all duration-200 ${
                     isActive
-                      ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
+                      ? "bg-emerald-600 text-white shadow-lg shadow-emerald-500/20"
                       : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                   }`}
                 >
@@ -214,7 +216,7 @@ export default function LearnMorePage() {
                     className={`flex items-center justify-center w-6 h-6 rounded-md text-xs font-mono shrink-0 transition-colors ${
                       isActive
                         ? "bg-white/15 text-white"
-                        : "bg-secondary text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary"
+                        : "bg-secondary text-muted-foreground group-hover:bg-emerald-500/10 group-hover:text-emerald-600 dark:group-hover:text-emerald-400"
                     }`}
                   >
                     {String(i + 1).padStart(2, "0")}
@@ -238,7 +240,7 @@ export default function LearnMorePage() {
               </div>
               <div className="h-[3px] bg-secondary rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-primary rounded-full transition-all duration-500"
+                  className="h-full bg-emerald-600 rounded-full transition-all duration-500"
                   style={{ width: `${((activeIndex + 1) / sections.length) * 100}%` }}
                 />
               </div>
@@ -257,7 +259,7 @@ export default function LearnMorePage() {
                   onClick={() => scrollTo(s.id)}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all shrink-0 ${
                     activeSection === s.id
-                      ? "bg-primary text-primary-foreground"
+                      ? "bg-emerald-600 text-white"
                       : "bg-secondary text-muted-foreground"
                   }`}
                 >
@@ -274,19 +276,19 @@ export default function LearnMorePage() {
           {/* Welcome to Secure Rise Section */}
           <motion.div
             id="welcome"
-            className="scroll-mt-32 bg-gradient-to-br from-primary/10 via-card to-card border border-border rounded-3xl overflow-hidden"
+            className="scroll-mt-32 bg-gradient-to-br from-emerald-500/10 via-card to-card border border-border rounded-3xl overflow-hidden"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.4 }}
           >
             <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
-              <span className="text-[10px] font-mono font-bold text-primary/60 tracking-widest leading-none">
+              <span className="text-[10px] font-mono font-bold text-emerald-600/60 dark:text-emerald-400/60 tracking-widest leading-none">
                 01
               </span>
               <div className="w-px h-4 bg-border" />
-              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary/10">
-                <TrendingUp className="w-4 h-4 text-primary" />
+              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10">
+                <TrendingUp className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               </div>
               <h3 className="text-base font-bold tracking-tight text-foreground">Welcome to Secure Rise</h3>
             </div>
@@ -361,12 +363,12 @@ export default function LearnMorePage() {
             transition={{ duration: 0.4 }}
           >
             <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
-              <span className="text-[10px] font-mono font-bold text-primary/60 tracking-widest leading-none">
+              <span className="text-[10px] font-mono font-bold text-emerald-600/60 dark:text-emerald-400/60 tracking-widest leading-none">
                 02
               </span>
               <div className="w-px h-4 bg-border" />
-              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary/10">
-                <Wallet className="w-4 h-4 text-primary" />
+              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10">
+                <Wallet className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               </div>
               <h3 className="text-base font-bold tracking-tight text-foreground">Payment Methods</h3>
             </div>
@@ -432,7 +434,7 @@ export default function LearnMorePage() {
 
               <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
                 <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-primary" />
+                  <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   Payment Security
                 </h3>
                 <p className="text-xs text-muted-foreground">
@@ -458,12 +460,12 @@ export default function LearnMorePage() {
             transition={{ duration: 0.4 }}
           >
             <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
-              <span className="text-[10px] font-mono font-bold text-primary/60 tracking-widest leading-none">
+              <span className="text-[10px] font-mono font-bold text-emerald-600/60 dark:text-emerald-400/60 tracking-widest leading-none">
                 03
               </span>
               <div className="w-px h-4 bg-border" />
-              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary/10">
-                <Coins className="w-4 h-4 text-primary" />
+              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10">
+                <Coins className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               </div>
               <h3 className="text-base font-bold tracking-tight text-foreground">XP & Rewards System</h3>
             </div>
@@ -608,12 +610,12 @@ export default function LearnMorePage() {
             transition={{ duration: 0.4 }}
           >
             <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
-              <span className="text-[10px] font-mono font-bold text-primary/60 tracking-widest leading-none">
+              <span className="text-[10px] font-mono font-bold text-emerald-600/60 dark:text-emerald-400/60 tracking-widest leading-none">
                 04
               </span>
               <div className="w-px h-4 bg-border" />
-              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary/10">
-                <Gift className="w-4 h-4 text-primary" />
+              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10">
+                <Gift className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               </div>
               <h3 className="text-base font-bold tracking-tight text-foreground">Gift Member</h3>
             </div>
@@ -624,7 +626,7 @@ export default function LearnMorePage() {
 
               <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
                 <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
-                  <Send className="w-4 h-4 text-primary" />
+                  <Send className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   How to Send a Gift
                 </h3>
                 <ul className="text-xs text-muted-foreground space-y-2 list-disc list-inside">
@@ -683,12 +685,12 @@ export default function LearnMorePage() {
             transition={{ duration: 0.4 }}
           >
             <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
-              <span className="text-[10px] font-mono font-bold text-primary/60 tracking-widest leading-none">
+              <span className="text-[10px] font-mono font-bold text-emerald-600/60 dark:text-emerald-400/60 tracking-widest leading-none">
                 05
               </span>
               <div className="w-px h-4 bg-border" />
-              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary/10">
-                <Users className="w-4 h-4 text-primary" />
+              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10">
+                <Users className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               </div>
               <h3 className="text-base font-bold tracking-tight text-foreground">Affiliate Network</h3>
             </div>
@@ -773,12 +775,12 @@ export default function LearnMorePage() {
             transition={{ duration: 0.4 }}
           >
             <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
-              <span className="text-[10px] font-mono font-bold text-primary/60 tracking-widest leading-none">
+              <span className="text-[10px] font-mono font-bold text-emerald-600/60 dark:text-emerald-400/60 tracking-widest leading-none">
                 06
               </span>
               <div className="w-px h-4 bg-border" />
-              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary/10">
-                <ArrowUpRight className="w-4 h-4 text-primary" />
+              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10">
+                <ArrowUpRight className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               </div>
               <h3 className="text-base font-bold tracking-tight text-foreground">Withdraw Funds</h3>
             </div>
@@ -812,7 +814,7 @@ export default function LearnMorePage() {
 
               <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
                 <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-primary" />
+                  <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   Security & Authentication
                 </h3>
                 <p className="text-xs text-muted-foreground">
@@ -848,12 +850,12 @@ export default function LearnMorePage() {
             transition={{ duration: 0.4 }}
           >
             <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
-              <span className="text-[10px] font-mono font-bold text-primary/60 tracking-widest leading-none">
+              <span className="text-[10px] font-mono font-bold text-emerald-600/60 dark:text-emerald-400/60 tracking-widest leading-none">
                 07
               </span>
               <div className="w-px h-4 bg-border" />
-              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary/10">
-                <Trophy className="w-4 h-4 text-primary" />
+              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10">
+                <Trophy className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               </div>
               <h3 className="text-base font-bold tracking-tight text-foreground">Achievements</h3>
             </div>
@@ -912,12 +914,12 @@ export default function LearnMorePage() {
             transition={{ duration: 0.4 }}
           >
             <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
-              <span className="text-[10px] font-mono font-bold text-primary/60 tracking-widest leading-none">
+              <span className="text-[10px] font-mono font-bold text-emerald-600/60 dark:text-emerald-400/60 tracking-widest leading-none">
                 08
               </span>
               <div className="w-px h-4 bg-border" />
-              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary/10">
-                <Flame className="w-4 h-4 text-primary" />
+              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10">
+                <Flame className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               </div>
               <h3 className="text-base font-bold tracking-tight text-foreground">Daily Streak</h3>
             </div>
@@ -985,12 +987,12 @@ export default function LearnMorePage() {
             transition={{ duration: 0.4 }}
           >
             <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
-              <span className="text-[10px] font-mono font-bold text-primary/60 tracking-widest leading-none">
+              <span className="text-[10px] font-mono font-bold text-emerald-600/60 dark:text-emerald-400/60 tracking-widest leading-none">
                 09
               </span>
               <div className="w-px h-4 bg-border" />
-              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary/10">
-                <ShieldCheck className="w-4 h-4 text-primary" />
+              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10">
+                <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               </div>
               <h3 className="text-base font-bold tracking-tight text-foreground">KYC Verification</h3>
             </div>
@@ -1058,12 +1060,12 @@ export default function LearnMorePage() {
             transition={{ duration: 0.4 }}
           >
             <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
-              <span className="text-[10px] font-mono font-bold text-primary/60 tracking-widest leading-none">
+              <span className="text-[10px] font-mono font-bold text-emerald-600/60 dark:text-emerald-400/60 tracking-widest leading-none">
                 10
               </span>
               <div className="w-px h-4 bg-border" />
-              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary/10">
-                <CreditCard className="w-4 h-4 text-primary" />
+              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10">
+                <CreditCard className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               </div>
               <h3 className="text-base font-bold tracking-tight text-foreground">Deposit Funds</h3>
             </div>
@@ -1100,7 +1102,7 @@ export default function LearnMorePage() {
 
               <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
                 <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-primary" />
+                  <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   Security & Processing
                 </h3>
                 <p className="text-xs text-muted-foreground">
@@ -1120,12 +1122,12 @@ export default function LearnMorePage() {
             transition={{ duration: 0.4 }}
           >
             <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
-              <span className="text-[10px] font-mono font-bold text-primary/60 tracking-widest leading-none">
+              <span className="text-[10px] font-mono font-bold text-emerald-600/60 dark:text-emerald-400/60 tracking-widest leading-none">
                 11
               </span>
               <div className="w-px h-4 bg-border" />
-              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary/10">
-                <ShoppingBag className="w-4 h-4 text-primary" />
+              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10">
+                <ShoppingBag className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               </div>
               <h3 className="text-base font-bold tracking-tight text-foreground">Gift Card Deposit</h3>
             </div>
@@ -1190,12 +1192,12 @@ export default function LearnMorePage() {
             transition={{ duration: 0.4 }}
           >
             <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
-              <span className="text-[10px] font-mono font-bold text-primary/60 tracking-widest leading-none">
+              <span className="text-[10px] font-mono font-bold text-emerald-600/60 dark:text-emerald-400/60 tracking-widest leading-none">
                 12
               </span>
               <div className="w-px h-4 bg-border" />
-              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary/10">
-                <TrendingUp className="w-4 h-4 text-primary" />
+              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10">
+                <TrendingUp className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               </div>
               <h3 className="text-base font-bold tracking-tight text-foreground">Investment Plans</h3>
             </div>
@@ -1248,7 +1250,7 @@ export default function LearnMorePage() {
 
               <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
                 <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-primary" />
+                  <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   Investment Security
                 </h3>
                 <p className="text-xs text-muted-foreground">
@@ -1257,6 +1259,86 @@ export default function LearnMorePage() {
               </div>
             </div>
             </motion.div>
+
+          {/* Broker Account & SR Bot Section */}
+          <motion.div
+            id="broker-bot"
+            className="scroll-mt-32 bg-card border border-border rounded-3xl overflow-hidden"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.4 }}
+          >
+            <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
+              <span className="text-[10px] font-mono font-bold text-emerald-600/60 dark:text-emerald-400/60 tracking-widest leading-none">
+                13
+              </span>
+              <div className="w-px h-4 bg-border" />
+              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10">
+                <Bot className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              </div>
+              <h3 className="text-base font-bold tracking-tight text-foreground">Broker Account & SR Trading Bot</h3>
+            </div>
+            <div className="p-5 lg:p-6 space-y-4 text-sm leading-relaxed">
+              <p>
+                Secure Rise gives you two ways to grow your money: invest in a plan and earn daily ROI payouts every 24 hours, or fund your own broker account and let the SR Trading Bot trade it automatically. The bot does the trading — you just watch.
+              </p>
+
+              <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
+                <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                  <Building2 className="w-4 h-4 text-blue-400" />
+                  Broker Accounts
+                </h3>
+                <p className="text-xs text-muted-foreground">
+                  You can link and fund your own broker account directly from your dashboard. Trading is executed on synthetic volatility instruments — currently Volatility 100, with additional instruments being added soon. Your trading capital stays in your broker account under your control.
+                </p>
+              </div>
+
+              <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
+                <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                  <Bot className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  SR Trading Bot
+                </h3>
+                <ul className="text-xs text-muted-foreground space-y-2 list-disc list-inside">
+                  <li>Trades your funded broker account automatically — no manual BUY or SELL tickets</li>
+                  <li>Monitors the market, places orders and manages positions around the clock</li>
+                  <li>Every quote, decision, order and fill is recorded in a transparent activity log</li>
+                  <li>You set the risk limits: Stop Loss, Take Profit, daily loss limit and max positions</li>
+                  <li>Pause or stop the bot at any time — it cannot go beyond what you approve</li>
+                </ul>
+              </div>
+
+              <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
+                <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                  <Zap className="w-4 h-4 text-yellow-400" />
+                  Free Demo, Forever
+                </h3>
+                <p className="text-xs text-muted-foreground">
+                  Try the SR Trading Bot on a demo account with virtual funds before risking real money. The demo is free forever — no card required, no expiry.
+                </p>
+              </div>
+
+              <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
+                <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                  <Gift className="w-4 h-4 text-pink-400" />
+                  Bot Bonus on Investments
+                </h3>
+                <p className="text-xs text-muted-foreground">
+                  Investments of $500 and above include a free SR Trading Bot bonus (30 to 180 days depending on your plan tier). The bonus activates when you fund your broker account, on top of your daily ROI payouts.
+                </p>
+              </div>
+
+              <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-3">
+                <h3 className="text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                  <TrendingUp className="w-4 h-4 text-green-400" />
+                  Daily ROI Investing
+                </h3>
+                <p className="text-xs text-muted-foreground">
+                  Prefer a hands-off option? Invest in a plan and earn daily ROI credited to your account every 24 hours for the full 14-day duration — no broker account or trading required.
+                </p>
+              </div>
+            </div>
+          </motion.div>
 
           {/* Analytics/Performance Section */}
           <motion.div
@@ -1268,12 +1350,12 @@ export default function LearnMorePage() {
             transition={{ duration: 0.4 }}
           >
             <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
-              <span className="text-[10px] font-mono font-bold text-primary/60 tracking-widest leading-none">
-                13
+              <span className="text-[10px] font-mono font-bold text-emerald-600/60 dark:text-emerald-400/60 tracking-widest leading-none">
+                14
               </span>
               <div className="w-px h-4 bg-border" />
-              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary/10">
-                <BarChart2 className="w-4 h-4 text-primary" />
+              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10">
+                <BarChart2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               </div>
               <h3 className="text-base font-bold tracking-tight text-foreground">Performance Analytics</h3>
             </div>

@@ -17,6 +17,8 @@ import {
   FileSearch,
   ChevronRight,
   ArrowRight,
+  Bot,
+  Building2,
 } from "lucide-react";
 
 const sections = [
@@ -33,6 +35,20 @@ const sections = [
     details:
       "By purchasing assets through our platform, you trigger automated trades that top up your daily income consistently, regardless of market conditions. Our algorithms are designed to identify profitable opportunities across multiple asset classes including cryptocurrencies, forex, commodities, and indices. The system continuously learns and adapts to changing market dynamics, optimizing strategies in real-time to maximize returns while minimizing drawdowns.",
     cta: "Our Methodology",
+  },
+  {
+    id: "broker-bot",
+    title: "Broker Accounts & SR Trading Bot",
+    label: "Trading",
+    icon: Bot,
+    image: "/BANNER_IMG/banner4.jfif",
+    stat: "24/7",
+    statLabel: "Automated bot trading",
+    description:
+      "Secure Rise connects you to real broker accounts and a fully automated trading bot. Fund your own broker account and the SR Trading Bot trades it for you — currently on Volatility 100, with more instruments being added. The bot does the work; you just watch.",
+    details:
+      "Two ways to grow your money live side by side on the platform. First, automated bot trading: link and fund your broker account, choose your risk limits — Stop Loss, Take Profit, daily loss limits and max positions — and the SR Bot executes trades around the clock on your behalf, recording every quote, decision, order and fill in a transparent activity log. You can pause or stop the bot at any time. The bot is free to try on a demo account, forever. Second, passive investing: buy an investment plan and earn daily ROI credited to your account every 24 hours for the full 14-day duration — no broker account or manual trading required. Investments of $500 and above also unlock a free SR Bot bonus of 30 to 180 days.",
+    cta: "Meet The Bot",
   },
   {
     id: "bonus",
@@ -154,7 +170,7 @@ export default function AboutUs() {
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage:
-              "url('https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=2070&auto=format&fit=crop')",
+              "url('/BANNER_IMG/banner7.jfif')",
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/65 to-black/90" />
@@ -176,7 +192,7 @@ export default function AboutUs() {
             transition={{ duration: 0.45 }}
             className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/6 backdrop-blur-sm px-4 py-1.5 mb-6"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 animate-pulse" />
             <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/70">
               About Secure Rise
             </span>
@@ -186,10 +202,10 @@ export default function AboutUs() {
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter mb-5 text-white leading-none"
+            className="text-2xl md:text-4xl font-black uppercase italic tracking-tighter mb-5 text-white leading-none"
           >
             Built to{" "}
-            <span className="text-primary">Perform.</span>
+            <span className="text-emerald-600 dark:text-emerald-400">Perform.</span>
           </motion.h1>
 
           <motion.p
@@ -215,9 +231,9 @@ export default function AboutUs() {
                 aria-label={s.title}
                 className={`h-[3px] rounded-full transition-all duration-300 ${
                   s.id === activeSection
-                    ? "bg-primary w-8"
+                    ? "bg-emerald-600 w-8"
                     : i < activeIndex
-                    ? "bg-primary/40 w-4"
+                    ? "bg-emerald-500/40 w-4"
                     : "bg-white/20 w-4"
                 }`}
               />
@@ -243,7 +259,7 @@ export default function AboutUs() {
         {/* ── Sidebar (desktop) ── */}
         <aside className="hidden lg:block w-72 shrink-0">
           <div className="sticky top-32 space-y-1.5">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary mb-5 px-1">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-5 px-1">
               Our Platform
             </p>
 
@@ -256,7 +272,7 @@ export default function AboutUs() {
                   onClick={() => scrollTo(item.id)}
                   className={`group w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium transition-all duration-200 ${
                     isActive
-                      ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
+                      ? "bg-emerald-600 text-white shadow-lg shadow-emerald-500/20"
                       : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                   }`}
                 >
@@ -264,7 +280,7 @@ export default function AboutUs() {
                     className={`flex items-center justify-center w-6 h-6 rounded-md text-xs font-mono shrink-0 transition-colors ${
                       isActive
                         ? "bg-white/15 text-white"
-                        : "bg-secondary text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary"
+                        : "bg-secondary text-muted-foreground group-hover:bg-emerald-500/10 group-hover:text-emerald-600 dark:group-hover:text-emerald-400"
                     }`}
                   >
                     {String(i + 1).padStart(2, "0")}
@@ -288,7 +304,7 @@ export default function AboutUs() {
               </div>
               <div className="h-[3px] bg-secondary rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-primary rounded-full transition-all duration-500"
+                  className="h-full bg-emerald-600 rounded-full transition-all duration-500"
                   style={{ width: `${((activeIndex + 1) / sections.length) * 100}%` }}
                 />
               </div>
@@ -307,7 +323,7 @@ export default function AboutUs() {
                   onClick={() => scrollTo(s.id)}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all shrink-0 ${
                     activeSection === s.id
-                      ? "bg-primary text-primary-foreground"
+                      ? "bg-emerald-600 text-white"
                       : "bg-secondary text-muted-foreground"
                   }`}
                 >
@@ -335,18 +351,18 @@ export default function AboutUs() {
               >
                 {/* Card header */}
                 <div className="flex items-center gap-4 px-5 py-3 lg:py-5 border-b border-border bg-secondary/30">
-                  <span className="text-[10px] font-mono font-bold text-primary/60 tracking-widest leading-none">
+                  <span className="text-[10px] font-mono font-bold text-emerald-600/60 dark:text-emerald-400/60 tracking-widest leading-none">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div className="w-px h-4 bg-border" />
-                  <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-primary/10">
-                    <Icon className="w-4 h-4 text-primary" />
+                  <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10">
+                    <Icon className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   </div>
                   <h3 className="text-base font-bold tracking-tight text-foreground flex-1">
                     {item.title}
                   </h3>
-                  <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-primary">
-                    <span className="h-1 w-1 rounded-full bg-primary/60" />
+                  <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+                    <span className="h-1 w-1 rounded-full bg-emerald-500/60" />
                     {item.label}
                   </span>
                 </div>
@@ -366,7 +382,7 @@ export default function AboutUs() {
 
                     {/* Floating stat chip */}
                     <div className="absolute bottom-4 left-4 bg-black/80 backdrop-blur-sm border border-white/10 rounded-xl px-4 py-3">
-                      <div className="text-xl font-black text-primary tracking-tighter leading-none">
+                      <div className="text-xl font-black text-emerald-600 dark:text-emerald-400 tracking-tighter leading-none">
                         {item.stat}
                       </div>
                       <div className="text-[9px] uppercase tracking-widest text-white/50 mt-0.5 font-medium">
@@ -383,12 +399,12 @@ export default function AboutUs() {
                   {/* Expandable details */}
                   <details className="group/details" open={isDesktop}>
                     <summary className="cursor-pointer list-none">
-                      <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground hover:text-primary transition-colors">
+                      <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
                         Read more
                         <span className="inline-block transition-transform group-open/details:rotate-90">→</span>
                       </span>
                     </summary>
-                    <p className="mt-4 text-sm text-muted-foreground leading-relaxed border-l-2 border-primary/30 pl-4">
+                    <p className="mt-4 text-sm text-muted-foreground leading-relaxed border-l-2 border-emerald-500/30 pl-4">
                       {item.details}
                     </p>
                   </details>
@@ -397,7 +413,7 @@ export default function AboutUs() {
                   <div className="pt-2 border-t border-border/40 flex items-center justify-between">
                     <a
                       href="#"
-                      className="group/link inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] uppercase text-foreground hover:text-primary transition-colors duration-200"
+                      className="group/link inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] uppercase text-foreground hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors duration-200"
                     >
                       {item.cta}
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/link:translate-x-1" />
@@ -412,9 +428,9 @@ export default function AboutUs() {
           })}
 
           {/* ── CTA footer card ── */}
-          <div className="p-8 md:p-10 bg-primary/5 border border-primary/20 rounded-[1.5rem] text-center">
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 mb-5">
-              <ShieldCheck className="w-5 h-5 text-primary" />
+          <div className="p-8 md:p-10 bg-emerald-500/5 border border-emerald-500/20 rounded-[1.5rem] text-center">
+            <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/10 mb-5">
+              <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
             </div>
             <h4 className="font-black text-2xl uppercase tracking-tighter mb-2">
               Ready to Rise?
@@ -424,7 +440,7 @@ export default function AboutUs() {
             </p>
             <a
               href="#"
-              className="inline-flex items-center gap-2 bg-primary cursor-pointer text-primary-foreground px-6 py-3 rounded-xl font-black uppercase tracking-tighter hover:scale-105 transition-all shadow-lg shadow-primary/20"
+              className="inline-flex items-center gap-2 bg-emerald-600 cursor-pointer text-white px-6 py-3 rounded-xl font-black uppercase tracking-tighter hover:scale-105 transition-all shadow-lg shadow-emerald-500/20"
             >
               Get Started
               <ArrowRight className="w-4 h-4" />

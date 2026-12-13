@@ -629,7 +629,7 @@ const faqs = [
   },
   {
     question: "What markets does the bot trade?",
-    answer: "The bot currently trades synthetic volatility indices, starting with Volatility 100, and additional instruments are being added soon. All trading happens inside your linked broker account."
+    answer: "The bot trades synthetic volatility indices — 2-second Volatility Indices including Volatility 100 — which are available 24/7. More instruments are being added. These are not stocks or forex pairs. All trading happens inside your linked broker account."
   },
   {
     question: "Is the demo account really free forever?",
@@ -646,6 +646,82 @@ const faqs = [
   {
     question: "Can I lose money using the SR Trading Bot?",
     answer: "Yes — trading always carries risk, including the risk of loss. The bot executes trades automatically, but you control the risk limits before it starts: Stop Loss, Take Profit, daily loss limit and max positions. We strongly recommend trying the free demo first and starting with conservative limits."
+  },
+  {
+    question: "What is the SECURE RISE broker and trading bot?",
+    answer: "SECURE RISE Broker is our automated trading service. You fund a trading balance, set your risk limits, and the SR Trading Bot executes trades on volatility indices for you — currently the 2-second Volatility Indices including Volatility 100, with more instruments being added. You can also watch every trade live in the terminal."
+  },
+  {
+    question: "How do I activate the free demo bot?",
+    answer: "Go to User Dashboard > Options Trading > Trading Bots and click Activate Demo Bot. The demo is free forever, uses virtual funds only, and gives you the full terminal, transactions and reports — no deposit or payment needed."
+  },
+  {
+    question: "What is the difference between the demo bot and the live bot?",
+    answer: "The demo bot trades virtual demo funds with zero financial risk and never expires. The live bot trades your real money and requires a paid plan plus a funded live trading balance."
+  },
+  {
+    question: "How much does the live trading bot cost?",
+    answer: "Live Trading Bot is $500 for 5 months (about $100/month) and Live Trading Bot Pro is $1,000 for 12 months (about $83/month). The price is deducted from your account balance when you confirm the purchase. This purchase is not refundable."
+  },
+  {
+    question: "How do I buy and activate the live bot?",
+    answer: "Make sure your account balance covers the plan price, go to User Dashboard > Options Trading > Trading Bots, choose Standard or Pro, click Purchase Live Bot and confirm. The plan activates immediately and the bot is ready in the trading terminal."
+  },
+  {
+    question: "How does money flow on the platform?",
+    answer: "You deposit crypto into your main account balance. From there you can: (1) activate investment plans for daily ROI, (2) purchase the live trading bot, (3) send gifts, or (4) transfer funds to your live trading balance where the bot actually trades. Profits from trading stay in your live trading balance until you transfer them back to your account balance."
+  },
+  {
+    question: "How do I deposit funds?",
+    answer: "Go to User Dashboard > Fund Account > Deposit, choose a supported cryptocurrency (USDT TRC20, Bitcoin, USDC ERC20 and more), send the exact amount to the displayed wallet address, and your account balance is credited after blockchain confirmation — usually within minutes."
+  },
+  {
+    question: "How do I move money into my live trading balance?",
+    answer: "Open User Dashboard > Options Trading > Portfolio and tap the Transfer button. Choose Account → Live trading, enter the amount and confirm. The transfer is instant and internal — no blockchain transaction or fee is involved."
+  },
+  {
+    question: "Can I move money back from live trading to my account?",
+    answer: "Yes. In the Portfolio page, use the same Transfer button and choose Live trading → Account. Funds return to your main account balance instantly, where you can withdraw them or use them for investments."
+  },
+  {
+    question: "What risk settings can I configure?",
+    answer: "In the trading terminal you can set the stake per trade, an optional take profit target, an optional stop loss limit, and an optional Martingale mode that raises the stake after each loss and resets on a win. You can also start, pause and stop the bot at any time."
+  },
+  {
+    question: "Is there a demo version of the live bot?",
+    answer: "Yes — the demo bot is completely free forever. It trades virtual funds on the same volatility indices so you can learn how the bot behaves before risking real money."
+  },
+  {
+    question: "Can the bot lose money?",
+    answer: "Yes. Trading always carries risk and the bot can lose money — a long losing streak can drain your trading balance. Only trade with funds you can afford to lose, and always set a stop loss."
+  },
+  {
+    question: "Where do I see my trading results?",
+    answer: "The Options Trading section has a Portfolio page (balances and transfers), a Terminal (live bot activity and charts), and a Transactions page with your full trade history. The bot plan also includes detailed reports with CSV download."
+  },
+  {
+    question: "Do I need a separate broker account with another company?",
+    answer: "No. Your SECURE RISE broker account is built into the platform — there is nothing external to open. Your dashboard manages your account balance, live trading balance and bot subscription in one place."
+  },
+  {
+    question: "How do I withdraw money earned from trading?",
+    answer: "First transfer funds from your live trading balance back to your account balance in the Portfolio page. Then go to Fund Account > Payout/Withdraw and request a withdrawal to your preferred method. Standard network fees may apply."
+  },
+  {
+    question: "Are there fees for transferring between balances?",
+    answer: "No. Moving funds between your account balance and live trading balance is an internal transfer — it is instant and free."
+  },
+  {
+    question: "What happens when my live bot plan expires?",
+    answer: "The bot subscription runs for the plan duration (5 or 12 months) from activation. When it expires you can purchase again from the Trading Bots page. Any funds remaining in your live trading balance stay yours and can be transferred back anytime."
+  },
+  {
+    question: "Can I pause the bot?",
+    answer: "Yes. From the trading terminal you can pause, resume or stop the bot at any time. While paused no new trades are opened."
+  },
+  {
+    question: "Is live bot trading available right now?",
+    answer: "Yes. Purchase a live plan, transfer funds to your live trading balance, configure your risk settings in the terminal, and start the bot. If live execution is temporarily unavailable you will see a notice on the Trading Bots page — the free demo bot is always available meanwhile."
   }
 ];
 

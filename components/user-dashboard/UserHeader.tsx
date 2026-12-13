@@ -561,7 +561,7 @@ export default function UserHeader({
   return (
     <>
       <header
-        className={`h-15 lg:h-15 border-b flex items-center justify-between gap-4 px-4 sm:px-10 backdrop-blur-md sticky top-0 z-50 ${HEADER_SURFACE}`}
+        className={`h-15 border-b flex items-center justify-between gap-4 px-4 sm:px-10 backdrop-blur-md sticky top-0 z-50 max-md:fixed max-md:inset-x-0 ${HEADER_SURFACE}`}
       >
         <div className="flex items-center gap-3 flex-shrink-0">
           <button

@@ -67,7 +67,7 @@ export default function UserDashboardLayout({
   return (
     <MainContentLoadingContext.Provider value={handlePendingChange}>
       <ActivityTracker />
-      <div className="flex h-dvh w-full overflow-hidden bg-background">
+      <div className="flex h-screen w-full overflow-hidden bg-background supports-[height:100dvh]:h-dvh">
         {/* 1. Left Sidebar (Takes full screen height on desktop) */}
         <UserSidebar
           sidebarOpen={leftSidebarOpen}
@@ -75,7 +75,8 @@ export default function UserDashboardLayout({
         />
 
         {/* 2. Main Area Wrapper (Holds Header + Page Content) */}
-        <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+        {/* pt-15 reserves space for the fixed mobile header (below md) */}
+        <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden pt-15 md:pt-0">
           {/* Header - Always stays visible */}
           <div className="relative z-40 w-full shrink-0">
             <UserHeader

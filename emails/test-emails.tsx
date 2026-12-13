@@ -89,7 +89,7 @@ const testData = {
     userEmail: 'john.doe@example.com',
     amount: 1000,
     paymentMethod: 'Bank Transfer',
-    proofImage: 'https://i.postimg.cc/0NK6BRV6/favicon-ico.png',
+    proofImage: `${process.env.NEXT_PUBLIC_APP_URL || 'https://securerise.com'}/email-logo.png`,
     transactionId: 'TXN123456'
   },
   withdrawalNotification: {
@@ -113,7 +113,7 @@ const testData = {
     amount: 100,
     currency: 'USD',
     code: 'AMZN-GIFT-123456',
-    cardImage: 'https://i.postimg.cc/0NK6BRV6/favicon-ico.png',
+    cardImage: `${process.env.NEXT_PUBLIC_APP_URL || 'https://securerise.com'}/email-logo.png`,
     transactionId: 'GIFT345678'
   }
 };

@@ -1,4 +1,5 @@
 import { Section, Text, Hr } from '@react-email/components';
+import { BRAND_COLORS } from './brand';
 
 interface EmailFooterProps {
   userEmail?: string;
@@ -13,20 +14,20 @@ export const EmailFooter: React.FC<EmailFooterProps> = ({
     <>
       <Hr 
         style={{
-          borderColor: '#e4e4e7',
+          borderColor: BRAND_COLORS.border,
           marginTop: '40px',
           marginBottom: '24px',
         }}
       />
       <Section style={{ textAlign: 'center' }}>
-        <Text style={{ color: '#71717a', fontSize: '13px', margin: 0 }}>
+        <Text style={{ color: BRAND_COLORS.muted, fontSize: '13px', margin: 0 }}>
           Best regards,<br />
-          <strong style={{ color: '#09090b' }}>The Secure Rise Team</strong>
+          <strong style={{ color: BRAND_COLORS.deepGreen }}>The Secure Rise Team</strong>
         </Text>
         {userEmail && (
           <Text 
             style={{
-              color: '#71717a',
+              color: BRAND_COLORS.muted,
               fontSize: '11px',
               marginTop: '20px',
               marginBottom: 0,
@@ -39,7 +40,7 @@ export const EmailFooter: React.FC<EmailFooterProps> = ({
         {showUnsubscribe && (
           <Text 
             style={{
-              color: '#71717a',
+              color: BRAND_COLORS.muted,
               fontSize: '11px',
               marginTop: '16px',
               marginBottom: 0,
@@ -48,7 +49,7 @@ export const EmailFooter: React.FC<EmailFooterProps> = ({
             <a 
               href="#" 
               style={{ 
-                color: '#71717a', 
+                color: BRAND_COLORS.muted, 
                 textDecoration: 'underline' 
               }}
             >

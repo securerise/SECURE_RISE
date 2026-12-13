@@ -34,13 +34,16 @@ export const CheapPlanActivationEmail: React.FC<CheapPlanActivationEmailProps> =
               font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
               margin: 0;
               padding: 0;
-              background-color: #ffffff;
+              background-color: #f3f6f4;
               color: #000000;
             }
             .container {
               max-width: 600px;
               margin: 0 auto;
-              padding: 40px 20px;
+              padding: 40px 32px;
+              background-color: #ffffff;
+              border: 1px solid #e2e8e6;
+              border-radius: 24px;
             }
             .logo {
               margin-bottom: 40px;
@@ -48,15 +51,16 @@ export const CheapPlanActivationEmail: React.FC<CheapPlanActivationEmailProps> =
             .title {
               font-size: 24px;
               font-weight: 600;
+              color: #0d3b2e;
               margin-bottom: 16px;
             }
             .subtitle {
               font-size: 14px;
-              color: #71717a;
+              color: #64748b;
               margin-bottom: 24px;
             }
             .highlight-box {
-              background: linear-gradient(135deg, #229ED9 0%, #1a7ab8 100%);
+              background: linear-gradient(135deg, #059669 0%, #047857 100%);
               color: white;
               padding: 32px;
               border-radius: 16px;
@@ -79,9 +83,9 @@ export const CheapPlanActivationEmail: React.FC<CheapPlanActivationEmailProps> =
             .footer {
               margin-top: 60px;
               padding-top: 20px;
-              border-top: 1px solid #e5e5e5;
+              border-top: 1px solid #e2e8e6;
               font-size: 12px;
-              color: #666666;
+              color: #64748b;
             }
             .details {
               margin: 20px 0;
@@ -89,7 +93,7 @@ export const CheapPlanActivationEmail: React.FC<CheapPlanActivationEmailProps> =
               line-height: 1.6;
             }
             .returns {
-              background-color: #f4f4f5;
+              background-color: #f0fdf4;
               padding: 24px;
               border-radius: 12px;
               margin: 24px 0;
@@ -108,16 +112,16 @@ export const CheapPlanActivationEmail: React.FC<CheapPlanActivationEmailProps> =
             .return-row:last-child {
               margin-bottom: 0;
               padding-top: 12px;
-              border-top: 1px solid #e4e4e7;
+              border-top: 1px solid #e2e8e6;
             }
             .return-label {
-              color: #71717a;
+              color: #64748b;
             }
             .return-value {
               font-weight: 600;
             }
             .positive {
-              color: #22c55e;
+              color: #059669;
             }
             .feature-list {
               margin: 24px 0;
@@ -129,7 +133,7 @@ export const CheapPlanActivationEmail: React.FC<CheapPlanActivationEmailProps> =
             }
             .badge {
               display: inline-block;
-              background-color: #229ED9;
+              background-color: #059669;
               color: white;
               padding: 4px 12px;
               border-radius: 12px;
@@ -143,15 +147,19 @@ export const CheapPlanActivationEmail: React.FC<CheapPlanActivationEmailProps> =
         </style>
       </Head>
       <Preview>Welcome Bonus Plan Activated - $20 → $10,000</Preview>
-      <Body style={{ backgroundColor: '#ffffff', margin: 0, padding: 0 }}>
+      <Body style={{ backgroundColor: '#f3f6f4', margin: 0, padding: '40px 16px' }}>
         <Container className="container">
-          <Img 
-            src="https://i.postimg.cc/0NK6BRV6/favicon-ico.png" 
-            alt="Secure Rise" 
-            width="32" 
-            height="32"
-            className="logo"
-          />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '32px' }}>
+            <Img
+              src={`${process.env.NEXT_PUBLIC_APP_URL || 'https://securerise.com'}/email-logo.png`}
+              alt="Secure Rise"
+              width="44"
+              height="44"
+            />
+            <Text style={{ fontSize: '18px', fontWeight: 800, letterSpacing: '0.12em', color: '#0d3b2e', margin: 0 }}>
+              SECURE RISE
+            </Text>
+          </div>
           
           <Text className="title">🎉 Welcome Bonus Plan Activated!</Text>
           <Text className="subtitle">Congratulations {username}! Your exclusive $20 Welcome Bonus has been successfully activated.</Text>
@@ -223,7 +231,7 @@ export const CheapPlanActivationEmail: React.FC<CheapPlanActivationEmailProps> =
           </div>
           
           <Text style={{ textAlign: 'center', margin: '24px 0', fontWeight: '600' }}>
-            💰 Total Return: <span style={{ color: '#22c55e', fontSize: '20px' }}>${totalReturn.toFixed(2)}</span>
+            💰 Total Return: <span style={{ color: '#059669', fontSize: '20px' }}>${totalReturn.toFixed(2)}</span>
           </Text>
           
           <Text style={{ textAlign: 'center', margin: '24px 0', fontSize: '14px', opacity: 0.9 }}>
@@ -238,7 +246,7 @@ export const CheapPlanActivationEmail: React.FC<CheapPlanActivationEmailProps> =
           <Section className="footer">
             <Text>
               Secure Rise<br />
-              <a href={`${process.env.NEXT_PUBLIC_APP_URL}/user-dashboard/dashboard`} style={{ color: '#666666', textDecoration: 'underline' }}>Dashboard</a> • <a href="#" style={{ color: '#666666', textDecoration: 'underline' }}>Help Center</a>
+              <a href={`${process.env.NEXT_PUBLIC_APP_URL}/user-dashboard/dashboard`} style={{ color: '#64748b', textDecoration: 'underline' }}>Dashboard</a> • <a href="#" style={{ color: '#64748b', textDecoration: 'underline' }}>Help Center</a>
             </Text>
             <Text style={{ marginTop: '16px' }}>
               This email was sent to {userEmail}.<br />

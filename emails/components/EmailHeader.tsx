@@ -1,4 +1,5 @@
 import { Section, Img, Heading, Text } from '@react-email/components';
+import { LOGO_URL, BRAND_COLORS } from './brand';
 
 interface EmailHeaderProps {
   title: string;
@@ -14,22 +15,34 @@ export const EmailHeader: React.FC<EmailHeaderProps> = ({
   return (
     <Section style={{ textAlign: 'center', marginBottom: '32px' }}>
       {showLogo && (
-        <Img
-          src="https://i.postimg.cc/0NK6BRV6/favicon-ico.png"
-          alt="Secure Rise Logo"
-          width={80}
-          height={80}
-          style={{
-            marginBottom: '12px',
-            display: 'block',
-            marginLeft: 'auto',
-            marginRight: 'auto'
-          }}
-        />
+        <div style={{ marginBottom: '16px' }}>
+          <Img
+            src={LOGO_URL}
+            alt="Secure Rise Logo"
+            width={64}
+            height={64}
+            style={{
+              display: 'block',
+              marginLeft: 'auto',
+              marginRight: 'auto'
+            }}
+          />
+          <Text
+            style={{
+              fontSize: '13px',
+              fontWeight: 800,
+              letterSpacing: '0.14em',
+              color: BRAND_COLORS.deepGreen,
+              margin: '10px 0 0 0',
+            }}
+          >
+            SECURE RISE
+          </Text>
+        </div>
       )}
       <Heading
         style={{
-          color: '#09090b',
+          color: BRAND_COLORS.deepGreen,
           fontSize: '26px',
           fontWeight: 700,
           letterSpacing: '-0.025em',
@@ -43,7 +56,7 @@ export const EmailHeader: React.FC<EmailHeaderProps> = ({
       {subtitle && (
         <Text
           style={{
-            color: '#71717a',
+            color: BRAND_COLORS.muted,
             fontSize: '15px',
             margin: 0,
             marginBottom: '24px',

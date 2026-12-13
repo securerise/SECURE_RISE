@@ -14,10 +14,10 @@ export const EmailLayout: React.FC<EmailLayoutProps> = ({ children, preview }) =
             body {
               font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
               line-height: 1.6;
-              color: #09090b;
+              color: #334155;
               margin: 0;
               padding: 0;
-              background-color: #fafafa;
+              background-color: #f3f6f4;
             }
             @media (max-width: 600px) {
               .mobile-container {
@@ -34,16 +34,16 @@ export const EmailLayout: React.FC<EmailLayoutProps> = ({ children, preview }) =
         </style>
       </Head>
       {preview && <Preview>{preview}</Preview>}
-      <Body style={{ backgroundColor: '#fafafa', margin: 0, padding: '20px 0' }}>
+      <Body style={{ backgroundColor: '#f3f6f4', margin: 0, padding: '40px 16px' }}>
         <Container 
           style={{
             maxWidth: '600px',
             margin: '0 auto',
             backgroundColor: '#ffffff',
-            border: '1px solid #e4e4e7',
+            border: '1px solid #e2e8e6',
             borderRadius: '24px',
-            padding: '40px',
-            boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)',
+            padding: '40px 32px',
+            boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.08)',
           }}
           className="mobile-container"
         >

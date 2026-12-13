@@ -1,4 +1,5 @@
 import { Section, Img, Text } from '@react-email/components';
+import { APP_URL, BRAND_COLORS } from './brand';
 
 interface HeroSectionProps {
   imageUrl?: string;
@@ -8,7 +9,7 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ 
-  imageUrl = "https://i.postimg.cc/N0kZzpSB/securerise.png",
+  imageUrl = `${APP_URL}/securerise.png`,
   title,
   subtitle,
   showImage = true 
@@ -35,7 +36,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           style={{
             fontSize: '20px',
             fontWeight: 600,
-            color: '#09090b',
+            color: BRAND_COLORS.deepGreen,
             margin: '16px 0 8px 0',
           }}
         >
@@ -46,7 +47,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <Text
           style={{
             fontSize: '14px',
-            color: '#71717a',
+            color: BRAND_COLORS.muted,
             margin: '0',
           }}
         >

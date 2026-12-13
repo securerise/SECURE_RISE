@@ -1,4 +1,5 @@
 import { Button } from '@react-email/components';
+import { BRAND_COLORS } from './brand';
 
 interface CTAButtonProps {
   href: string;
@@ -28,15 +29,16 @@ export const CTAButton: React.FC<CTAButtonProps> = ({
 
     const variants = {
       primary: {
-        backgroundColor: '#09090b',
+        backgroundColor: BRAND_COLORS.deepGreen,
         color: '#ffffff',
       },
       secondary: {
-        backgroundColor: '#f4f4f5',
-        color: '#09090b',
+        backgroundColor: BRAND_COLORS.emeraldTint,
+        color: BRAND_COLORS.deepGreen,
+        border: `1px solid ${BRAND_COLORS.emerald}`,
       },
       success: {
-        backgroundColor: '#22c55e',
+        backgroundColor: BRAND_COLORS.emerald,
         color: '#ffffff',
       },
       danger: {
@@ -45,7 +47,7 @@ export const CTAButton: React.FC<CTAButtonProps> = ({
       },
       warning: {
         backgroundColor: '#f59e0b',
-        color: '#09090b',
+        color: BRAND_COLORS.deepGreen,
       },
     };
 

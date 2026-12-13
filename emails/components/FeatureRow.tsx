@@ -1,4 +1,5 @@
 import { Section, Text } from '@react-email/components';
+import { BRAND_COLORS } from './brand';
 
 interface FeatureRowProps {
   icon?: string;
@@ -18,13 +19,13 @@ export const FeatureRow: React.FC<FeatureRowProps> = ({
         alignItems: 'flex-start',
         margin: '16px 0',
         padding: '16px',
-        border: '1px solid #f4f4f5',
+        border: `1px solid ${BRAND_COLORS.border}`,
         borderRadius: '12px',
       }}
     >
       <div
         style={{
-          backgroundColor: '#09090b',
+          backgroundColor: BRAND_COLORS.deepGreen,
           color: 'white',
           width: '20px',
           height: '20px',
@@ -43,7 +44,7 @@ export const FeatureRow: React.FC<FeatureRowProps> = ({
           style={{
             fontWeight: 600,
             margin: '0 0 4px 0',
-            color: '#09090b',
+            color: BRAND_COLORS.deepGreen,
           }}
         >
           {title}
@@ -51,7 +52,7 @@ export const FeatureRow: React.FC<FeatureRowProps> = ({
         <Text
           style={{
             fontSize: '14px',
-            color: '#71717a',
+            color: BRAND_COLORS.muted,
             margin: 0,
           }}
         >

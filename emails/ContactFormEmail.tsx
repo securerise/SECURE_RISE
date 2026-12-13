@@ -28,17 +28,16 @@ export const ContactFormEmail: React.FC<ContactFormEmailProps> = ({
               font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
               margin: 0;
               padding: 0;
-              background-color: #fafafa;
-              color: #09090b;
+              background-color: #f3f6f4;
+              color: #0d3b2e;
             }
             .container {
               max-width: 600px;
               margin: 0 auto;
-              padding: 40px 20px;
+              padding: 40px 32px;
               background-color: #ffffff;
-              border: 1px solid #e4e4e7;
+              border: 1px solid #e2e8e6;
               border-radius: 24px;
-              box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
             }
             .logo {
               margin-bottom: 32px;
@@ -52,17 +51,17 @@ export const ContactFormEmail: React.FC<ContactFormEmailProps> = ({
               font-size: 26px;
               font-weight: 700;
               margin-bottom: 8px;
-              color: #09090b;
+              color: #0d3b2e;
               letter-spacing: -0.025em;
             }
             .subtitle {
               font-size: 15px;
-              color: #71717a;
+              color: #64748b;
               margin-bottom: 24px;
             }
             .info-box {
-              background-color: #f4f4f5;
-              border: 1px solid #e4e4e7;
+              background-color: #f0fdf4;
+              border: 1px solid #e2e8e6;
               border-radius: 12px;
               padding: 24px;
               margin: 24px 0;
@@ -72,19 +71,19 @@ export const ContactFormEmail: React.FC<ContactFormEmailProps> = ({
               font-weight: 600;
               text-transform: uppercase;
               letter-spacing: 0.1em;
-              color: #71717a;
+              color: #64748b;
               margin-bottom: 4px;
             }
             .info-value {
               font-size: 15px;
               font-weight: 600;
-              color: #09090b;
+              color: #0d3b2e;
               word-break: break-all;
             }
             .info-row {
               margin-bottom: 16px;
               padding-bottom: 16px;
-              border-bottom: 1px solid #e4e4e7;
+              border-bottom: 1px solid #e2e8e6;
             }
             .info-row:last-child {
               margin-bottom: 0;
@@ -94,20 +93,20 @@ export const ContactFormEmail: React.FC<ContactFormEmailProps> = ({
             .message-content {
               font-size: 15px;
               line-height: 1.6;
-              color: #09090b;
+              color: #0d3b2e;
               white-space: pre-wrap;
             }
             .footer {
               margin-top: 40px;
               padding-top: 24px;
-              border-top: 1px solid #e4e4e7;
+              border-top: 1px solid #e2e8e6;
               text-align: center;
               font-size: 13px;
-              color: #71717a;
+              color: #64748b;
             }
             .reason-badge {
               display: inline-block;
-              background-color: #229ED9;
+              background-color: #059669;
               color: white;
               padding: 8px 16px;
               border-radius: 20px;
@@ -121,15 +120,18 @@ export const ContactFormEmail: React.FC<ContactFormEmailProps> = ({
         </style>
       </Head>
       <Preview>New Contact Form Submission - {fullName}</Preview>
-      <Body style={{ backgroundColor: '#fafafa', margin: 0, padding: 0 }}>
+      <Body style={{ backgroundColor: '#f3f6f4', margin: 0, padding: '40px 16px' }}>
         <Container className="container">
           <div className="logo">
             <Img 
-              src="https://i.postimg.cc/0NK6BRV6/favicon-ico.png" 
+              src={`${process.env.NEXT_PUBLIC_APP_URL || 'https://securerise.vercel.app'}/email-logo.png`} 
               alt="Secure Rise" 
               width="64" 
               height="64"
             />
+            <Text style={{ fontSize: '18px', fontWeight: 800, letterSpacing: '0.12em', color: '#0d3b2e', margin: '12px 0 0 0' }}>
+              SECURE RISE
+            </Text>
           </div>
           
           <div className="header">
@@ -164,16 +166,16 @@ export const ContactFormEmail: React.FC<ContactFormEmailProps> = ({
             </div>
           </div>
           
-          <Hr style={{ margin: '32px 0', border: 'none', borderTop: '1px solid #e4e4e7' }} />
+          <Hr style={{ margin: '32px 0', border: 'none', borderTop: '1px solid #e2e8e6' }} />
           
-          <Text style={{ fontSize: '14px', color: '#71717a', textAlign: 'center' }}>
+          <Text style={{ fontSize: '14px', color: '#64748b', textAlign: 'center' }}>
             Please review this inquiry and respond to the user as soon as possible.
           </Text>
           
           <Section className="footer">
             <Text>
               Secure Rise Contact Form<br />
-              <a href={`${process.env.NEXT_PUBLIC_APP_URL}/landing-page/contact-us`} style={{ color: '#229ED9', textDecoration: 'none', fontWeight: 600 }}>View Contact Page</a> • <a href={`${process.env.NEXT_PUBLIC_APP_URL}/admin/dashboard`} style={{ color: '#229ED9', textDecoration: 'none', fontWeight: 600 }}>Admin Dashboard</a>
+              <a href={`${process.env.NEXT_PUBLIC_APP_URL}/landing-page/contact-us`} style={{ color: '#059669', textDecoration: 'none', fontWeight: 600 }}>View Contact Page</a> • <a href={`${process.env.NEXT_PUBLIC_APP_URL}/admin/dashboard`} style={{ color: '#059669', textDecoration: 'none', fontWeight: 600 }}>Admin Dashboard</a>
             </Text>
             <Text style={{ marginTop: '16px', fontSize: '11px' }}>
               &copy; 2026 Secure Rise. All rights reserved.

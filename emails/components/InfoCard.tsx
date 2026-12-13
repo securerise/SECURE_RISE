@@ -1,4 +1,5 @@
 import { Section, Text } from '@react-email/components';
+import { BRAND_COLORS } from './brand';
 
 interface InfoCardProps {
   label: string;
@@ -23,11 +24,11 @@ export const InfoCard: React.FC<InfoCardProps> = ({
 
     const variants = {
       default: {
-        backgroundColor: '#f4f4f5',
-        border: '1px solid #e4e4e7',
+        backgroundColor: BRAND_COLORS.emeraldTint,
+        border: `1px solid ${BRAND_COLORS.border}`,
       },
       success: {
-        backgroundColor: '#22c55e',
+        backgroundColor: BRAND_COLORS.emerald,
         color: '#ffffff',
       },
       danger: {
@@ -36,7 +37,7 @@ export const InfoCard: React.FC<InfoCardProps> = ({
       },
       warning: {
         backgroundColor: '#f59e0b',
-        color: '#09090b',
+        color: BRAND_COLORS.deepGreen,
       },
     };
 
@@ -71,7 +72,7 @@ export const InfoCard: React.FC<InfoCardProps> = ({
       return { ...baseStyle, color: '#ffffff' };
     }
 
-    return { ...baseStyle, color: '#09090b' };
+    return { ...baseStyle, color: BRAND_COLORS.deepGreen };
   };
 
   return (

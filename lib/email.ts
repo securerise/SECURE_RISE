@@ -230,7 +230,7 @@ export const sendWithdrawalStatusEmail = async (userEmail: string, withdrawalDat
   status: 'approved' | 'rejected';
   rejectionReason?: string;
 }) => {
-  const logoUrl = 'https://i.postimg.cc/0NK6BRV6/favicon-ico.png';
+  const logoUrl = `${process.env.NEXT_PUBLIC_APP_URL || 'https://securerise.com'}/email-logo.png`;
   const isApproved = withdrawalData.status === 'approved';
 
   const htmlContent = `
@@ -244,15 +244,15 @@ export const sendWithdrawalStatusEmail = async (userEmail: string, withdrawalDat
         body {
           font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
           line-height: 1.6;
-          color: #09090b;
+          color: #0d3b2e;
           max-width: 600px;
           margin: 0 auto;
-          padding: 20px;
-          background-color: #fafafa;
+          padding: 40px 16px;
+          background-color: #f3f6f4;
         }
         .container {
           background: #ffffff;
-          border: 1px solid #e4e4e7;
+          border: 1px solid #e2e8e6;
           border-radius: 24px;
           padding: 40px;
           box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
@@ -267,19 +267,19 @@ export const sendWithdrawalStatusEmail = async (userEmail: string, withdrawalDat
           margin-bottom: 12px;
         }
         .title {
-          color: #09090b;
+          color: #0d3b2e;
           font-size: 26px;
           font-weight: 700;
           letter-spacing: -0.025em;
           margin-bottom: 8px;
         }
         .subtitle {
-          color: #71717a;
+          color: #64748b;
           font-size: 15px;
           margin-bottom: 24px;
         }
         .status-box {
-          background: ${isApproved ? '#22c55e' : '#ef4444'};
+          background: ${isApproved ? '#059669' : '#ef4444'};
           color: white;
           padding: 32px;
           border-radius: 16px;
@@ -311,7 +311,7 @@ export const sendWithdrawalStatusEmail = async (userEmail: string, withdrawalDat
           margin: 24px 0;
         }
         .info-item {
-          background: #f4f4f5;
+          background: #f0fdf4;
           padding: 16px;
           border-radius: 12px;
         }
@@ -338,7 +338,7 @@ export const sendWithdrawalStatusEmail = async (userEmail: string, withdrawalDat
         }
         .cta-button {
           display: block;
-          background: #09090b;
+          background: #0d3b2e;
           color: #ffffff !important;
           padding: 16px 32px;
           text-decoration: none;
@@ -353,17 +353,18 @@ export const sendWithdrawalStatusEmail = async (userEmail: string, withdrawalDat
           text-align: center;
           margin-top: 40px;
           padding-top: 24px;
-          border-top: 1px solid #e4e4e7;
-          color: #71717a;
+          border-top: 1px solid #e2e8e6;
+          color: #64748b;
           font-size: 13px;
         }
-        strong { color: #09090b; }
+        strong { color: #0d3b2e; }
       </style>
     </head>
     <body>
       <div class="container">
         <div class="header">
           <img src="${logoUrl}" alt="Secure Rise Logo" class="logo">
+          <div style="font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: #0d3b2e; margin-bottom: 8px;">SECURE RISE</div>
           <h1 class="title">Withdrawal ${isApproved ? 'Approved' : 'Rejected'}</h1>
           <p class="subtitle">Your withdrawal request has been reviewed</p>
         </div>
@@ -762,7 +763,7 @@ export const sendCheapPlanActivationEmail = async (userEmail: string, investment
 };
 
 export const sendBroadcastEmail = async (recipientEmails: string[], subject: string, body: string) => {
-  const logoUrl = 'https://i.postimg.cc/0NK6BRV6/favicon-ico.png';
+  const logoUrl = `${process.env.NEXT_PUBLIC_APP_URL || 'https://securerise.com'}/email-logo.png`;
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://securerise.com';
 
   const htmlContent = `
@@ -776,15 +777,15 @@ export const sendBroadcastEmail = async (recipientEmails: string[], subject: str
         body {
           font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
           line-height: 1.6;
-          color: #09090b;
+          color: #0d3b2e;
           max-width: 600px;
           margin: 0 auto;
-          padding: 20px;
-          background-color: #fafafa;
+          padding: 40px 16px;
+          background-color: #f3f6f4;
         }
         .container {
           background: #ffffff;
-          border: 1px solid #e4e4e7;
+          border: 1px solid #e2e8e6;
           border-radius: 24px;
           padding: 40px;
           box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
@@ -799,26 +800,26 @@ export const sendBroadcastEmail = async (recipientEmails: string[], subject: str
           margin-bottom: 12px;
         }
         .title {
-          color: #09090b;
+          color: #0d3b2e;
           font-size: 26px;
           font-weight: 700;
           letter-spacing: -0.025em;
           margin-bottom: 8px;
         }
         .subtitle {
-          color: #71717a;
+          color: #64748b;
           font-size: 15px;
           margin-bottom: 24px;
         }
         .content {
-          color: #3f3f46;
+          color: #334155;
           font-size: 15px;
           line-height: 1.7;
           white-space: pre-wrap;
         }
         .cta-button {
           display: block;
-          background: #09090b;
+          background: #0d3b2e;
           color: #ffffff !important;
           padding: 16px 32px;
           text-decoration: none;
@@ -833,21 +834,22 @@ export const sendBroadcastEmail = async (recipientEmails: string[], subject: str
           text-align: center;
           margin-top: 40px;
           padding-top: 24px;
-          border-top: 1px solid #e4e4e7;
-          color: #71717a;
+          border-top: 1px solid #e2e8e6;
+          color: #64748b;
           font-size: 13px;
         }
         .footer a {
-          color: #09090b;
+          color: #0d3b2e;
           text-decoration: none;
         }
-        strong { color: #09090b; }
+        strong { color: #0d3b2e; }
       </style>
     </head>
     <body>
       <div class="container">
         <div class="header">
           <img src="${logoUrl}" alt="Secure Rise Logo" class="logo">
+          <div style="font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: #0d3b2e; margin-bottom: 8px;">SECURE RISE</div>
           <h1 class="title">Secure Rise</h1>
           <p class="subtitle">Important Update</p>
         </div>

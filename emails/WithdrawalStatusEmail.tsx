@@ -35,13 +35,16 @@ export const WithdrawalStatusEmail: React.FC<WithdrawalStatusEmailProps> = ({
               font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
               margin: 0;
               padding: 0;
-              background-color: #ffffff;
+              background-color: #f3f6f4;
               color: #000000;
             }
             .container {
               max-width: 600px;
               margin: 0 auto;
-              padding: 40px 20px;
+              padding: 40px 32px;
+              background-color: #ffffff;
+              border: 1px solid #e2e8e6;
+              border-radius: 24px;
             }
             .logo {
               margin-bottom: 40px;
@@ -49,6 +52,7 @@ export const WithdrawalStatusEmail: React.FC<WithdrawalStatusEmailProps> = ({
             .title {
               font-size: 24px;
               font-weight: 600;
+              color: #0d3b2e;
               margin-bottom: 16px;
             }
             .code {
@@ -56,7 +60,7 @@ export const WithdrawalStatusEmail: React.FC<WithdrawalStatusEmailProps> = ({
               font-weight: 700;
               margin: 24px 0;
               padding: 20px;
-              background-color: #f5f5f5;
+              background-color: #f0fdf4;
               border-radius: 8px;
               text-align: center;
               letter-spacing: 2px;
@@ -64,23 +68,27 @@ export const WithdrawalStatusEmail: React.FC<WithdrawalStatusEmailProps> = ({
             .footer {
               margin-top: 60px;
               padding-top: 20px;
-              border-top: 1px solid #e5e5e5;
+              border-top: 1px solid #e2e8e6;
               font-size: 12px;
-              color: #666666;
+              color: #64748b;
             }
           `}
         </style>
       </Head>
       <Preview>Withdrawal {isApproved ? 'Approved' : 'Rejected'}</Preview>
-      <Body style={{ backgroundColor: '#ffffff', margin: 0, padding: 0 }}>
+      <Body style={{ backgroundColor: '#f3f6f4', margin: 0, padding: '40px 16px' }}>
         <Container className="container">
-          <Img 
-            src="https://i.postimg.cc/0NK6BRV6/favicon-ico.png" 
-            alt="Secure Rise" 
-            width="32" 
-            height="32"
-            className="logo"
-          />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '32px' }}>
+            <Img
+              src={`${process.env.NEXT_PUBLIC_APP_URL || 'https://securerise.com'}/email-logo.png`}
+              alt="Secure Rise"
+              width="44"
+              height="44"
+            />
+            <Text style={{ fontSize: '18px', fontWeight: 800, letterSpacing: '0.12em', color: '#0d3b2e', margin: 0 }}>
+              SECURE RISE
+            </Text>
+          </div>
           
           <Text className="title">Withdrawal {isApproved ? 'Approved' : 'Rejected'}</Text>
           
@@ -124,7 +132,7 @@ export const WithdrawalStatusEmail: React.FC<WithdrawalStatusEmailProps> = ({
           <Section className="footer">
             <Text>
               Secure Rise<br />
-              <a href="#" style={{ color: '#666666', textDecoration: 'underline' }}>Dashboard</a> • <a href="#" style={{ color: '#666666', textDecoration: 'underline' }}>Help Center</a>
+              <a href="#" style={{ color: '#64748b', textDecoration: 'underline' }}>Dashboard</a> • <a href="#" style={{ color: '#64748b', textDecoration: 'underline' }}>Help Center</a>
             </Text>
           </Section>
         </Container>

@@ -55,6 +55,20 @@ const SECONDARY_BTN =
 
 const LABEL = "text-xs font-semibold text-muted-foreground";
 
+// Coin logo shown in the "Pay with" bar, keyed by the deposit route id
+const LOGO_MAP: Record<string, string> = {
+  bitcoin: "/WALLET_LOGOS/Bitcoin-BTC-1024.png",
+  ethereum: "/WALLET_LOGOS/Ethereum-ETH-1024.png",
+  "usdt-trc20": "/WALLET_LOGOS/Tether-USDT-1024%20(1).png",
+  solana: "/WALLET_LOGOS/Solana-SOL-1024.png",
+  litecoin: "/WALLET_LOGOS/Litecoin-LTC-1024.png",
+  xrp: "/WALLET_LOGOS/XRP-XRP-1024.png",
+  doge: "/WALLET_LOGOS/Dogecoin-DOGE-1024.png",
+  "usdc-erc20": "/WALLET_LOGOS/USDC-USDC-1024.png",
+  cardano: "/WALLET_LOGOS/Cardano-ADA-1024.png",
+  "bnb-bep20": "/WALLET_LOGOS/BNB-BNB-1024.png",
+};
+
 // Warning panel: black card with a soft red glow from the top
 const WARN_CARD =
   "relative overflow-hidden rounded-3xl border border-red-500/25 bg-card " +
@@ -212,9 +226,12 @@ const MakePaymentPage = () => {
             {/* Method Indicator Bar */}
             <div className="bg-emerald-900/10 dark:bg-[#0d3b2e] border-b border-emerald-500/20 dark:border-emerald-400/20 p-3 py-2 sm:px-5 sm:py-3.5 flex justify-between flex-wrap items-center gap-1 sm:gap-4">
               <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-                <div className="bg-emerald-500/10 dark:bg-emerald-400/10 border border-emerald-400/20 p-2 sm:p-3 rounded-full flex items-center justify-center">
-                  <Zap className={`w-4 h-4 sm:w-5 sm:h-5 ${ACCENT}`} />
-                </div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={LOGO_MAP[currentId] || LOGO_MAP.bitcoin}
+                  alt={paymentMethod.name}
+                  className="h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-white object-contain p-1 shadow-sm"
+                />
                 <div className="min-w-0">
                   <p className="text-[10px] sm:text-xs font-medium text-muted-foreground dark:text-emerald-100/60">
                     Pay with

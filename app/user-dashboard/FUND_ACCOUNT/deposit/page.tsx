@@ -72,6 +72,20 @@ const PAYMENT_METHODS = [
   { name: "BNB BEP20", ticker: "BNB" },
 ];
 
+// Coin logo watermarks blended into the right edge of each asset button
+const LOGO_MAP: Record<string, string> = {
+  BTC: "/WALLET_LOGOS/Bitcoin-BTC-1024.png",
+  ETH: "/WALLET_LOGOS/Ethereum-ETH-1024.png",
+  SOL: "/WALLET_LOGOS/Solana-SOL-1024.png",
+  DOGE: "/WALLET_LOGOS/Dogecoin-DOGE-1024.png",
+  ADA: "/WALLET_LOGOS/Cardano-ADA-1024.png",
+  XRP: "/WALLET_LOGOS/XRP-XRP-1024.png",
+  USDC: "/WALLET_LOGOS/USDC-USDC-1024.png",
+  LTC: "/WALLET_LOGOS/Litecoin-LTC-1024.png",
+  BNB: "/WALLET_LOGOS/BNB-BNB-1024.png",
+  USDT: "/WALLET_LOGOS/Tether-USDT-1024%20(1).png",
+};
+
 const getPaymentMethodUrl = (methodName: string) => {
   const urlMap: Record<string, string> = {
     "Bitcoin": "bitcoin",
@@ -207,13 +221,31 @@ const DepositPage = () => {
                       <button
                         key={method.name}
                         onClick={() => setSelectedMethod(method.name)}
-                        className={`flex items-center justify-between cursor-pointer px-4 py-3 rounded-2xl border transition-all duration-300 ${
+                        className={`relative overflow-hidden group flex items-center justify-between cursor-pointer px-4 py-3 rounded-2xl border transition-all duration-300 ${
                           isSelected
                             ? "border-emerald-500/40 bg-emerald-900/10 ring-1 ring-emerald-400/20 dark:border-emerald-400/30 dark:bg-[#0d3b2e]"
                             : "border-border bg-muted/20 hover:border-emerald-400/30 hover:bg-emerald-500/5 dark:border-white/[0.08] dark:bg-white/[0.02]"
                         }`}
                       >
-                        <div className="text-left">
+                        {/* Coin logo watermark — large, faded, bleeding off the right edge */}
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={LOGO_MAP[method.ticker]}
+                          alt=""
+                          aria-hidden="true"
+                          className={`pointer-events-none absolute -right-8 top-1/2 h-32 w-32 -translate-y-1/2 object-contain transition-opacity duration-300 ${
+                            isSelected
+                              ? "opacity-30 dark:opacity-40"
+                              : "opacity-[0.14] dark:opacity-[0.22] group-hover:opacity-[0.2] dark:group-hover:opacity-[0.3]"
+                          }`}
+                          style={{
+                            maskImage:
+                              "linear-gradient(to left, black 25%, transparent 72%)",
+                            WebkitMaskImage:
+                              "linear-gradient(to left, black 25%, transparent 72%)",
+                          }}
+                        />
+                        <div className="relative text-left">
                           <p
                             className={`text-[11px] font-semibold ${
                               isSelected ? ACCENT : "text-muted-foreground"
@@ -232,7 +264,7 @@ const DepositPage = () => {
                           </p>
                         </div>
                         <div
-                          className={`w-5 h-5 hidden lg:flex rounded-full border-2 items-center justify-center ${
+                          className={`relative w-5 h-5 hidden lg:flex rounded-full border-2 items-center justify-center ${
                             isSelected
                               ? "border-emerald-400"
                               : "border-border dark:border-white/15"

@@ -624,20 +624,23 @@ function TerminalChart({
         }
       }
 
-      // open contract: dashed entry line
+      // open contract: dashed entry line (blue = rise, red = fall)
       for (const tr of p.trades) {
         if (tr.status !== "open" || tr.symbol !== p.symbol) continue;
         const y = yOf(tr.entry);
         if (y < -4 || y > plotH + 4) continue;
+        const up = tr.side === "rise";
+        const lineColor = up ? "rgba(96,165,250,0.75)" : "rgba(244,63,94,0.75)";
+        const dotColor = up ? "#60a5fa" : "#f43f5e";
         ctx.setLineDash([5, 4]);
-        ctx.strokeStyle = "rgba(251,191,36,0.75)";
+        ctx.strokeStyle = lineColor;
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(0, y);
         ctx.lineTo(w, y);
         ctx.stroke();
         ctx.setLineDash([]);
-        ctx.fillStyle = "#fbbf24";
+        ctx.fillStyle = dotColor;
         ctx.font = "bold 10px ui-sans-serif, system-ui, sans-serif";
         ctx.textAlign = "left";
         ctx.textBaseline = "bottom";
@@ -667,7 +670,14 @@ function TerminalChart({
         ctx.globalAlpha = alpha;
         ctx.beginPath();
         ctx.arc(x, y, 5, 0, Math.PI * 2);
-        ctx.fillStyle = tr.status === "open" ? "#fbbf24" : tr.status === "won" ? "#34d399" : "#f43f5e";
+        ctx.fillStyle =
+          tr.status === "open"
+            ? tr.side === "rise"
+              ? "#60a5fa"
+              : "#f43f5e"
+            : tr.status === "won"
+            ? "#34d399"
+            : "#f43f5e";
         ctx.fill();
         ctx.lineWidth = 2;
         ctx.strokeStyle = C.bg;
@@ -1029,6 +1039,7 @@ export default function BotTerminalPage() {
 
   const [filterResult, setFilterResult] = useState<"all" | "won" | "lost">("all");
   const [filterMarket, setFilterMarket] = useState("all");
+  const [marketFilterOpen, setMarketFilterOpen] = useState(false);
 
   const [balances, setBalances] = useState<{ account: number; demo: number; live: number } | null>(null);
   const [accountMode, setAccountMode] = useState<"live" | "demo">("demo");
@@ -1924,7 +1935,7 @@ export default function BotTerminalPage() {
                     Every contract the bot has placed on your account
                   </p>
                 </div>
-                <button onClick={exportCsv} className={`${PRIMARY_BTN} px-5 py-2.5 text-xs`}>
+                <button onClick={exportCsv} className={`${PRIMARY_BTN} w-full px-5 py-2.5 text-xs sm:w-auto`}>
                   <Download className="h-4 w-4" /> Download CSV
                 </button>
               </div>
@@ -1954,32 +1965,72 @@ export default function BotTerminalPage() {
               </div>
 
               {/* Filters */}
-              <div className="flex flex-wrap items-center gap-2">
-                {(["all", "won", "lost"] as const).map((r) => (
-                  <button
-                    key={r}
-                    onClick={() => setFilterResult(r)}
-                    className={`cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold capitalize transition-all ${
-                      filterResult === r
-                        ? "border-emerald-500/30 bg-emerald-900/10 text-emerald-700 dark:border-emerald-400/30 dark:bg-[#0d3b2e] dark:text-emerald-100"
-                        : "border-border bg-muted/30 text-muted-foreground hover:text-emerald-600 dark:border-white/[0.08] dark:bg-white/[0.03] dark:hover:text-emerald-300"
-                    }`}
-                  >
-                    {r}
-                  </button>
-                ))}
-                <select
-                  value={filterMarket}
-                  onChange={(e) => setFilterMarket(e.target.value)}
-                  className="cursor-pointer rounded-full border border-border bg-muted/30 px-4 py-2 text-xs font-semibold text-foreground outline-none focus:border-emerald-400/40 dark:border-white/10 dark:bg-white/[0.03]"
-                >
-                  <option value="all">All markets</option>
-                  {markets.map((m) => (
-                    <option key={m.symbol} value={m.symbol}>
-                      {m.name}
-                    </option>
+              <div className="flex flex-row items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center">
+                {/* Result filter — same segmented pill as the Real/Demo switch */}
+                <div className="flex w-full items-center rounded-full border border-border bg-muted/40 p-1 dark:border-white/10 dark:bg-white/[0.04] sm:w-auto">
+                  {(["all", "won", "lost"] as const).map((r) => (
+                    <button
+                      key={r}
+                      onClick={() => setFilterResult(r)}
+                      className={`flex-1 cursor-pointer rounded-full px-5 py-1.5 text-xs font-bold capitalize transition-all sm:flex-none ${
+                        filterResult === r
+                          ? "bg-[#0d3b2e] text-emerald-100 border border-emerald-400/30"
+                          : "text-muted-foreground border border-transparent"
+                      }`}
+                    >
+                      {r}
+                    </button>
                   ))}
-                </select>
+                </div>
+
+                {/* Market filter dropdown — matches the chart market selector */}
+                <div className="relative w-full sm:w-auto">
+                  <button
+                    onClick={() => setMarketFilterOpen((o) => !o)}
+                    className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-full border border-border bg-muted/40 px-4 py-3 text-xs font-semibold text-foreground transition-all hover:bg-muted dark:border-white/10 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] sm:w-56"
+                  >
+                    <span className="truncate">
+                      {filterMarket === "all" ? "All markets" : marketOf(filterMarket).name}
+                    </span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform ${marketFilterOpen ? "rotate-180" : ""}`}
+                    />
+                  </button>
+                  {marketFilterOpen && (
+                    <div
+                      className={`${CARD} absolute right-0 top-full z-40 mt-2 w-[min(15rem,calc(100vw-2.5rem))] max-h-72 overflow-y-auto p-1.5 sm:w-64`}
+                    >
+                      <button
+                        onClick={() => {
+                          setFilterMarket("all");
+                          setMarketFilterOpen(false);
+                        }}
+                        className="flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-semibold text-foreground hover:bg-emerald-500/[0.08] dark:hover:bg-white/[0.05]"
+                      >
+                        All markets
+                        {filterMarket === "all" && <Check className={`h-3.5 w-3.5 ${ACCENT}`} />}
+                      </button>
+                      {markets.map((m) => (
+                        <button
+                          key={m.symbol}
+                          onClick={() => {
+                            setFilterMarket(m.symbol);
+                            setMarketFilterOpen(false);
+                          }}
+                          className="flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-semibold text-foreground hover:bg-emerald-500/[0.08] dark:hover:bg-white/[0.05]"
+                        >
+                          <span className="flex items-center gap-2">
+                            <span className="rounded-[4px] border border-border px-1 text-[9px] font-bold dark:border-white/15">
+                              {m.badge}
+                            </span>
+                            {m.name}
+                          </span>
+                          {filterMarket === m.symbol && <Check className={`h-3.5 w-3.5 ${ACCENT}`} />}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
 
               {/* Table */}

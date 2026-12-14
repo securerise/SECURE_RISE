@@ -13,7 +13,6 @@ import {
   Clock,
   ShieldCheck,
   Pencil,
-  Check,
   X,
 } from "lucide-react";
 
@@ -99,7 +98,7 @@ export default function MarketsHomePage() {
           b
             ? {
                 account: json.accountBalance ?? b.account,
-                demo: b.demo,
+                demo: json.demoTradingBalance ?? b.demo,
                 live: json.liveTradingBalance ?? b.live,
               }
             : b
@@ -182,7 +181,10 @@ export default function MarketsHomePage() {
                 Real
               </button>
               <button
-                onClick={() => setMode("demo")}
+                onClick={() => {
+                  setMode("demo");
+                  setShowTransfer(false);
+                }}
                 className={`rounded-full px-5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                   mode === "demo"
                     ? "bg-[#0d3b2e] text-emerald-100 border border-emerald-400/30"
@@ -192,6 +194,18 @@ export default function MarketsHomePage() {
                 Demo
               </button>
             </div>
+            {mode === "demo" && (
+              <button
+                onClick={() => {
+                  setDemoInput(String(balances?.demo ?? 0));
+                  setEditingDemo(true);
+                }}
+                className="absolute left-5 top-5 sm:left-6 sm:top-6 rounded-full border border-border p-2 text-muted-foreground transition-colors hover:border-emerald-400/40 hover:text-emerald-600 dark:border-white/10 dark:hover:text-emerald-300 cursor-pointer"
+                title="Edit demo balance"
+              >
+                <Pencil className="h-4 w-4" />
+              </button>
+            )}
             <button
               onClick={() => setHidden((h) => !h)}
               className="absolute right-5 top-5 sm:right-6 sm:top-6 rounded-full border border-border p-2 text-muted-foreground transition-colors hover:text-emerald-600 dark:border-white/10 dark:hover:text-emerald-300 cursor-pointer"
@@ -209,41 +223,6 @@ export default function MarketsHomePage() {
               <div className="mt-1 flex items-center gap-2">
                 {loadingBalance ? (
                   <div className="h-9 w-32 animate-pulse rounded bg-muted dark:bg-white/[0.06]" />
-                ) : editingDemo ? (
-                  <div className="flex items-center gap-2">
-                    <div className="flex items-center rounded-xl border border-emerald-400/30 bg-muted/40 px-3 dark:border-emerald-400/20 dark:bg-white/[0.04]">
-                      <span className="text-sm font-bold text-muted-foreground">$</span>
-                      <input
-                        type="number"
-                        min="0"
-                        step="0.01"
-                        value={demoInput}
-                        onChange={(e) => setDemoInput(e.target.value)}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter") saveDemoBalance();
-                          if (e.key === "Escape") setEditingDemo(false);
-                        }}
-                        autoFocus
-                        className="w-32 bg-transparent py-2 text-2xl font-extrabold tracking-tight text-foreground tabular-nums outline-none"
-                        placeholder="0.00"
-                      />
-                    </div>
-                    <button
-                      onClick={saveDemoBalance}
-                      disabled={savingDemo}
-                      className="flex h-9 w-9 items-center justify-center rounded-full border border-emerald-400/30 bg-[#0d3b2e] text-emerald-100 transition-colors hover:bg-[#11503d] disabled:opacity-50 cursor-pointer"
-                      title="Save"
-                    >
-                      <Check className="h-4 w-4" />
-                    </button>
-                    <button
-                      onClick={() => setEditingDemo(false)}
-                      className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-muted/40 text-muted-foreground transition-colors hover:bg-muted dark:border-white/15 dark:bg-white/[0.04] cursor-pointer"
-                      title="Cancel"
-                    >
-                      <X className="h-4 w-4" />
-                    </button>
-                  </div>
                 ) : (
                   <>
                     <p className="text-3xl font-extrabold tracking-tight text-foreground tabular-nums">
@@ -255,18 +234,6 @@ export default function MarketsHomePage() {
                           })}{" "}
                       <span className="text-lg">USD</span>
                     </p>
-                    {mode === "demo" && (
-                      <button
-                        onClick={() => {
-                          setDemoInput(String(balances?.demo ?? 0));
-                          setEditingDemo(true);
-                        }}
-                        className="flex h-8 w-8 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-emerald-400/40 hover:text-emerald-600 dark:border-white/15 dark:hover:text-emerald-300 cursor-pointer"
-                        title="Edit demo balance"
-                      >
-                        <Pencil className="h-3.5 w-3.5" />
-                      </button>
-                    )}
                   </>
                 )}
                 <button
@@ -289,19 +256,21 @@ export default function MarketsHomePage() {
                 </span>
                 <span className="text-[11px] font-semibold text-foreground">Trade</span>
               </Link>
-              <button
-                onClick={() => {
-                  setTransferDir("to-live");
-                  setTransferAmount("");
-                  setShowTransfer(true);
-                }}
-                className="flex flex-col items-center gap-1.5 cursor-pointer"
-              >
-                <span className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-muted/40 text-foreground transition-colors hover:bg-muted dark:border-white/15 dark:bg-white/[0.04] dark:hover:bg-white/[0.08]">
-                  <ArrowLeftRight className="h-5 w-5" />
-                </span>
-                <span className="text-[11px] font-semibold text-foreground">Transfer</span>
-              </button>
+              {mode === "real" && (
+                <button
+                  onClick={() => {
+                    setTransferDir("to-live");
+                    setTransferAmount("");
+                    setShowTransfer(true);
+                  }}
+                  className="flex flex-col items-center gap-1.5 cursor-pointer"
+                >
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-muted/40 text-foreground transition-colors hover:bg-muted dark:border-white/15 dark:bg-white/[0.04] dark:hover:bg-white/[0.08]">
+                    <ArrowLeftRight className="h-5 w-5" />
+                  </span>
+                  <span className="text-[11px] font-semibold text-foreground">Transfer</span>
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -440,6 +409,61 @@ export default function MarketsHomePage() {
           </div>
         </section>
       </div>
+
+      {/* ── Edit demo balance modal ── */}
+      {editingDemo && (
+        <div
+          className="fixed inset-0 z-[600] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+          onClick={() => !savingDemo && setEditingDemo(false)}
+        >
+          <div
+            className={`${CARD} relative w-full max-w-md p-6`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setEditingDemo(false)}
+              className="absolute right-4 top-4 rounded-full p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground dark:hover:bg-white/10 cursor-pointer"
+            >
+              <X className="h-4 w-4" />
+            </button>
+
+            <h3 className="text-base font-bold tracking-tight text-foreground">
+              Edit Demo Balance
+            </h3>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Set your demo trading balance. This is virtual money and does not affect your real funds.
+            </p>
+
+            <div className="mt-5">
+              <label className="mb-1.5 block text-xs font-semibold text-muted-foreground">
+                Balance (USD)
+              </label>
+              <div className="flex items-center rounded-2xl border border-border bg-muted/30 px-4 dark:border-white/[0.08] dark:bg-white/[0.04] focus-within:border-emerald-400/50">
+                <span className="text-sm font-bold text-muted-foreground">$</span>
+                <input
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={demoInput}
+                  onChange={(e) => setDemoInput(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && saveDemoBalance()}
+                  placeholder="0.00"
+                  autoFocus
+                  className="w-full bg-transparent py-3 pl-2 text-lg font-bold text-foreground tabular-nums outline-none"
+                />
+              </div>
+            </div>
+
+            <button
+              onClick={saveDemoBalance}
+              disabled={savingDemo}
+              className={`${PRIMARY_BTN} mt-5 w-full py-3 disabled:opacity-50 disabled:cursor-not-allowed`}
+            >
+              {savingDemo ? "Saving…" : "Save Balance"}
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* ── Transfer modal ── */}
       {showTransfer && (

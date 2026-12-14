@@ -9,7 +9,7 @@ export const TELEGRAM_REPORT_SETTINGS = 'telegram_report_settings';
 export const REPORT_GRIDFS_BUCKET = 'telegram_report_images';
 export const REPORT_AUTHORIZED_EMAIL =
   (process.env.TELEGRAM_REPORTS_ADMIN_EMAIL || '').trim().toLowerCase() || 'secureize@gmail.com';
-export const DEFAULT_REPORT_WEBSITE = 'https://securerise.vervel.app';
+export const DEFAULT_REPORT_WEBSITE = 'https://securerise.vercel.app';
 
 export type ReportAccountMode = 'demo' | 'live';
 

@@ -60,6 +60,7 @@ export default function AdminSidebar({ sidebarOpen, setSidebarOpen }: SidebarPro
   const navItems: NavItem[] = [
     { name: "Dashboard", icon: LayoutDashboard, href: `${basePath}/dashboard` },
     { name: "Telegram Reports", icon: Send, href: `${basePath}/telegram-reports` },
+    { name: "Telegram Messages", icon: MessageCircle, href: `${basePath}/telegram-messages` },
 
     {
       name: "Deposits",

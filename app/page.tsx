@@ -15,6 +15,7 @@ import HeroSection from "@/components/landing-page/hero-section";
 import Promo from "@/components/landing-page/promo";
 import HowItWorks from "@/components/landing-page/how-It-works";
 import CoreCapabilities from "@/components/landing-page/CoreCapabilities";
+import Payouts from "@/components/landing-page/Payouts";
 import ProfitBlueprint from "@/components/landing-page/profit-blueprint";
 import JoinTelegram from "@/components/landing-page/JoinTelegram";
 
@@ -35,8 +36,9 @@ export default function HomePage() {
         <TradingPlatforms />
         <BotTools />
         <div className="hidden md:block">
-        <EverythingStacked />
-      </div>
+          <EverythingStacked />
+        </div>
+        <Payouts />
         <AskSecureRise />
         <FAQ />
         <JoinTelegram />

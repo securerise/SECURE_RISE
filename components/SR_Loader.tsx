@@ -19,7 +19,7 @@ export default function SR_Loader({
     >
       <div className="relative flex h-30 w-30 items-center justify-center">
         <Loader2
-          className="h-20 w-20 animate-spin text-emerald-500"
+          className="h-15 w-15 animate-spin text-emerald-500"
           strokeWidth={1}
         />
         <span className="absolute text-lg font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400">

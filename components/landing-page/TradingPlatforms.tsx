@@ -19,6 +19,7 @@ const MT5_VIDEO = "/VIDEOS/chart.mp4";
 const PLATFORMS = [
   {
     badge: "SR",
+    logo: "/BROKER_LOGOS/Securerise.png",
     name: "Secure Rise Terminal",
     desc: "Your broker account, traded by the SR Bot. Automated execution on Volatility 100 with real-time tracking and full activity logs.",
     chips: ["Volatility 100", "Bot Execution", "Activity Log"],
@@ -31,9 +32,10 @@ const PLATFORMS = [
   },
   {
     badge: "5",
+    logo: "/BROKER_LOGOS/mt5.png",
     name: "MetaTrader 5",
-    desc: "The next-generation trading platform with deeper market analysis tools, expanded timeframes, and advanced order management.",
-    chips: ["Advanced Charting", "21 Timeframes", "All Order Types"],
+    desc: "The next-generation trading platform with deeper market analysis tools, expanded timeframes, and advanced orders.",
+    chips: ["Advanced Charting", "21 Timeframes", "Advanced Orders"],
     available: [
       { icon: Monitor, label: "Desktop" },
       { icon: Globe, label: "Web" },
@@ -90,10 +92,13 @@ export default function TradingPlatforms() {
 
               {/* Title row */}
               <div className="mt-6 flex items-center gap-4 px-1">
-                <div
-                  className={`${montserrat.className} flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 via-emerald-600 to-emerald-800 text-xl font-black text-emerald-50 shadow-lg shadow-emerald-700/35`}
-                >
-                  {p.badge}
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-emerald-500/30 bg-white p-1.5 shadow-lg shadow-emerald-700/20">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={p.logo}
+                    alt={`${p.name} logo`}
+                    className="h-full w-full object-contain rounded-lg"
+                  />
                 </div>
                 <div>
                   <p

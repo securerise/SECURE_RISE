@@ -98,7 +98,7 @@ export default function FAQSection() {
 
           {/* Contact card */}
           <a
-            href="https://t.me/secure_rise"
+            href="https://t.me/secure_rise_broker"
             target="_blank"
             rel="noopener noreferrer"
             className="group relative flex items-center justify-between overflow-hidden rounded-[1.5rem] border border-emerald-500/35 bg-gradient-to-br from-emerald-950 via-emerald-900/95 to-emerald-950 px-5 py-4 text-emerald-50 shadow-lg shadow-emerald-950/25 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-400/70 hover:shadow-xl hover:shadow-emerald-600/20"

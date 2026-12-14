@@ -26,6 +26,7 @@ import {
   RotateCcw,
   Bot,
   SlidersHorizontal,
+  Image as ImageIcon,
 } from "lucide-react";
 
 // ─── DESIGN TOKENS (near-black cards + dark-green glow from the top edge) ────
@@ -41,8 +42,25 @@ const TILE =
 
 const ACCENT = "text-emerald-600 dark:text-emerald-300";
 
-const GREEN_TILE =
-  "bg-emerald-900/10 dark:bg-[#0d3b2e] border border-emerald-500/20 dark:border-emerald-400/20";
+// Same green-recoloured exchange mark used on the dashboard "Capital Protection" card.
+function ExchangeMark({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/exchange.webp"
+      alt=""
+      aria-hidden
+      onError={(e) => {
+        e.currentTarget.style.display = "none";
+      }}
+      className={`select-none object-contain ${className}`}
+      style={{
+        filter:
+          "hue-rotate(135deg) saturate(1.15) brightness(1.05) drop-shadow(0 0 10px rgba(16,185,129,0.35))",
+      }}
+    />
+  );
+}
 
 const PRIMARY_BTN =
   "flex items-center justify-center gap-2 rounded-full border border-emerald-400/30 " +
@@ -934,16 +952,16 @@ function RailBtn({
 }) {
   return (
     <button
-      onClick={onClick}
-      className={`group flex w-16 cursor-pointer flex-col items-center gap-1 rounded-2xl border px-2 py-2 text-[10px] font-semibold transition-all ${
-        active
-          ? "border-emerald-500/30 bg-emerald-900/10 text-emerald-700 dark:border-emerald-400/30 dark:bg-[#0d3b2e] dark:text-emerald-100"
-          : "border-transparent text-muted-foreground hover:bg-emerald-500/[0.06] hover:text-emerald-600 dark:hover:bg-white/[0.04] dark:hover:text-emerald-300"
-      }`}
-    >
-      <Icon className="h-5 w-5" />
-      {label}
-    </button>
+  onClick={onClick}
+  className={`group flex w-15 cursor-pointer flex-col items-center gap-1 rounded-xl border p-2 text-[10px] font-semibold transition-all ${
+    active
+      ? "border-emerald-500/30 bg-emerald-900/10 text-white dark:border-emerald-400/30 dark:bg-[#0d3b2e] dark:text-white"
+      : "border-transparent text-muted-foreground hover:bg-emerald-500/[0.06] hover:text-emerald-600 dark:hover:bg-white/[0.04] dark:hover:text-emerald-300"
+  }`}
+>
+  <Icon className={`h-5 w-5 ${active ? "text-white" : ""}`} />
+  <span className={active ? "text-white" : ""}>{label}</span>
+</button>
   );
 }
 
@@ -999,8 +1017,8 @@ function TradeRow({ tr }: { tr: Trade }) {
   return (
     <div className={`flex items-center justify-between gap-3 border-b px-4 py-3 last:border-b-0 ${DIVIDER}`}>
       <div className="flex items-center gap-2.5">
-        <div className={`relative flex h-9 w-9 items-center justify-center rounded-full ${GREEN_TILE}`}>
-          <ChartColumn className={`h-4 w-4 ${ACCENT}`} />
+        <div className="relative flex h-12 w-12 items-center justify-center">
+          <ExchangeMark className="h-9 w-9" />
           <span className="absolute -left-1 -top-1 rounded-[4px] border border-border bg-background px-1 text-[8px] font-bold text-foreground dark:border-white/15">
             {m.badge}
           </span>
@@ -1463,6 +1481,7 @@ export default function BotTerminalPage() {
 
   const dark = resolvedTheme === "dark";
   const goDashboard = () => router.push("/user-dashboard/OPTIONS_TRADING/portfolio");
+  const goLibrary = () => router.push("/user-dashboard/OPTIONS_TRADING/library");
 
   // Market selector (compact on mobile, with price on desktop)
   const renderSelector = (compact: boolean) => (
@@ -1474,9 +1493,7 @@ export default function BotTerminalPage() {
         }`}
       >
         <div className="relative">
-          <div className={`flex h-9 w-9 items-center justify-center rounded-full ${GREEN_TILE}`}>
-            <ChartColumn className={`h-4 w-4 ${ACCENT}`} />
-          </div>
+          <ExchangeMark className="h-10 w-10" />
           <span className="absolute -left-1 -top-1 rounded-[4px] border border-border bg-background px-1 text-[8px] font-bold text-foreground dark:border-white/15">
             {market.badge}
           </span>
@@ -1564,11 +1581,12 @@ export default function BotTerminalPage() {
         >
           <div className="mb-4 flex items-center justify-center overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/BROKER_LOGOS/Securerise.png" alt="Secure Rise" className="h-10 w-10 object-cover" />
+            <img src="/BROKER_LOGOS/Securerise.png" alt="Secure Rise" className="h-9 w-9 object-cover" />
           </div>
 
-          <RailBtn icon={Home} label="Chart" active={view === "home"} onClick={() => setView("home")} />
+          <RailBtn icon={ChartColumn} label="Chart" active={view === "home"} onClick={() => setView("home")} />
           <RailBtn icon={FileText} label="Reports" active={view === "reports"} onClick={() => setView("reports")} />
+          <RailBtn icon={ImageIcon} label="Library" onClick={goLibrary} />
 
           <div className="flex-1" />
 
@@ -2202,7 +2220,7 @@ export default function BotTerminalPage() {
             >
               <div className="mb-4 flex items-center justify-between">
                 <h3 className="flex items-center gap-2 text-base font-extrabold text-foreground">
-                  <SlidersHorizontal className={`h-4 w-4 ${ACCENT}`} /> Staking rule
+                 Bot Staking rule
                 </h3>
                 <button
                   onClick={() => setStakingOpen(false)}

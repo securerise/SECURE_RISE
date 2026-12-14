@@ -9,44 +9,32 @@ import {
   BarChart3,
   BadgeCheck,
   Package,
-  Brain,
   Dices,
   MessagesSquare,
   ChartCandlestick,
   Bot,
-  ChartColumnBig,
-  UsersRound ,
+  UsersRound,
   Landmark,
   ArrowRightLeft,
   ReceiptText,
-  BanknoteArrowUp,
-  TrendingUp,
   ChartSpline,
   Smile,
   WalletMinimal,
-  ChartNoAxesCombined,
-  Award,
-  CandlestickChart,
-  Bitcoin,
   Wallet,
   Info,
   Lightbulb,
   Gift,
   History,
-  Crown,
   ArrowUpRight,
   PieChart,
   Gem,
   Users,
   Lock,
-  HeadphonesIcon,
-  Bell,
   Settings,
   LogOut,
   BadgeDollarSign,
   ChevronDown,
   PartyPopper,
-  MessageSquare,
   Image as ImageIcon,
   X,
 } from "lucide-react";
@@ -58,25 +46,31 @@ const SIDEBAR_SURFACE =
   "dark:bg-[#070908] dark:border-white/[0.07] " +
   "dark:bg-[linear-gradient(180deg,rgba(16,185,129,0.09)_0%,rgba(16,185,129,0.02)_25%,rgba(0,0,0,0)_50%)]";
 
-// Mint accent text (like "View all", "5 days remaining")
+// Mint accent (icons, section titles)
 const ACCENT = "text-emerald-600 dark:text-emerald-300";
+
+// Main text: soft dark slate in light mode, soft light slate in dark mode
+const TEXT = "text-slate-700 dark:text-slate-200";
 
 // Divider lines
 const DIVIDER = "border-border dark:border-white/[0.07]";
 
-// Active nav item: dark green fill, thin mint border, mint text
+// Nav row base
+const NAV_ROW =
+  "group flex w-full items-center gap-3 border px-3 font-bold transition-colors duration-200 cursor-pointer " +
+  TEXT;
+
+// Current page
 const NAV_ACTIVE =
-  "bg-emerald-900/10 border border-emerald-500/30 text-emerald-700 " +
-  "dark:bg-[#0d3b2e] dark:border-emerald-400/30 dark:text-emerald-100";
+  "rounded-lg bg-emerald-600/10 border-emerald-600/30 dark:bg-[#0d3b2e] dark:border-emerald-400/30";
 
-// Idle nav item
+// Other pages
 const NAV_IDLE =
-  "border border-transparent text-muted-foreground " +
-  "hover:bg-emerald-500/[0.06] hover:text-emerald-600 dark:hover:bg-white/[0.04] dark:hover:text-emerald-300";
+  "rounded-xl border-transparent hover:bg-emerald-500/[0.08] dark:hover:bg-white/[0.06]";
 
-// Group header that contains the active child
-const GROUP_ACTIVE =
-  "border border-transparent bg-emerald-500/[0.06] dark:bg-white/[0.04] " + ACCENT;
+// Unread message badge
+const BADGE =
+  "min-w-[18px] h-[18px] px-1 rounded-full bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center";
 
 // Secondary pill button (like "Tap In" / "Vote")
 const SECONDARY_BTN =
@@ -99,13 +93,13 @@ interface SidebarProps {
   setSidebarOpen: (open: boolean) => void;
 }
 
+type NavLink = { name: string; icon: React.ElementType; href: string };
+
 type NavItem =
-  | { name: string; icon: React.ElementType; href: string }
-  | {
-      name: string;
-      icon: React.ElementType;
-      children: { name: string; icon: React.ElementType; href: string }[];
-    };
+  | NavLink
+  | { name: string; icon: React.ElementType; children: NavLink[] };
+
+type NavSection = { title: string; items: NavItem[] };
 
 export default function UserSidebar({
   sidebarOpen,
@@ -180,147 +174,99 @@ export default function UserSidebar({
 
 
 
-  const navItems: NavItem[] = [
-  { name: "Dashboard Overview", icon: LayoutDashboard, href: `${basePath}/dashboard` },
+  const topLink: NavLink = { name: "Dashboard Overview", icon: LayoutDashboard, href: `${basePath}/dashboard` };
 
-  {
-    name: "Fund Account",
-    icon: Wallet,
-    children: [
-      {
-        name: "Crypto Deposit",
-        icon: BadgeDollarSign,
-        href: `${basePath}/FUND_ACCOUNT/deposit`,
-      },
-      {
-        name: "Gift Card Deposit",
-        icon: Gift,
-        href: `${basePath}/FUND_ACCOUNT/gift-card`,
-      },
-    ],
-  },
-
-  { name: "Start Investing", icon: BarChart3, href: `${basePath}/invest` },
-
-
-   {
-    name: "Option Trading",
-    icon: Dices,
-    children: [
-      {
-        name: "Get Trading Bot",
-        icon: Bot,
-        href: `${basePath}/OPTIONS_TRADING/bot`,
-      },
-      {
-        name: "Trading Terminal",
-        icon: ChartCandlestick ,
-        href: `${basePath}/OPTIONS_TRADING/terminal`,
-      },
-      {
-        name: "Trading Portfolio",
-        icon: WalletMinimal  ,
-        href: `${basePath}/OPTIONS_TRADING/portfolio`,
-      },
-      {
-        name: "Trading Transactions",
-        icon: ReceiptText,
-        href: `${basePath}/OPTIONS_TRADING/transactions`,
-      },
-      {
-        name: "Report Library",
-        icon: ImageIcon,
-        href: `${basePath}/OPTIONS_TRADING/library`,
-      },
-    ],
-  },
-
-  { name: "Gift a Member", icon: Smile, href: `${basePath}/gift-member` },
-  
-  
-  {
-    name: "Investment Portfolio",
-    icon: Package,
-    href: `${basePath}/my-investments`,
-  },
-  
-  
-  { name: "Investment Analytics", icon: PieChart, href: `${basePath}/analytics` },
-  {
-    name: "Request Payout",
-    icon: ArrowUpRight,
-    children: [
-      {
-        name: "Crypto Payouts",
-        icon: Wallet,
-        href: `${basePath}/PAYOUT/withdraw`,
-      },
-      {
-        name: "Other Payouts",
-        icon: Landmark,
-        href: `${basePath}/PAYOUT/other-withdrawals`,
-      },
-    ],
-  },
-
-
-  { name: "Overall Transactions", icon: History, href: `${basePath}/transactions` },
-
-  {
-    name: "Earn Free USDT",
-    icon: ChartSpline,
-    children: [
-      {
-        name: "Daily Streak",
-        icon: PartyPopper,
-        href: `${basePath}/FREE_USD/daily-streak`,
-      },
-      { name: "My Achievements", icon: Gem, href: `${basePath}/FREE_USD/achievements` },
-      { name: "Refer Traders", icon: UsersRound , href: `${basePath}/FREE_USD/referrals` },
-      {
-        name: "Redeem Earned XP",
-        icon: ArrowRightLeft,
-        href: `${basePath}/FREE_USD/redeem-xp`,
-      },
-    ],
-  },
-  {
-    name: "Community Center",
-    icon: Users,
-    children: [
-      { name: "Chat with Agent", icon: MessagesSquare, href: `${basePath}/live-chat` },
-      { name: "Discover More Info", icon: Lightbulb, href: `${basePath}/learn-more` },
-    ],
-  },
-
-  {
-    name: "Account Management",
-    icon: Settings,
-    children: [
-      {
-        name: "Settings & Profile",
-        icon: Settings,
-        href: `${basePath}/user-settings`,
-      },
-      { name: "KYC Verification", icon: BadgeCheck, href: `${basePath}/kyc` },
-      ...(userRole.includes("admin")
-        ? [
-            {
-              name: "Switch to Admin",
-              icon: Lock,
-              href: `/admin-dashboard/dashboard`,
-            },
-          ]
-        : []),
-    ],
-  },
-];
-
-
-
+  const navSections: NavSection[] = [
+    {
+      title: "Trading",
+      items: [
+        {
+          name: "Option Trading",
+          icon: Dices,
+          children: [
+            { name: "Get Trading Bot", icon: Bot, href: `${basePath}/OPTIONS_TRADING/bot` },
+            { name: "Web Trading Terminal", icon: ChartCandlestick, href: `${basePath}/OPTIONS_TRADING/terminal` },
+            { name: "Trading Portfolio", icon: WalletMinimal, href: `${basePath}/OPTIONS_TRADING/portfolio` },
+            { name: "Report Library", icon: ImageIcon, href: `${basePath}/OPTIONS_TRADING/library` },
+            { name: "Trading Transactions", icon: ReceiptText, href: `${basePath}/OPTIONS_TRADING/transactions` },
+          ],
+        },
+      ],
+    },
+    {
+      title: "Investments",
+      items: [
+        { name: "Start Investing", icon: BarChart3, href: `${basePath}/invest` },
+        { name: "Investment Portfolio", icon: Package, href: `${basePath}/my-investments` },
+        { name: "Investment Analytics", icon: PieChart, href: `${basePath}/analytics` },
+        { name: "Gift a Member", icon: Smile, href: `${basePath}/gift-member` },
+      ],
+    },
+    {
+      title: "Wallet Hub",
+      items: [
+        {
+          name: "Fund Account",
+          icon: Wallet,
+          children: [
+            { name: "Crypto Deposit", icon: BadgeDollarSign, href: `${basePath}/FUND_ACCOUNT/deposit` },
+            { name: "Gift Card Deposit", icon: Gift, href: `${basePath}/FUND_ACCOUNT/gift-card` },
+          ],
+        },
+        {
+          name: "Request Payout",
+          icon: ArrowUpRight,
+          children: [
+            { name: "Crypto Payouts", icon: Wallet, href: `${basePath}/PAYOUT/withdraw` },
+            { name: "Other Payouts", icon: Landmark, href: `${basePath}/PAYOUT/other-withdrawals` },
+          ],
+        },
+        { name: "Overall Transactions", icon: History, href: `${basePath}/transactions` },
+      ],
+    },
+    {
+      title: "Rewards & Support",
+      items: [
+        {
+          name: "Earn Free USDT",
+          icon: ChartSpline,
+          children: [
+            { name: "Daily Streak", icon: PartyPopper, href: `${basePath}/FREE_USD/daily-streak` },
+            { name: "My Achievements", icon: Gem, href: `${basePath}/FREE_USD/achievements` },
+            { name: "Refer And Earn", icon: UsersRound, href: `${basePath}/FREE_USD/referrals` },
+            { name: "Redeem Earned XP", icon: ArrowRightLeft, href: `${basePath}/FREE_USD/redeem-xp` },
+          ],
+        },
+        {
+          name: "Community Center",
+          icon: Users,
+          children: [
+            { name: "Chat with Agent", icon: MessagesSquare, href: `${basePath}/live-chat` },
+            { name: "Discover More Info", icon: Lightbulb, href: `${basePath}/learn-more` },
+          ],
+        },
+      ],
+    },
+    {
+      title: "Account & Security",
+      items: [
+        {
+          name: "Account Management",
+          icon: Settings,
+          children: [
+            { name: "Settings & Profile", icon: Settings, href: `${basePath}/user-settings` },
+            { name: "KYC Verification", icon: BadgeCheck, href: `${basePath}/kyc` },
+            ...(userRole.includes("admin")
+              ? [{ name: "Switch to Admin", icon: Lock, href: `/admin-dashboard/dashboard` }]
+              : []),
+          ],
+        },
+      ],
+    },
+  ];
 
   useEffect(() => {
-    navItems.forEach((item) => {
+    navSections.flatMap((section) => section.items).forEach((item) => {
       if ("children" in item) {
         const hasActive = item.children.some(
           (child) => pathname === child.href,
@@ -336,267 +282,135 @@ export default function UserSidebar({
     setOpenGroups((prev) => ({ ...prev, [name]: !prev[name] }));
   };
 
-  return (
-    <>
-      {/* Desktop Sidebar */}
-      <aside className={`hidden md:flex w-65 border-r h-screen sticky top-0 flex-col ${SIDEBAR_SURFACE}`}>
-        {/* Header */}
-        <div className={`flex-shrink-0 flex items-center justify-between h-15 px-6 border-b ${DIVIDER}`}>
-          <div className="flex flex-col">
-            <h1 className="text-xl font-extrabold uppercase tracking-tight text-foreground">
-              TRADING <span className={ACCENT}> BROKER</span>
-            </h1>
-            <p className="text-[8px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
-              Your Investments, Our Traders
-            </p>
-          </div>
-        </div>
+  const closeLogout = () => {
+    setShowLogoutConfirm(false);
+    setCountdown(10);
+  };
 
-        {/* Nav */}
-        <nav className="flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-0 scrollbar-hide">
-          {navItems.map((item) => {
-            if ("href" in item) {
-              const active = pathname === item.href;
-              return (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className={`group flex items-center px-3 py-2 rounded-xl transition-all duration-200 ${
-                    active ? NAV_ACTIVE : NAV_IDLE
-                  }`}
-                >
-                  <item.icon
-                    className={`w-4 h-4 mr-3 transition-transform ${
-                      active ? "scale-110" : "group-hover:scale-110"
-                    }`}
-                  />
-                  <span className="text-[13px] font-semibold">
-                    {item.name}
-                  </span>
-                </Link>
-              );
-            }
+  const renderLink = (link: NavLink, mobile: boolean, child = false) => {
+    const active = pathname === link.href;
+    return (
+      <Link
+        key={link.name}
+        href={link.href}
+        onClick={mobile ? () => setSidebarOpen(false) : undefined}
+        aria-current={active ? "page" : undefined}
+        className={`${NAV_ROW} ${child ? "py-2 text-xs" : mobile ? "py-2.5 text-sm" : "py-2 text-[13px]"} ${
+          active ? NAV_ACTIVE : NAV_IDLE
+        }`}
+      >
+        <link.icon
+          className={`shrink-0 ${child ? "w-4 h-4" : "w-[18px] h-[18px]"} ${active ? ACCENT : ""}`}
+        />
+        <span className="flex-1">{link.name}</span>
+        {link.name === "Chat with Agent" && unreadCount > 0 && (
+          <span className={BADGE}>{unreadCount}</span>
+        )}
+      </Link>
+    );
+  };
+
+  const renderNav = (mobile: boolean) => (
+    <nav className="flex-1 min-h-0 overflow-y-auto px-3 py-3 space-y-2.5 scrollbar-hide">
+      <div className="space-y-0.5">{renderLink(topLink, mobile)}</div>
+      {navSections.map((section) => (
+        <div key={section.title} className="space-y-0.5">
+          <p className={`px-3 pb-1 text-[10px] font-extrabold uppercase tracking-[0.18em] ${ACCENT}`}>
+            {section.title}
+          </p>
+          {section.items.map((item) => {
+            if ("href" in item) return renderLink(item, mobile);
 
             const isOpen = !!openGroups[item.name];
-            const hasActiveChild = item.children.some(
-              (c) => pathname === c.href,
-            );
+            const hiddenUnread =
+              !isOpen && unreadCount > 0 && item.children.some((c) => c.name === "Chat with Agent");
 
             return (
-              <div key={item.name} className="flex flex-col">
+              <div key={item.name}>
                 <button
                   onClick={() => toggleGroup(item.name)}
-                  className={`group w-full flex items-center px-3 py-2 rounded-xl transition-all duration-200 cursor-pointer ${
-                    hasActiveChild ? GROUP_ACTIVE : NAV_IDLE
-                  }`}
+                  aria-expanded={isOpen}
+                  className={`${NAV_ROW} ${mobile ? "py-2.5 text-sm" : "py-2 text-[13px]"} ${NAV_IDLE}`}
                 >
-                  <item.icon
-                    className={`w-4 h-4 mr-3 transition-transform ${
-                      hasActiveChild ? "scale-110" : "group-hover:scale-110"
-                    }`}
-                  />
-                  <span className="flex-1 text-left text-[13px] font-semibold">
-                    {item.name}
-                  </span>
+                  <item.icon className="w-[18px] h-[18px] shrink-0" />
+                  <span className="flex-1 text-left">{item.name}</span>
+                  {hiddenUnread && <span className={BADGE}>{unreadCount}</span>}
                   <ChevronDown
-                    className={`w-4 h-4 transition-transform duration-300 ${
-                      isOpen ? "rotate-180" : ""
-                    }`}
+                    className={`w-4 h-4 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
                   />
                 </button>
-
-                <div
-                  className={`${isOpen ? "block" : "hidden"} transition-all duration-300 ease-in-out`}
-                >
-                  <div className="ml-4 pl-2 border-l border-border dark:border-white/10">
-                    {item.children.map((child) => {
-                      const childActive = pathname === child.href;
-                      const isChatWithAgent = child.name === "Chat with Agent";
-                      return (
-                        <Link
-                          key={child.name}
-                          href={child.href}
-                          className={`group flex items-center gap-3 px-3 py-2 rounded-xl transition-all duration-200 ${
-                            childActive ? NAV_ACTIVE : NAV_IDLE
-                          }`}
-                        >
-                          <child.icon
-                            className={`w-4 h-4 flex-shrink-0 transition-transform ${
-                              childActive
-                                ? "scale-110"
-                                : "group-hover:scale-110"
-                            }`}
-                          />
-                          <span className="text-[12.5px] font-semibold">
-                            {child.name}
-                          </span>
-                          {isChatWithAgent && unreadCount > 0 && (
-                            <span className="ml-auto min-w-[18px] h-[18px] px-1 rounded-full bg-[#0d3b2e] border border-emerald-400/30 text-emerald-200 text-[9px] font-bold flex items-center justify-center">
-                              {unreadCount}
-                            </span>
-                          )}
-                        </Link>
-                      );
-                    })}
+                {isOpen && (
+                  <div className="ml-[21px] mt-0.5 pl-2 border-l border-black/10 dark:border-white/15 space-y-0">
+                    {item.children.map((child) => renderLink(child, mobile, true))}
                   </div>
-                </div>
+                )}
               </div>
             );
           })}
-        </nav>
-
-        {/* Logout */}
-        <div className={`flex-shrink-0 border-t ${DIVIDER} px-4 py-2`}>
-          <button
-            onClick={() => setShowLogoutConfirm(true)}
-            className="flex items-center cursor-pointer w-full px-3 py-3 text-red-500 hover:bg-red-500/10 transition-all rounded-xl group"
-          >
-            <LogOut className="w-5 h-5 mr-3 group-hover:-translate-x-1 transition-transform" />
-            <span className="text-sm font-semibold">
-              Logout My Account
-            </span>
-          </button>
         </div>
+      ))}
+    </nav>
+  );
+
+  const brand = (
+    <div className="flex flex-col">
+      <h1 className={`text-lg font-extrabold uppercase tracking-tight ${TEXT}`}>
+        Trading <span className={ACCENT}>Broker</span>
+      </h1>
+      <p className="text-[8px] font-bold tracking-[0.2em] text-muted-foreground uppercase">
+        Your Investments, Our Traders
+      </p>
+    </div>
+  );
+
+  const logoutButton = (mobile: boolean) => (
+    <div className={`flex-shrink-0 border-t ${DIVIDER} px-3 py-2`}>
+      <button
+        onClick={() => {
+          if (mobile) setSidebarOpen(false);
+          setShowLogoutConfirm(true);
+        }}
+        className="flex items-center gap-3 cursor-pointer w-full px-3 py-3 text-sm font-bold text-red-600 dark:text-red-400 hover:bg-red-500/10 transition-colors rounded-xl"
+      >
+        <LogOut className="w-[18px] h-[18px]" />
+        Logout My Account
+      </button>
+    </div>
+  );
+
+  return (
+    <>
+      {/* Desktop Sidebar */}
+      <aside className={`hidden md:flex w-70 border-r h-screen sticky top-0 flex-col ${SIDEBAR_SURFACE}`}>
+        <div className={`flex-shrink-0 flex items-center h-15 px-5 border-b ${DIVIDER}`}>
+          {brand}
+        </div>
+        {renderNav(false)}
+        {logoutButton(false)}
       </aside>
 
       {/* Mobile Sidebar */}
       {sidebarOpen && (
         <>
           <div
-            className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden transition-opacity"
+            className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm md:hidden"
             onClick={() => setSidebarOpen(false)}
           />
           <aside
-            className={`fixed top-0 left-0 w-full h-full z-100 flex flex-col lg:hidden ${SIDEBAR_SURFACE}`}
+            className={`fixed top-0 left-0 w-full h-dvh z-100 flex flex-col md:hidden ${SIDEBAR_SURFACE}`}
           >
-            {/* Mobile Header */}
-            <div className={`flex-shrink-0 flex items-center justify-between h-15 px-6 border-b ${DIVIDER}`}>
-              <div className="flex flex-col">
-                <h1 className="text-xl font-extrabold uppercase tracking-tight text-foreground">
-                  SECURE<span className={ACCENT}> TRADING BROKER</span>
-                </h1>
-                <p className="text-[8px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
-                  Your Investments, Our Traders
-                </p>
-              </div>
+            <div className={`flex-shrink-0 flex items-center justify-between h-15 px-5 border-b ${DIVIDER}`}>
+              {brand}
               <button
-                className="rounded-full p-1.5 text-foreground hover:bg-muted dark:hover:bg-white/[0.06] transition-colors"
+                className={`rounded-full p-1.5 cursor-pointer hover:bg-muted dark:hover:bg-white/[0.06] ${TEXT}`}
                 onClick={() => setSidebarOpen(false)}
+                aria-label="Close menu"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-
-            {/* Mobile Nav */}
-            <nav className="flex-1 min-h-0 overflow-y-auto px-4 py-5 space-y-1 scrollbar-hide">
-              {navItems.map((item) => {
-                if ("href" in item) {
-                  const active = pathname === item.href;
-                  return (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      className={`group flex items-center px-4 py-2.5 rounded-xl transition-all duration-200 ${
-                        active ? NAV_ACTIVE : NAV_IDLE
-                      }`}
-                      onClick={() => setSidebarOpen(false)}
-                    >
-                      <item.icon
-                        className={`w-5 h-5 mr-5 transition-transform ${
-                          active ? "scale-110" : "group-hover:scale-110"
-                        }`}
-                      />
-                      <span className="text-sm font-semibold">
-                        {item.name}
-                      </span>
-                    </Link>
-                  );
-                }
-
-                const isOpen = !!openGroups[item.name];
-                const hasActiveChild = item.children.some(
-                  (c) => pathname === c.href,
-                );
-
-                return (
-                  <div key={item.name} className="flex flex-col">
-                    <button
-                      onClick={() => toggleGroup(item.name)}
-                      className={`group w-full flex items-center px-4 py-2 rounded-xl transition-all duration-200 cursor-pointer ${
-                        hasActiveChild ? GROUP_ACTIVE : NAV_IDLE
-                      }`}
-                    >
-                      <item.icon
-                        className={`w-5 h-5 mr-5 transition-transform ${
-                          hasActiveChild ? "scale-110" : "group-hover:scale-110"
-                        }`}
-                      />
-                      <span className="flex-1 text-left text-sm font-semibold">
-                        {item.name}
-                      </span>
-                      <ChevronDown
-                        className={`w-4 h-4 transition-transform duration-300 ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
-
-                    <div
-                      className={`${isOpen ? "block" : "hidden"} transition-all duration-300 ease-in-out`}
-                    >
-                      <div className="ml-4 pl-4 border-l border-border dark:border-white/10 space-y-0.5">
-                        {item.children.map((child) => {
-                          const childActive = pathname === child.href;
-                          const isChatWithAgent = child.name === "Chat with Agent";
-                          return (
-                            <Link
-                              key={child.name}
-                              href={child.href}
-                              className={`group flex items-center gap-3 px-3 py-2 rounded-xl transition-all duration-200 ${
-                                childActive ? NAV_ACTIVE : NAV_IDLE
-                              }`}
-                              onClick={() => setSidebarOpen(false)}
-                            >
-                              <child.icon
-                                className={`w-4 h-4 flex-shrink-0 transition-transform ${
-                                  childActive
-                                    ? "scale-110"
-                                    : "group-hover:scale-110"
-                                }`}
-                              />
-                              <span className="text-[13px] font-semibold">
-                                {child.name}
-                              </span>
-                              {isChatWithAgent && unreadCount > 0 && (
-                                <span className="ml-auto min-w-[18px] h-[18px] px-1 rounded-full bg-[#0d3b2e] border border-emerald-400/30 text-emerald-200 text-[9px] font-bold flex items-center justify-center">
-                                  {unreadCount}
-                                </span>
-                              )}
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </nav>
-
-            {/* Mobile Logout */}
-            <div className={`flex-shrink-0 border-t ${DIVIDER} px-4 py-2`}>
-              <button
-                onClick={() => {
-                  setSidebarOpen(false);
-                  setShowLogoutConfirm(true);
-                }}
-                className="flex items-center cursor-pointer w-full px-4 py-3 text-red-500 hover:bg-red-500/10 transition-all rounded-xl group"
-              >
-                <LogOut className="w-5 h-5 mr-3 group-hover:-translate-x-1 transition-transform" />
-                <span className="text-sm font-semibold">
-                  Logout My Account
-                </span>
-              </button>
-            </div>
+            {renderNav(true)}
+            {logoutButton(true)}
           </aside>
         </>
       )}
@@ -605,7 +419,7 @@ export default function UserSidebar({
       {showLogoutConfirm && (
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
-          onClick={() => setShowLogoutConfirm(false)}
+          onClick={closeLogout}
         >
           <div
             className={`${CARD} w-full max-w-sm p-8 text-center`}
@@ -638,10 +452,7 @@ export default function UserSidebar({
 
             <div className="flex sm:flex-row gap-3 mt-6">
               <button
-                onClick={() => {
-                  setShowLogoutConfirm(false);
-                  setCountdown(10);
-                }}
+                onClick={closeLogout}
                 className={SECONDARY_BTN}
               >
                 Stay

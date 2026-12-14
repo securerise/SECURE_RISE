@@ -430,7 +430,7 @@ export default function UserHeader({
         if (data.success) {
           const userData = data.user;
           setUser({
-            name: userData.fullName || userData.username || "User",
+            name: userData.username || userData.fullName || "User",
             email: userData.email || "",
             profileImage: userData.profileImage || "",
             fullName: userData.fullName || "",

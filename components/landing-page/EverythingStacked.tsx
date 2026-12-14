@@ -114,8 +114,7 @@ const mapLength = (y: number, geo: Geo) => {
 export default function WhyShillmonger() {
   const containerRef = useRef<HTMLDivElement>(null);
   const progressPathRef = useRef<SVGPathElement>(null);
-  const dotRef = useRef<SVGCircleElement>(null);
-  const dotGlowRef = useRef<SVGCircleElement>(null);
+  const dotGroupRef = useRef<SVGGElement>(null);
 
   const geoRef = useRef<Geo>({ h: 0, ys: [], scr: [], lens: [], half: 0 });
   const currentYRef = useRef(0);
@@ -231,13 +230,13 @@ export default function WhyShillmonger() {
     path.style.strokeDashoffset = `${total - len}`;
 
     const p = path.getPointAtLength(len);
-    [dotRef.current, dotGlowRef.current].forEach((el) => {
-      if (el) {
-        el.setAttribute("cx", String(p.x));
-        el.setAttribute("cy", String(p.y));
-        el.style.opacity = lineY <= 1 ? "0" : "1";
-      }
-    });
+    const p2 = path.getPointAtLength(Math.min(total, len + 4));
+    const angle = (Math.atan2(p2.y - p.y, p2.x - p.x) * 180) / Math.PI + 90;
+    const dotGroup = dotGroupRef.current;
+    if (dotGroup) {
+      dotGroup.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${angle})`);
+      dotGroup.style.opacity = lineY <= 1 ? "0" : "1";
+    }
 
     // activate a hook (and its card) once the line reaches it
     const count = L.ys.filter((y) => y <= lineY + 20).length;
@@ -337,9 +336,17 @@ export default function WhyShillmonger() {
               style={{ filter: "drop-shadow(0 0 4px rgba(16,185,129,0.4))" }}
             />
 
-            {/* Leading dot */}
-            <circle ref={dotGlowRef} r="12" fill="#10b981" opacity="0" style={{ opacity: 0 }} />
-            <circle ref={dotRef} r="5" fill="#ecfdf5" stroke="#10b981" strokeWidth="2" style={{ opacity: 0 }} />
+            {/* Leading pointer — arrow rotates to follow the line's direction */}
+            <g ref={dotGroupRef} style={{ opacity: 0 }}>
+              <circle r="16" fill="#10b981" opacity="0.15" />
+              <path
+                d="M0 0 L0 16 L4.5 12 L7.5 19 L10 18 L7 10.5 L13 10.5 Z"
+                fill="#ecfdf5"
+                stroke="#10b981"
+                strokeWidth="1.6"
+                strokeLinejoin="round"
+              />
+            </g>
           </svg>
         )}
 

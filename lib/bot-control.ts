@@ -109,25 +109,27 @@ export async function transitionBot(
     message: msgMap[transition],
   });
 
-  // Telegram reporting: only the authorized Secure Rise admin generates
-  // reports. Failures here must never break the trading transition.
+  // Telegram reporting: launch announcements are admin-only, but every user
+  // gets a private completion report for their library. Failures here must
+  // never break the trading transition.
   try {
     const reports = await import('./telegram-reports');
-    if (reports.isAuthorizedReportAdmin(user)) {
-      if (transition === 'start' && cfg.botRunId) {
+    const isReportAdmin = reports.isAuthorizedReportAdmin(user);
+    if (transition === 'start' && cfg.botRunId) {
+      if (isReportAdmin) {
         await reports.ensureLaunchReportJob(db, user, cfg);
-        const prevRunId = prevCfg?.botRunId ? String(prevCfg.botRunId) : null;
-        if (prevCfg && prevRunId && prevRunId !== String(cfg.botRunId)) {
-          await reports.ensureCompletionReportJob(
-            db,
-            user,
-            { ...prevCfg, stoppedAt: now },
-            'superseded_by_new_run'
-          );
-        }
-      } else if (transition === 'stop' && cfg.botRunId) {
-        await reports.ensureCompletionReportJob(db, user, cfg, 'manual');
       }
+      const prevRunId = prevCfg?.botRunId ? String(prevCfg.botRunId) : null;
+      if (prevCfg && prevRunId && prevRunId !== String(cfg.botRunId)) {
+        await reports.ensureCompletionReportJob(
+          db,
+          user,
+          { ...prevCfg, stoppedAt: now },
+          'superseded_by_new_run'
+        );
+      }
+    } else if (transition === 'stop' && cfg.botRunId) {
+      await reports.ensureCompletionReportJob(db, user, cfg, 'manual');
     }
   } catch (reportError) {
     console.error('Telegram report enqueue failed:', reportError);

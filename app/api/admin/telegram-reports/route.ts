@@ -16,7 +16,9 @@ export async function GET(request: NextRequest) {
     const { db } = ctx;
 
     const sp = request.nextUrl.searchParams;
-    const filter: Record<string, unknown> = {};
+    // This dashboard manages channel-bound reports only; per-user library
+    // reports (audience: 'user') live in the user dashboard instead.
+    const filter: Record<string, unknown> = { audience: { $ne: 'user' } };
 
     const q = sp.get('q')?.trim();
     if (q) {
@@ -72,6 +74,7 @@ export async function GET(request: NextRequest) {
         .toArray(),
       reportsCollection
         .aggregate([
+          { $match: filter },
           {
             $group: {
               _id: null,

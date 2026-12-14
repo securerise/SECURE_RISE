@@ -47,6 +47,7 @@ import {
   ChevronDown,
   PartyPopper,
   MessageSquare,
+  Image as ImageIcon,
   X,
 } from "lucide-react";
 
@@ -225,6 +226,11 @@ export default function UserSidebar({
         name: "Trading Transactions",
         icon: ReceiptText,
         href: `${basePath}/OPTIONS_TRADING/transactions`,
+      },
+      {
+        name: "Report Library",
+        icon: ImageIcon,
+        href: `${basePath}/OPTIONS_TRADING/library`,
       },
     ],
   },

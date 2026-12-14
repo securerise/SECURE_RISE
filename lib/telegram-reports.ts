@@ -92,6 +92,7 @@ function baseReportDoc(args: {
   startingBalance?: unknown;
   endingBalance?: unknown;
   markets: string[];
+  audience?: 'channel' | 'user';
 }): Document {
   const now = new Date();
   const cfg = args.config as Record<string, unknown>;
@@ -101,6 +102,8 @@ function baseReportDoc(args: {
     reportType: args.reportType,
     userId: String(args.user._id),
     userEmail: args.user.email ?? null,
+    userName: (args.user.name as string) || (args.user.username as string) || null,
+    audience: args.audience ?? (isAuthorizedReportAdmin(args.user) ? 'channel' : 'user'),
     accountMode: args.accountMode,
     botRunId: args.botRunId,
     status: args.status,
@@ -175,6 +178,7 @@ export async function ensureLaunchReportJob(db: Db, user: Document, cfg: Documen
     session: { startedAt, startingBalance },
     startingBalance,
     markets: markets ?? [],
+    audience: 'channel',
   });
 
   await db.collection(TELEGRAM_REPORTS).updateOne(
@@ -196,7 +200,8 @@ export async function ensureCompletionReportJob(
   cfg: Document,
   reason: string
 ): Promise<string | null> {
-  if (!isAuthorizedReportAdmin(user)) return null;
+  // Every user gets a private completion report for their library; only the
+  // authorized admin's reports are eligible for Telegram channel publication.
   const userId = String(user._id);
   const accountMode = (cfg.accountMode as ReportAccountMode) || 'demo';
   const botRunId = cfg.botRunId ? String(cfg.botRunId) : null;

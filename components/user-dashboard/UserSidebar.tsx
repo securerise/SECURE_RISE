@@ -115,7 +115,7 @@ export default function UserSidebar({
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
     "Fund Account": false,
     "Earn Free USDT": false,
-    "Option Trading": true,
+    "Option Trading": false,
     Account: false,
     Withdrawals: false,
     Community: false,

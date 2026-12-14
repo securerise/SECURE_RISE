@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Copy,
   Check,
@@ -46,10 +46,31 @@ const SECONDARY_BTN =
 
 const DIVIDER = "border-border dark:border-white/[0.07]";
 
-// ─── DATA (swap these for your real API data) ────────────────────────────────
-const REFERRAL_LINK = "https://cetadel.com/register?ref=USER772";
+// ─── DATA (fetched from /api/user-dashboard/referrals) ───────────────────────
+type Referral = {
+  id: string;
+  name: string;
+  note: string;
+  status: "Qualified" | "Verified" | "Invited";
+};
 
-const STATS = { invited: 1, verified: 1, qualified: 1 };
+type ApiMilestone = {
+  id: string;
+  title: string;
+  referrals: number;
+  lp: number;
+  entries: number;
+  icon: string;
+  unlocked: boolean;
+};
+
+type ReferralData = {
+  referralLink: string;
+  qrCode: string;
+  stats: { invited: number; verified: number; qualified: number };
+  milestones: ApiMilestone[];
+  referrals: Referral[];
+};
 
 type Milestone = {
   id: string;
@@ -60,23 +81,19 @@ type Milestone = {
   icon: React.ElementType;
 };
 
-const MILESTONES: Milestone[] = [
+const DEFAULT_MILESTONES: Milestone[] = [
   { id: "m1", title: "First Milestone", referrals: 3, lp: 100, entries: 3, icon: UserPlus },
   { id: "m2", title: "Building Momentum", referrals: 5, lp: 200, entries: 5, icon: Users },
   { id: "m3", title: "Referral Pro", referrals: 10, lp: 500, entries: 15, icon: Star },
   { id: "m4", title: "Prestige Ambassador", referrals: 25, lp: 1500, entries: 50, icon: HeartHandshake },
 ];
 
-type Referral = {
-  id: string;
-  name: string;
-  note: string;
-  status: "Qualified" | "Verified" | "Invited";
+const MILESTONE_ICONS: Record<string, React.ElementType> = {
+  "user-plus": UserPlus,
+  users: Users,
+  star: Star,
+  "heart-handshake": HeartHandshake,
 };
-
-const REFERRALS: Referral[] = [
-  { id: "1", name: "Ukachukwu C.", note: "Credit earned", status: "Qualified" },
-];
 
 const STEPS = [
   {
@@ -164,23 +181,56 @@ const initials = (name: string) =>
 // ─── PAGE ────────────────────────────────────────────────────────────────────
 const ReferralPage = () => {
   const [copied, setCopied] = useState(false);
+  const [data, setData] = useState<ReferralData | null>(null);
+  const [milestones, setMilestones] = useState<Milestone[]>(DEFAULT_MILESTONES);
 
-  const { invited, verified, qualified } = STATS;
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/user-dashboard/referrals")
+      .then((res) => res.json())
+      .then((json) => {
+        if (cancelled || !json.success) return;
+        setData(json.data);
+        if (Array.isArray(json.data.milestones)) {
+          setMilestones(
+            json.data.milestones.map((m: ApiMilestone) => ({
+              id: m.id,
+              title: m.title,
+              referrals: m.referrals,
+              lp: m.lp,
+              entries: m.entries,
+              icon: MILESTONE_ICONS[m.icon] ?? UserPlus,
+            }))
+          );
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const referralLink = data?.referralLink ?? "";
+  const stats = data?.stats ?? { invited: 0, verified: 0, qualified: 0 };
+  const referrals = data?.referrals ?? [];
+  const { invited, verified, qualified } = stats;
 
   // Next milestone that isn't unlocked yet
-  const nextIdx = MILESTONES.findIndex((m) => qualified < m.referrals);
-  const next = nextIdx === -1 ? null : MILESTONES[nextIdx];
+  const nextIdx = milestones.findIndex((m) => qualified < m.referrals);
+  const next = nextIdx === -1 ? null : milestones[nextIdx];
   const remaining = next ? next.referrals - qualified : 0;
 
-  const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=0&data=${encodeURIComponent(
-    REFERRAL_LINK
-  )}`;
+  const qrSrc =
+    data?.qrCode ??
+    `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=0&data=${encodeURIComponent(
+      referralLink
+    )}`;
 
   const shareText = "Join me and start trading — use my invite link:";
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(REFERRAL_LINK);
+      await navigator.clipboard.writeText(referralLink);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {}
@@ -189,7 +239,7 @@ const ReferralPage = () => {
   const handleMore = async () => {
     if (typeof navigator !== "undefined" && navigator.share) {
       try {
-        await navigator.share({ title: "Join me", text: shareText, url: REFERRAL_LINK });
+        await navigator.share({ title: "Join me", text: shareText, url: referralLink });
         return;
       } catch {}
     }
@@ -202,14 +252,14 @@ const ReferralPage = () => {
     {
       label: "WhatsApp",
       icon: <MessageCircle className="h-3.5 w-3.5" />,
-      onClick: () => openUrl(`https://wa.me/?text=${encodeURIComponent(`${shareText} ${REFERRAL_LINK}`)}`),
+      onClick: () => openUrl(`https://wa.me/?text=${encodeURIComponent(`${shareText} ${referralLink}`)}`),
     },
     {
       label: "Email",
       icon: <Mail className="h-3.5 w-3.5" />,
       onClick: () => {
         window.location.href = `mailto:?subject=${encodeURIComponent("Join me")}&body=${encodeURIComponent(
-          `${shareText} ${REFERRAL_LINK}`
+          `${shareText} ${referralLink}`
         )}`;
       },
     },
@@ -219,7 +269,7 @@ const ReferralPage = () => {
       onClick: () =>
         openUrl(
           `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(
-            REFERRAL_LINK
+            referralLink
           )}`
         ),
     },
@@ -251,7 +301,7 @@ const ReferralPage = () => {
               {/* Link row */}
               <div className={`${TILE} mt-5 flex items-center gap-3 p-1.5 pl-4`}>
                 <LinkIcon className="hidden h-3.5 w-3.5 shrink-0 text-muted-foreground sm:block" />
-                <p className="min-w-0 flex-1 truncate text-xs font-semibold text-foreground">{REFERRAL_LINK}</p>
+                <p className="min-w-0 flex-1 truncate text-xs font-semibold text-foreground">{referralLink}</p>
                 <button onClick={handleCopy} className={`${PRIMARY_BTN} shrink-0 !px-4 !py-2`}>
                   {copied ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                   {copied ? "Copied" : "Copy"}
@@ -349,7 +399,7 @@ const ReferralPage = () => {
 
           {/* Stepper */}
           <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-4 md:grid-cols-4">
-            {MILESTONES.map((m, i) => {
+            {milestones.map((m, i) => {
               const unlocked = qualified >= m.referrals;
               const current = i === nextIdx;
               const Icon = m.icon;
@@ -358,7 +408,7 @@ const ReferralPage = () => {
                   <span
                     className={`absolute top-1/2 h-px bg-border dark:bg-white/[0.1] ${
                       i === 0 ? "left-1/2" : "left-0"
-                    } ${i === MILESTONES.length - 1 ? "right-1/2" : "right-0"}`}
+                    } ${i === milestones.length - 1 ? "right-1/2" : "right-0"}`}
                   />
                   <span
                     className={`relative z-10 flex h-11 w-11 items-center justify-center rounded-full border-2 ${
@@ -378,7 +428,7 @@ const ReferralPage = () => {
 
           {/* Milestone cards */}
           <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-            {MILESTONES.map((m, i) => {
+            {milestones.map((m, i) => {
               const unlocked = qualified >= m.referrals;
               const current = i === nextIdx;
               return (
@@ -442,10 +492,10 @@ const ReferralPage = () => {
           </div>
 
           <div className="mt-4 space-y-2">
-            {REFERRALS.length === 0 ? (
+            {referrals.length === 0 ? (
               <p className="py-6 text-center text-xs text-muted-foreground">No referrals yet</p>
             ) : (
-              REFERRALS.map((r) => (
+              referrals.map((r) => (
                 <div key={r.id} className={`${TILE} flex items-center justify-between gap-3 px-3 py-2.5`}>
                   <div className="flex min-w-0 items-center gap-3">
                     <span
@@ -523,7 +573,7 @@ const ReferralPage = () => {
           <p className="mx-auto mt-4 max-w-2xl text-center text-[10px] leading-relaxed text-muted-foreground">
             A referral counts once your friend creates their account (invited), verifies their email (verified) and
             becomes an active member (qualified). Some referrals go through additional checks, which can take up to 14
-            days. Let them know, and they get LP for joining too. Referrals from fake or duplicate accounts don&apos;t
+            days. Let them know, and they get LP for joining too. referrals from fake or duplicate accounts don&apos;t
             count.
           </p>
         </section>

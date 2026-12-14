@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Eye, EyeOff, Loader2 } from "lucide-react"
 import { Montserrat } from "next/font/google"
 import { toast } from "sonner"
@@ -22,6 +22,15 @@ export default function SignupPage() {
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  // Capture referral code from ?ref= so it survives until signup completes
+  useEffect(() => {
+    const ref = new URLSearchParams(window.location.search).get("ref");
+    if (ref) {
+      localStorage.setItem("referral_code", ref);
+      document.cookie = `referral_code=${encodeURIComponent(ref)}; path=/; max-age=2592000; samesite=lax`;
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -44,6 +53,7 @@ export default function SignupPage() {
           email,
           password,
           confirmPassword,
+          ref: typeof window !== "undefined" ? localStorage.getItem("referral_code") || undefined : undefined,
         }),
       });
 

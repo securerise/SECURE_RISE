@@ -45,6 +45,7 @@ export interface User {
   country?: string;
   cryptoAddresses?: CryptoAddress[];
   linkedAccounts?: LinkedAccount[];
+  referrals?: ObjectId[]; // IDs of users who registered via this user's referral link
 }
 
 export const createDefaultUser = (userData: {

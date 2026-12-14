@@ -7,6 +7,14 @@ export interface DailyClaim {
   claimedAt?: Date;
 }
 
+export interface ReferralRecord {
+  referredUserId: ObjectId;
+  referredUsername?: string;
+  referredEmail?: string;
+  xpEarned: number;
+  createdAt: Date;
+}
+
 export interface UserXP {
   _id?: ObjectId;
   userId: ObjectId;
@@ -15,6 +23,7 @@ export interface UserXP {
   dailyClaims: DailyClaim[]; // Track daily claims
   currentStreak: number; // Current consecutive days
   longestStreak: number; // Longest streak achieved
+  referrals?: ReferralRecord[]; // Referral rewards earned by this user
   createdAt: Date;
   updatedAt: Date;
 }

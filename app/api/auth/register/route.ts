@@ -7,7 +7,7 @@ import { sendWelcomeEmail } from '@/lib/email';
 
 export async function POST(request: NextRequest) {
   try {
-    const { username, email, password, confirmPassword } = await request.json();
+    const { username, email, password, confirmPassword, ref } = await request.json();
 
     // Validation
     if (!username || !email || !password || !confirmPassword) {
@@ -80,6 +80,16 @@ export async function POST(request: NextRequest) {
       createdAt: new Date(),
       updatedAt: new Date(),
     });
+
+    // Attribute referral (ref body param, falling back to referral_code cookie)
+    try {
+      const { attributeReferral } = await import('@/lib/referral-helpers');
+      const refCode = ref || request.cookies.get('referral_code')?.value;
+      await attributeReferral(db, result.insertedId, refCode, { username, email });
+    } catch (referralError) {
+      console.error('Referral attribution error:', referralError);
+      // Don't fail registration if referral tracking fails
+    }
 
     // Send welcome email
     try {

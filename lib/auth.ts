@@ -171,6 +171,21 @@ export const authOptions: NextAuthOptions = {
               console.error('Failed to send welcome email:', emailError);
             }
 
+            // Attribute referral if the user signed up via a referral link
+            try {
+              const { cookies } = await import('next/headers');
+              const refCode = (await cookies()).get('referral_code')?.value;
+              if (refCode) {
+                const { attributeReferral } = await import('@/lib/referral-helpers');
+                await attributeReferral(db, result.insertedId, refCode, {
+                  username,
+                  email: user.email ?? undefined,
+                });
+              }
+            } catch (referralError) {
+              console.error('Referral attribution error:', referralError);
+            }
+
             // Store user ID in the user object for later use
             user.id = result.insertedId.toString();
           } else {

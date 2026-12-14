@@ -101,9 +101,6 @@ export default function UserHeader({
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [accountsLoading, setAccountsLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [accountNotifications, setAccountNotifications] = useState<
-    Record<string, number>
-  >({});
 
   // Confirmation modal state
   const [confirmModal, setConfirmModal] = useState<{
@@ -246,131 +243,6 @@ export default function UserHeader({
     }
   };
 
-  // Fetch notification counts for all accounts (using same logic as notifications page)
-  const fetchAccountNotifications = async (accountsList: Account[]) => {
-    const notifications: Record<string, number> = {};
-
-    for (const account of accountsList) {
-      if (account.isActive) continue; // Skip active account, already handled
-
-      try {
-        // Fetch all data for this account (same as notifications page)
-        const depositsResponse = await fetch(
-          `/api/user-dashboard/deposit?userId=${account.id}`,
-        );
-        const depositsResult = await depositsResponse.json();
-
-        const withdrawalsResponse = await fetch("/api/withdraw");
-        const withdrawalsResult = await withdrawalsResponse.json();
-
-        const investmentsResponse = await fetch("/api/investments");
-        const investmentsResult = await investmentsResponse.json();
-
-        const giftsResponse = await fetch("/api/user-dashboard/gift/history");
-        const giftsResult = await giftsResponse.json();
-
-        const giftCardsResponse = await fetch(
-          `/api/user-dashboard/gift-card?userId=${account.id}`,
-        );
-        const giftCardsResult = await giftCardsResponse.json();
-
-        const allNotifications: any[] = [];
-
-        // Process deposits as notifications (same logic as notifications page)
-        if (depositsResult.success && depositsResult.deposits) {
-          depositsResult.deposits.forEach((deposit: any) => {
-            allNotifications.push({
-              id: `deposit-${deposit._id}`,
-              type: "deposit",
-              isRead: deposit.status === "approved",
-              rawData: deposit,
-            });
-          });
-        }
-
-        // Process withdrawals as notifications (same logic as notifications page)
-        if (withdrawalsResult.withdrawals) {
-          withdrawalsResult.withdrawals.forEach((withdrawal: any) => {
-            const withdrawalDate =
-              withdrawal.date || new Date().toLocaleDateString();
-            const dateObj = new Date(withdrawalDate);
-
-            allNotifications.push({
-              id: `withdrawal-${withdrawal._id}`,
-              type: "withdrawal",
-              isRead: withdrawal.status === "approved",
-              rawData: withdrawal,
-            });
-          });
-        }
-
-        // Process investments as notifications (same logic as notifications page)
-        if (investmentsResult.investments) {
-          investmentsResult.investments.forEach((investment: any) => {
-            // Investment started notification
-            allNotifications.push({
-              id: `investment-${investment._id}`,
-              type: "investment",
-              isRead: investment.status === "completed",
-              rawData: investment,
-            });
-
-            // Add profit history as ROI notifications
-            if (
-              investment.profitHistory &&
-              investment.profitHistory.length > 0
-            ) {
-              investment.profitHistory.forEach((profit: any) => {
-                allNotifications.push({
-                  id: `roi-${investment._id}-${profit.timestamp}`,
-                  type: "roi",
-                  isRead: false, // ROI notifications are always unread initially
-                  rawData: { ...profit, investment },
-                });
-              });
-            }
-          });
-        }
-
-        // Process gifts as notifications (same logic as notifications page)
-        if (giftsResult.success && giftsResult.gifts) {
-          giftsResult.gifts.forEach((gift: any) => {
-            allNotifications.push({
-              id: `gift-${gift._id}`,
-              type: "gift",
-              isRead: false, // Gift notifications are always unread initially
-              rawData: gift,
-            });
-          });
-        }
-
-        // Process gift cards as notifications
-        if (giftCardsResult.success && giftCardsResult.giftCards) {
-          giftCardsResult.giftCards.forEach((giftCard: any) => {
-            allNotifications.push({
-              id: `giftcard-${giftCard._id}`,
-              type: "giftcard",
-              isRead: giftCard.status === "approved",
-              rawData: giftCard,
-            });
-          });
-        }
-
-        // Count unread notifications (same as notifications page line 265)
-        const unreadCount = allNotifications.filter((n) => !n.isRead).length;
-        notifications[account.id] = unreadCount;
-      } catch (error) {
-        console.error(
-          `Error fetching notifications for account ${account.id}:`,
-          error,
-        );
-        notifications[account.id] = 0;
-      }
-    }
-
-    setAccountNotifications(notifications);
-  };
-
   // Fetch accounts data
   const fetchAccounts = async () => {
     try {
@@ -379,8 +251,6 @@ export default function UserHeader({
 
       if (data.success) {
         setAccounts(data.accounts);
-        // Fetch notifications for inactive accounts
-        await fetchAccountNotifications(data.accounts);
       } else {
         console.error("Failed to fetch accounts:", data.error);
       }
@@ -451,89 +321,17 @@ export default function UserHeader({
       }
     };
 
-    const fetchNotificationCount = async (userId: string) => {
+    const fetchNotificationCount = async (_userId: string) => {
       try {
-        // Fetch deposits
-        const depositsResponse = await fetch(
-          `/api/user-dashboard/deposit?userId=${userId}`,
-        );
-        const depositsResult = await depositsResponse.json();
+        // Same source as the notifications page: unread docs in the
+        // notifications collection
+        const res = await fetch("/api/user-dashboard/notifications");
+        const result = await res.json();
 
-        // Fetch withdrawals
-        const withdrawalsResponse = await fetch("/api/withdraw");
-        const withdrawalsResult = await withdrawalsResponse.json();
-
-        // Fetch investments
-        const investmentsResponse = await fetch("/api/investments");
-        const investmentsResult = await investmentsResponse.json();
-
-        // Fetch gifts
-        const giftsResponse = await fetch("/api/user-dashboard/gift/history");
-        const giftsResult = await giftsResponse.json();
-
-        // Fetch gift cards
-        let giftCardsResult: any = { success: false, giftCards: [] };
-        try {
-          const giftCardsResponse = await fetch(
-            `/api/user-dashboard/gift-card?userId=${userId}`,
-          );
-          giftCardsResult = await giftCardsResponse.json();
-          console.log("Gift cards API response:", giftCardsResult);
-        } catch (error) {
-          console.error("Error fetching gift cards:", error);
+        if (result.success && Array.isArray(result.notifications)) {
+          const unread = result.notifications.filter((n: any) => !n.isRead).length;
+          setNotificationCount(unread);
         }
-
-        let unreadCount = 0;
-
-        // Count unread deposits (pending ones)
-        if (depositsResult.success && depositsResult.deposits) {
-          unreadCount += depositsResult.deposits.filter(
-            (d: any) => d.status !== "approved",
-          ).length;
-        }
-
-        // Count unread withdrawals (pending ones)
-        if (withdrawalsResult.withdrawals) {
-          unreadCount += withdrawalsResult.withdrawals.filter(
-            (w: any) => w.status !== "approved",
-          ).length;
-        }
-
-        // Count ROI notifications (all profit history items are unread initially)
-        if (investmentsResult.investments) {
-          investmentsResult.investments.forEach((investment: any) => {
-            if (
-              investment.profitHistory &&
-              investment.profitHistory.length > 0
-            ) {
-              unreadCount += investment.profitHistory.length;
-            }
-            // Count active investments as unread
-            if (investment.status === "active") {
-              unreadCount += 1;
-            }
-          });
-        }
-
-        // Count unread gifts (all gifts are unread initially)
-        if (giftsResult.success && giftsResult.gifts) {
-          unreadCount += giftsResult.gifts.length;
-        }
-
-        // Count unread gift cards (pending ones)
-        console.log("Processing gift cards:", giftCardsResult);
-        if (giftCardsResult.success && giftCardsResult.giftCards) {
-          const pendingGiftCards = giftCardsResult.giftCards.filter(
-            (gc: any) => gc.status !== "approved",
-          );
-          console.log("Pending gift cards:", pendingGiftCards);
-          console.log("Pending gift cards count:", pendingGiftCards.length);
-          unreadCount += pendingGiftCards.length;
-        } else {
-          console.log("Gift cards result not successful or no giftCards array");
-        }
-
-        setNotificationCount(unreadCount);
       } catch (error) {
         console.error("Error fetching notification count:", error);
       }

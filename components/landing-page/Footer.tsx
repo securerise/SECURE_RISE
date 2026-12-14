@@ -84,7 +84,7 @@ const disclaimers = [
 
 export default function Footer() {
   const socialLinks = [
-    { name: "Telegram", icon: <Send size={18} />, href: "https://t.me/+2J3hQtWxTbVlZjVk" },
+    { name: "Telegram", icon: <Send size={18} />, href: "https://t.me/secure_rise_broker" },
     { name: "Discord", icon: <FaDiscord size={18} />, href: "#" },
     { name: "Instagram", icon: <Instagram size={18} />, href: "#" },
     { name: "X (Twitter)", icon: <Twitter size={18} />, href: "#" },

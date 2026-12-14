@@ -35,7 +35,7 @@ const CONTACT = {
   telegram: {
     label: "Telegram Group",
     value: "@SecureRiseOfficial",
-    href: "https://t.me/SecureRiseOfficial",
+    href: "https://t.me/secure_rise_broker",
   },
   email: {
     label: "Email",

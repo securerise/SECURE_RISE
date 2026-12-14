@@ -26,7 +26,7 @@ export default function PromoSection() {
           </p>
 
           <Link
-            href="https://t.me/secure_rise0"
+            href="https://t.me/secure_rise_broker"
             target="_blank"
             rel="noopener noreferrer"
           >

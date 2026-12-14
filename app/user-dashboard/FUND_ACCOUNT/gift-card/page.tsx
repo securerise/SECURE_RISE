@@ -630,7 +630,7 @@ const GiftCardPage = () => {
                   <p className="text-xs font-medium text-muted-foreground mb-1 relative z-10">
                     Total Approved Value
                   </p>
-                  <h3 className={`text-3xl font-extrabold tracking-tight ${ACCENT} relative z-10`}>
+                  <h3 className={`text-xl font-extrabold tracking-tight ${ACCENT} relative z-10`}>
                     {getSelectedCountryData()?.currency || "$"}
                     {totalApproved.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                   </h3>

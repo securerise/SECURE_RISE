@@ -113,7 +113,7 @@ function StatCard({
       <div className={`inline-flex w-fit rounded-lg p-2 ${GREEN_TILE}`}>
         <Icon className={`w-4 h-4 ${ACCENT}`} />
       </div>
-      <p className="text-2xl font-extrabold tracking-tight mt-1 text-foreground">{value}</p>
+      <p className="text-xl font-extrabold tracking-tight mt-1 text-foreground">{value}</p>
       <p className="text-xs font-medium text-muted-foreground">{label}</p>
     </div>
   );
@@ -786,7 +786,7 @@ export default function GiftUserPage() {
               <div>
                 <div className="flex items-center gap-2">
                   <History className={`w-5 h-5 ${ACCENT}`} />
-                  <h2 className={`${montserrat.className} text-xl font-extrabold text-foreground`}>
+                  <h2 className={`${montserrat.className} text-lg font-extrabold text-foreground`}>
                     Gift History
                   </h2>
                 </div>

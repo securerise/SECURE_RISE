@@ -363,8 +363,11 @@ export const sendWithdrawalStatusEmail = async (userEmail: string, withdrawalDat
     <body>
       <div class="container">
         <div class="header">
-          <img src="${logoUrl}" alt="Secure Rise Logo" class="logo">
-          <div style="font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: #0d3b2e; margin-bottom: 8px;">SECURE RISE</div>
+          <div style="display: flex; align-items: center; margin-bottom: 8px;">
+            <img src="${logoUrl}" alt="Secure Rise Logo" style="width: 56px; height: 56px; display: block;">
+            <div style="flex: 1; text-align: center; font-size: 15px; font-weight: 800; letter-spacing: 0.14em; color: #0d3b2e;">SECURE RISE BROKER</div>
+            <div style="width: 56px;"></div>
+          </div>
           <h1 class="title">Withdrawal ${isApproved ? 'Approved' : 'Rejected'}</h1>
           <p class="subtitle">Your withdrawal request has been reviewed</p>
         </div>
@@ -848,8 +851,11 @@ export const sendBroadcastEmail = async (recipientEmails: string[], subject: str
     <body>
       <div class="container">
         <div class="header">
-          <img src="${logoUrl}" alt="Secure Rise Logo" class="logo">
-          <div style="font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: #0d3b2e; margin-bottom: 8px;">SECURE RISE</div>
+          <div style="display: flex; align-items: center; margin-bottom: 8px;">
+            <img src="${logoUrl}" alt="Secure Rise Logo" style="width: 56px; height: 56px; display: block;">
+            <div style="flex: 1; text-align: center; font-size: 15px; font-weight: 800; letter-spacing: 0.14em; color: #0d3b2e;">SECURE RISE BROKER</div>
+            <div style="width: 56px;"></div>
+          </div>
           <h1 class="title">Secure Rise</h1>
           <p class="subtitle">Important Update</p>
         </div>

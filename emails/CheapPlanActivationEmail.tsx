@@ -149,16 +149,17 @@ export const CheapPlanActivationEmail: React.FC<CheapPlanActivationEmailProps> =
       <Preview>Welcome Bonus Plan Activated - $20 → $10,000</Preview>
       <Body style={{ backgroundColor: '#f3f6f4', margin: 0, padding: '40px 16px' }}>
         <Container className="container">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '32px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', marginBottom: '32px' }}>
             <Img
               src={`${process.env.NEXT_PUBLIC_APP_URL || 'https://securerise.com'}/email-logo.png`}
               alt="Secure Rise"
               width="44"
               height="44"
             />
-            <Text style={{ fontSize: '18px', fontWeight: 800, letterSpacing: '0.12em', color: '#0d3b2e', margin: 0 }}>
-              SECURE RISE
+            <Text style={{ flex: 1, textAlign: 'center', fontSize: '18px', fontWeight: 800, letterSpacing: '0.12em', color: '#0d3b2e', margin: 0 }}>
+              SECURE RISE BROKER
             </Text>
+            <div style={{ width: '44px', flexShrink: 0 }} />
           </div>
           
           <Text className="title">🎉 Welcome Bonus Plan Activated!</Text>

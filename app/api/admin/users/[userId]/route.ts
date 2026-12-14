@@ -75,16 +75,17 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
       );
     }
 
-    // Delete user's deposits first
-    const depositsCollection = db.collection('deposits');
-    await depositsCollection.deleteMany({ userId: new ObjectId(userId) });
+    // Cascade-delete all of the user's data across every collection
+    const { deleteUserData } = await import('@/lib/user-cleanup');
+    const cleanup = await deleteUserData(db, userId);
+    const totalDeleted = cleanup.reduce((sum, c) => sum + c.deletedCount, 0);
 
     // Delete user
     await usersCollection.deleteOne({ _id: new ObjectId(userId) });
 
     return NextResponse.json({
       success: true,
-      message: 'User deleted successfully'
+      message: `User deleted successfully (${totalDeleted} related records removed)`
     });
 
   } catch (error) {

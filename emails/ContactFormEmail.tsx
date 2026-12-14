@@ -40,8 +40,9 @@ export const ContactFormEmail: React.FC<ContactFormEmailProps> = ({
               border-radius: 24px;
             }
             .logo {
+              display: flex;
+              align-items: center;
               margin-bottom: 32px;
-              text-align: center;
             }
             .header {
               text-align: center;
@@ -123,15 +124,16 @@ export const ContactFormEmail: React.FC<ContactFormEmailProps> = ({
       <Body style={{ backgroundColor: '#f3f6f4', margin: 0, padding: '40px 16px' }}>
         <Container className="container">
           <div className="logo">
-            <Img 
-              src={`${process.env.NEXT_PUBLIC_APP_URL || 'https://securerise.vercel.app'}/email-logo.png`} 
-              alt="Secure Rise" 
-              width="64" 
-              height="64"
+            <Img
+              src={`${process.env.NEXT_PUBLIC_APP_URL || 'https://securerise.vercel.app'}/email-logo.png`}
+              alt="Secure Rise"
+              width="44"
+              height="44"
             />
-            <Text style={{ fontSize: '18px', fontWeight: 800, letterSpacing: '0.12em', color: '#0d3b2e', margin: '12px 0 0 0' }}>
-              SECURE RISE
+            <Text style={{ flex: 1, textAlign: 'center', fontSize: '18px', fontWeight: 800, letterSpacing: '0.12em', color: '#0d3b2e', margin: 0 }}>
+              SECURE RISE BROKER
             </Text>
+            <div style={{ width: '44px', flexShrink: 0 }} />
           </div>
           
           <div className="header">

@@ -138,8 +138,15 @@ export default function PayoutsPage() {
         }
         .sr-marquee-left  { animation-name: sr-scroll-left; }
         .sr-marquee-right { animation-name: sr-scroll-right; }
-        .sr-marquee:hover .sr-marquee-left,
-        .sr-marquee:hover .sr-marquee-right,
+        /* Pause on hover only for devices with a real hover pointer —
+           on touch screens :hover sticks after the first tap and would
+           freeze the marquee permanently. */
+        @media (hover: hover) and (pointer: fine) {
+          .sr-marquee:hover .sr-marquee-left,
+          .sr-marquee:hover .sr-marquee-right {
+            animation-play-state: paused;
+          }
+        }
         .sr-marquee:focus-within .sr-marquee-left,
         .sr-marquee:focus-within .sr-marquee-right {
           animation-play-state: paused;
@@ -151,7 +158,7 @@ export default function PayoutsPage() {
         }
       `}</style>
 
-      <section className="relative z-10 w-full py-16 md:pt-15 md:pb-10">
+      <section className="relative z-10 w-full py-10 md:pt-15 md:pb-10">
         {/* Header */}
         <header className="mx-auto mb-5 flex max-w-[1700px] flex-col gap-6 px-4 md:mb-5 md:flex-row md:items-end md:justify-between lg:px-10">
           <div className="max-w-2xl">

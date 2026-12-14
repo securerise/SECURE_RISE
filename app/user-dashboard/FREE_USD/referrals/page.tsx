@@ -50,6 +50,7 @@ const DIVIDER = "border-border dark:border-white/[0.07]";
 type Referral = {
   id: string;
   name: string;
+  avatar?: string;
   note: string;
   status: "Qualified" | "Verified" | "Invited";
 };
@@ -498,11 +499,20 @@ const ReferralPage = () => {
               referrals.map((r) => (
                 <div key={r.id} className={`${TILE} flex items-center justify-between gap-3 px-3 py-2.5`}>
                   <div className="flex min-w-0 items-center gap-3">
-                    <span
-                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${GREEN_TILE} ${ACCENT}`}
-                    >
-                      {initials(r.name)}
-                    </span>
+                    {r.avatar ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={r.avatar}
+                        alt={r.name}
+                        className="h-7 w-7 shrink-0 rounded-full object-cover"
+                      />
+                    ) : (
+                      <span
+                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${GREEN_TILE} ${ACCENT}`}
+                      >
+                        {initials(r.name)}
+                      </span>
+                    )}
                     <div className="min-w-0">
                       <p className="truncate text-xs font-bold tracking-tight text-foreground">{r.name}</p>
                       <p className="truncate text-[10px] text-muted-foreground">{r.note}</p>

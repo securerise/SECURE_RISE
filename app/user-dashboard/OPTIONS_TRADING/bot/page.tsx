@@ -18,6 +18,7 @@ import {
   Info,
   Crown,
   Layers,
+  Gift,
 } from "lucide-react";
 
 // ─── PLAN CONFIG ─────────────────────────────────────────────────────────────
@@ -29,6 +30,65 @@ const LIVE_PLANS = {
 type LivePlanKey = keyof typeof LIVE_PLANS;
 
 const TERMINAL_HREF = "/user-dashboard/OPTIONS_TRADING/terminal";
+
+// ─── GIVEAWAY CONFIG ─────────────────────────────────────────────────────────
+// ⚠️ PLACEHOLDER CONTENT — replace with your real prizes and draw date.
+// Up to 8 prizes. Image for prize N is /BANNER_IMG/bannerN.jfif
+// (prize 1 -> public/BANNER_IMG/banner1.jfif ... prize 8 -> banner8.jfif).
+const GIVEAWAY_TITLE = "The Launch Giveaway";
+const GIVEAWAY_DRAW_DATE = "Date to be announced";
+
+type Giveaway = {
+  title: string;
+  description: string;
+  items: string[];
+};
+
+const GIVEAWAYS: Giveaway[] = [
+  {
+    title: "Prize 1 title",
+    description: "Short description of the first prize.",
+    items: ["Prize item one", "Prize item two", "Prize item three", "Prize item four"],
+  },
+  {
+    title: "Prize 2 title",
+    description: "Short description of the second prize.",
+    items: ["Prize item one", "Prize item two", "Prize item three"],
+  },
+  {
+    title: "Prize 3 title",
+    description: "Short description of the third prize.",
+    items: ["Prize item one", "Prize item two", "Prize item three"],
+  },
+  {
+    title: "Prize 4 title",
+    description: "Short description of the fourth prize.",
+    items: ["Prize item one", "Prize item two"],
+  },
+  {
+    title: "Prize 5 title",
+    description: "Short description of the fifth prize.",
+    items: ["Prize item one", "Prize item two"],
+  },
+  {
+    title: "Prize 6 title",
+    description: "Short description of the sixth prize.",
+    items: ["Prize item one", "Prize item two"],
+  },
+  {
+    title: "Prize 7 title",
+    description: "Short description of the seventh prize.",
+    items: ["Prize item one", "Prize item two"],
+  },
+  {
+    title: "Prize 8 title",
+    description: "Short description of the eighth prize.",
+    items: ["Prize item one", "Prize item two"],
+  },
+].slice(0, 8);
+
+const PLACE_LABELS = ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th"];
+const bannerFor = (i: number) => `/BANNER_IMG/banner${i + 1}.jfif`;
 
 // ─── DESIGN TOKENS (near-black cards + dark-green glow from the top edge) ────
 const CARD =
@@ -104,46 +164,108 @@ function PlanCard({
 }) {
   return (
     <div
-      className={`${CARD} flex flex-col p-6 ${
+      className={`${CARD} flex flex-col p-5 ${
         highlight ? "ring-1 ring-emerald-400/30 dark:border-t-emerald-400/50" : ""
       }`}
     >
-      <div className="flex items-start justify-between gap-3">
-        <div className={`flex h-12 w-12 items-center justify-center rounded-full ${GREEN_TILE}`}>
-          <Icon className={`h-6 w-6 ${ACCENT}`} />
+      {/* Header: icon + name + badge */}
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <div
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${GREEN_TILE}`}
+          >
+            <Icon className={`h-5 w-5 ${ACCENT}`} />
+          </div>
+          <h3 className="truncate text-base font-bold tracking-tight text-foreground">{name}</h3>
         </div>
         {badge && (
           <span
-            className={`rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold ${ACCENT}`}
+            className={`shrink-0 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-semibold ${ACCENT}`}
           >
             {badge}
           </span>
         )}
       </div>
 
-      <h3 className="mt-4 text-xl font-extrabold tracking-tight text-foreground">{name}</h3>
-      <p className="mt-1 text-sm text-muted-foreground">{tagline}</p>
+      <p className="mt-3 min-h-[2.5rem] text-xs leading-relaxed text-muted-foreground">{tagline}</p>
 
-      <div className="mt-5 flex items-end gap-2">
-        <span className="text-4xl font-black tracking-tight text-foreground">{price}</span>
-        <span className="pb-1 text-sm text-muted-foreground">{priceNote}</span>
+      {/* Price block */}
+      <div className={`${TILE} mt-4 px-4 py-3`}>
+        <p className="text-3xl font-extrabold leading-none tracking-tight text-foreground">{price}</p>
+        <p className="mt-1.5 text-xs text-muted-foreground">{priceNote}</p>
       </div>
 
-      <ul className={`mt-5 flex-1 space-y-3 border-t pt-5 ${DIVIDER}`}>
+      {/* Features */}
+      <ul className="mt-5 flex-1 space-y-2.5">
         {features.map((f) => (
-          <li key={f} className="flex items-start gap-2.5 text-sm text-foreground">
+          <li key={f} className="flex items-start gap-2.5 text-[13px] leading-snug text-foreground/90">
             <span
-              className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${GREEN_TILE}`}
+              className={`mt-px flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${GREEN_TILE}`}
             >
-              <Check className={`h-3 w-3 ${ACCENT}`} strokeWidth={3} />
+              <Check className={`h-2.5 w-2.5 ${ACCENT}`} strokeWidth={3} />
             </span>
             {f}
           </li>
         ))}
       </ul>
 
-      <div className="mt-6">{children}</div>
+      <div className={`mt-5 border-t pt-5 ${DIVIDER}`}>{children}</div>
     </div>
+  );
+}
+
+// ─── GIVEAWAY SECTION ────────────────────────────────────────────────────────
+function GiveawaySection() {
+  if (GIVEAWAYS.length === 0) return null;
+
+  return (
+    <section className={`${CARD} p-5 sm:p-6`} aria-labelledby="giveaway-heading">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-3">
+          <div className={`flex h-9 w-9 items-center justify-center rounded-xl ${GREEN_TILE}`}>
+            <Gift className={`h-[18px] w-[18px] ${ACCENT}`} />
+          </div>
+          <h2 id="giveaway-heading" className="text-base font-bold tracking-tight text-foreground">
+            {GIVEAWAY_TITLE}
+          </h2>
+        </div>
+        <p className="text-xs text-muted-foreground">Drawn on {GIVEAWAY_DRAW_DATE}</p>
+      </div>
+
+      <div className="mt-5 grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {GIVEAWAYS.map((g, i) => (
+          <article key={i} className="group min-w-0">
+            <div
+              className={`relative aspect-[16/10] w-full overflow-hidden rounded-2xl border bg-muted/40 dark:bg-[#0b0d0c] ${DIVIDER}`}
+            >
+              {/* Plain <img>: .jfif is a standard JPEG, no next/image config needed. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={bannerFor(i)}
+                alt={`${g.title} prize`}
+                loading="lazy"
+                draggable={false}
+                className="h-full w-full cursor-pointer object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-emerald-400/10" />
+            </div>
+
+            <p className="mt-3 text-[11px] font-medium text-muted-foreground">{PLACE_LABELS[i]} place</p>
+            <h3 className="mt-0.5 text-sm font-bold leading-snug text-foreground">{g.title}</h3>
+            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{g.description}</p>
+
+            <ul className="mt-3 space-y-1.5">
+              {g.items.map((item) => (
+                <li key={item} className="flex items-start gap-2 text-xs leading-snug text-foreground/85">
+                  <span className="mt-[5px] h-1 w-1 shrink-0 rounded-full bg-emerald-500/70" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -289,9 +411,9 @@ export default function TradingBotsPage() {
         <div className="mx-auto max-w-7xl space-y-6">
           {/* Header */}
           <div className="flex flex-col gap-1">
-            <h1 className="text-2xl font-extrabold tracking-tight text-foreground">Trading Bots</h1>
+            <h1 className="text-xl font-extrabold tracking-tight text-foreground">Trading Bots</h1>
             <div className="flex items-center gap-4">
-              <p className="text-sm text-muted-foreground whitespace-nowrap">
+              <p className="text-sm text-muted-foreground sm:whitespace-nowrap">
                 Let the bot trade for you. Start free with the demo, go live when you are ready.
               </p>
               <div className="h-[1px] flex-1 bg-border dark:bg-white/[0.07]" />
@@ -329,7 +451,7 @@ export default function TradingBotsPage() {
                 <div className={`inline-flex w-fit p-2 rounded-xl ${GREEN_TILE}`}>
                   <stat.icon className={`w-5 h-5 ${ACCENT}`} />
                 </div>
-                <p className="text-xl font-extrabold tracking-tight text-foreground mt-1">
+                <p className="text-lg font-extrabold tracking-tight text-foreground mt-1">
                   {stat.value}
                 </p>
                 <p className="text-xs font-medium text-muted-foreground">{stat.label}</p>
@@ -341,16 +463,9 @@ export default function TradingBotsPage() {
           <div className={`${CARD} p-5 sm:p-6`}>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-4">
-                {/* <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full ${GREEN_TILE}`}>
-                  {liveActive ? (
-                    <Zap className={`h-7 w-7 ${ACCENT}`} />
-                  ) : (
-                    <FlaskConical className={`h-7 w-7 ${ACCENT}`} />
-                  )}
-                </div> */}
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-lg font-extrabold tracking-tight text-foreground">
+                    <p className="text-base font-bold tracking-tight text-foreground">
                       {liveActive
                         ? liveBot?.plan === "pro"
                           ? LIVE_PLANS.pro.name
@@ -435,7 +550,7 @@ export default function TradingBotsPage() {
           )}
 
           {/* Plans */}
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+          <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-3">
             {/* Demo */}
             <PlanCard
               icon={FlaskConical}
@@ -452,15 +567,15 @@ export default function TradingBotsPage() {
               ]}
             >
               {liveActive ? (
-                <button disabled className={`${DISABLED_BTN} w-full py-3.5`}>
+                <button disabled className={`${DISABLED_BTN} w-full py-3`}>
                   Live bot is active
                 </button>
               ) : demoActivated ? (
-                <Link href={TERMINAL_HREF} className={`${SECONDARY_BTN} w-full py-3.5`}>
+                <Link href={TERMINAL_HREF} className={`${SECONDARY_BTN} w-full py-3`}>
                   <Check className="h-4 w-4" /> Activated · Open terminal
                 </Link>
               ) : (
-                <button onClick={activateDemo} disabled={activatingDemo} className={`${SECONDARY_BTN} w-full py-3.5`}>
+                <button onClick={activateDemo} disabled={activatingDemo} className={`${SECONDARY_BTN} w-full py-3`}>
                   {activatingDemo ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" /> Activating…
@@ -489,7 +604,7 @@ export default function TradingBotsPage() {
               ]}
             >
               {liveActive ? (
-                <button disabled className={`${DISABLED_BTN} w-full py-3.5`}>
+                <button disabled className={`${DISABLED_BTN} w-full py-3`}>
                   <Check className="h-4 w-4" /> Active · {daysLeft} days left
                 </button>
               ) : (
@@ -498,7 +613,7 @@ export default function TradingBotsPage() {
                     setPurchasePlan("standard");
                     setConfirmOpen(true);
                   }}
-                  className={`${SECONDARY_BTN} w-full py-3.5`}
+                  className={`${SECONDARY_BTN} w-full py-3`}
                 >
                   {liveBot ? "Purchase again" : "Purchase Live Bot"} <ArrowRight className="h-4 w-4" />
                 </button>
@@ -524,7 +639,7 @@ export default function TradingBotsPage() {
               ]}
             >
               {liveActive ? (
-                <button disabled className={`${DISABLED_BTN} w-full py-3.5`}>
+                <button disabled className={`${DISABLED_BTN} w-full py-3`}>
                   <Check className="h-4 w-4" /> Active · {daysLeft} days left
                 </button>
               ) : (
@@ -533,13 +648,16 @@ export default function TradingBotsPage() {
                     setPurchasePlan("pro");
                     setConfirmOpen(true);
                   }}
-                  className={`${PRIMARY_BTN} w-full py-3.5`}
+                  className={`${PRIMARY_BTN} w-full py-3`}
                 >
                   {liveBot ? "Purchase again" : "Purchase Pro Bot"} <ArrowRight className="h-4 w-4" />
                 </button>
               )}
             </PlanCard>
           </div>
+
+          {/* Giveaway */}
+          <GiveawaySection />
 
           {/* Risk note */}
           <div className={`${TILE} flex gap-3 p-4`}>

@@ -63,14 +63,15 @@ const CARD_TITLE =
 const LABEL = "text-xs font-semibold text-muted-foreground";
 
 // ─── Image Constants ───────────────────────────────────────────────────────
-const IMAGES = [
-  "https://i.postimg.cc/gkW8VrZk/Banner-1.jpg",
-  "https://i.postimg.cc/jS8fYX3G/Banner-2.jpg",
-  "https://i.postimg.cc/7LdTfLkX/Banner-3.jpg",
-  "https://i.postimg.cc/15BnDBSY/Banner-4.webp",
-  "https://i.postimg.cc/gjdjZXBs/Banner-5.jpg",
-  "https://i.postimg.cc/Zqd5sFG6/Banner-6.jpg",
-];
+// Local banner images — shuffled deterministically per investment so each
+// card gets a stable (but non-sequential) banner.
+const BANNERS = Array.from({ length: 8 }, (_, i) => `/BANNER_IMG/banner${i + 1}.jfif`);
+
+function bannerFor(id: string): string {
+  let h = 0;
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+  return BANNERS[h % BANNERS.length];
+}
 
 // ─── Helper Functions ───────────────────────────────────────────────────────
 function formatCompactNumber(num: number): string {
@@ -105,7 +106,7 @@ interface Investment {
 }
 
 // ─── Refined Investment Card ──────────────────────────────────────────
-function InvestmentCard({ inv, index, onDelete, onRefresh }: { inv: Investment; index: number; onDelete: (id: string) => void; onRefresh: () => void }) {
+function InvestmentCard({ inv, onDelete, onRefresh }: { inv: Investment; onDelete: (id: string) => void; onRefresh: () => void }) {
   const [showDetails, setShowDetails] = useState(false);
   const [showDetailsModal, setShowDetailsModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -135,8 +136,7 @@ function InvestmentCard({ inv, index, onDelete, onRefresh }: { inv: Investment; 
     expired: "bg-red-500",
   };
 
-  // Cycle through images based on index
-  const backgroundImage = IMAGES[index % IMAGES.length];
+  const backgroundImage = bannerFor(inv.id);
 
   const handleDelete = async () => {
     setIsDeleting(true);
@@ -661,8 +661,8 @@ export default function MyInvestmentsPage() {
           </div>
         ) : filteredInvestments.length > 0 ? (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {filteredInvestments.map((inv, index) => (
-              <InvestmentCard key={inv.id} inv={inv} index={index} onDelete={handleDeleteInvestment} onRefresh={fetchInvestments} />
+            {filteredInvestments.map((inv) => (
+              <InvestmentCard key={inv.id} inv={inv} onDelete={handleDeleteInvestment} onRefresh={fetchInvestments} />
             ))}
           </div>
         ) : (

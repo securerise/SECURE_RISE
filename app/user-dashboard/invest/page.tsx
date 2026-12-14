@@ -11,10 +11,9 @@ import {
   Gift,
   Star,
   ArrowRight,
-  DollarSign,
-  Clock,
+  Wallet,
   BarChart2,
-  CheckCircle2,
+  Check,
   Crown,
 } from "lucide-react";
 import Link from "next/link";
@@ -54,9 +53,13 @@ const SECONDARY_BTN =
 const LABEL = "text-xs font-semibold text-muted-foreground";
 
 const CARD_TITLE =
-  "text-base font-bold tracking-tight flex items-center gap-2 text-foreground";
+  "text-sm font-bold tracking-tight flex items-center gap-2 text-foreground";
+
+const DIVIDER = "border-border dark:border-white/[0.07]";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
+// color / accent / border are no longer used for styling (the UI uses one emerald
+// palette) but are kept on the type so InvestmentModal's `plan` prop is unchanged.
 interface Plan {
   id: number;
   name: string;
@@ -205,28 +208,28 @@ function InvestmentCalculator({ setSelectedPlan, setIsModalOpen }: { setSelected
   const totalReturn = amount + totalProfit;
 
   return (
-    <section className="space-y-5">
+    <section className="space-y-4">
       <div className="flex items-center gap-3">
-        <div className={`w-10 h-10 rounded-full flex items-center justify-center ${GREEN_TILE}`}>
-          <Calculator className={`w-5 h-5 ${ACCENT}`} />
+        <div className={`flex h-9 w-9 items-center justify-center rounded-xl ${GREEN_TILE}`}>
+          <Calculator className={`h-[18px] w-[18px] ${ACCENT}`} />
         </div>
         <div>
           <h2 className={CARD_TITLE}>Investment Calculator</h2>
           <p className="text-xs text-muted-foreground">
-            ROI scales by plan tier (40–100% daily) · 14-day plans · drag sliders to estimate
+            ROI scales by plan tier (40–100% daily) · 14-day plans · drag the sliders to estimate
           </p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {/* ── Inputs ── */}
-        <div className={`${CARD} p-6 md:p-8 space-y-6`}>
+        <div className={`${CARD} space-y-6 p-5 md:p-6`}>
 
           {/* Amount Slider */}
           <div>
-            <div className="flex justify-between mb-2">
-              <label className={LABEL}>Investment Amount</label>
-              <span className={`text-sm font-bold ${ACCENT}`}>${amount.toLocaleString()}</span>
+            <div className="mb-2 flex items-center justify-between">
+              <label className={LABEL}>Investment amount</label>
+              <span className={`text-sm font-bold tabular-nums ${ACCENT}`}>${amount.toLocaleString()}</span>
             </div>
             <input
               type="range"
@@ -235,9 +238,9 @@ function InvestmentCalculator({ setSelectedPlan, setIsModalOpen }: { setSelected
               step={100}
               value={amount}
               onChange={(e) => setAmount(Number(e.target.value))}
-              className="w-full accent-emerald-500 h-1.5 rounded-full cursor-pointer"
+              className="h-1.5 w-full cursor-pointer rounded-full accent-emerald-500"
             />
-            <div className="flex justify-between mt-1">
+            <div className="mt-1 flex justify-between">
               <span className="text-[11px] text-muted-foreground">$300</span>
               <span className="text-[11px] text-muted-foreground">$10,000</span>
             </div>
@@ -245,9 +248,9 @@ function InvestmentCalculator({ setSelectedPlan, setIsModalOpen }: { setSelected
 
           {/* Duration Slider — draggable 1–30 days */}
           <div>
-            <div className="flex justify-between mb-2">
+            <div className="mb-2 flex items-center justify-between">
               <label className={LABEL}>Duration</label>
-              <span className={`text-sm font-bold ${ACCENT}`}>
+              <span className={`text-sm font-bold tabular-nums ${ACCENT}`}>
                 {days} {days === 1 ? "Day" : "Days"}
               </span>
             </div>
@@ -258,45 +261,43 @@ function InvestmentCalculator({ setSelectedPlan, setIsModalOpen }: { setSelected
               step={1}
               value={days}
               onChange={(e) => setDays(Number(e.target.value))}
-              className="w-full accent-emerald-500 h-1.5 rounded-full cursor-pointer"
+              className="h-1.5 w-full cursor-pointer rounded-full accent-emerald-500"
             />
-            <div className="flex justify-between mt-1">
+            <div className="mt-1 flex justify-between">
               <span className="text-[11px] text-muted-foreground">1 Day</span>
               <span className="text-[11px] text-muted-foreground">30 Days</span>
             </div>
           </div>
 
           {/* Rate breakdown box */}
-          <div className={`${TILE} p-4 space-y-3`}>
-            <div className="flex justify-between text-xs">
-              <span className="text-muted-foreground font-medium">Daily ROI Rate</span>
-              <span className={`font-bold ${ACCENT}`}>{Math.round(roiRate * 100)}% per day</span>
-            </div>
-            <div className="flex justify-between text-xs">
-              <span className="text-muted-foreground font-medium">Earnings per day</span>
-              <span className="font-bold text-foreground">+${dailyEarnings.toFixed(2)}</span>
-            </div>
-            <div className="flex justify-between text-xs">
-              <span className="text-muted-foreground font-medium">Duration selected</span>
-              <span className="font-bold text-foreground">{days} {days === 1 ? "day" : "days"}</span>
-            </div>
+          <div className={`${TILE} divide-y p-1 ${DIVIDER}`}>
+            {[
+              { k: "Daily ROI rate", v: `${Math.round(roiRate * 100)}% per day`, accent: true },
+              { k: "Earnings per day", v: `+$${dailyEarnings.toFixed(2)}` },
+              { k: "Duration selected", v: `${days} ${days === 1 ? "day" : "days"}` },
+            ].map((row) => (
+              <div key={row.k} className={`flex justify-between px-3 py-2.5 text-xs ${DIVIDER}`}>
+                <span className="font-medium text-muted-foreground">{row.k}</span>
+                <span className={`font-bold tabular-nums ${row.accent ? ACCENT : "text-foreground"}`}>{row.v}</span>
+              </div>
+            ))}
           </div>
         </div>
 
         {/* ── Results ── */}
-        <div className="relative overflow-hidden rounded-3xl border border-emerald-400/20 bg-[#0d3b2e] bg-[linear-gradient(180deg,rgba(16,185,129,0.18)_0%,rgba(0,0,0,0)_70%)] text-emerald-50 p-6 md:p-8 flex flex-col justify-between gap-4">
-          <TrendingUp className="absolute -right-4 -top-4 w-28 h-28 text-emerald-300 opacity-[0.06]" />
-          <p className="relative text-xs font-semibold text-emerald-100/70">Projected Returns</p>
+        <div className="relative flex flex-col justify-between gap-4 overflow-hidden rounded-3xl border border-emerald-400/20 bg-[#0d3b2e] bg-[linear-gradient(180deg,rgba(16,185,129,0.18)_0%,rgba(0,0,0,0)_70%)] p-5 text-emerald-50 md:p-6">
+          <TrendingUp className="absolute -right-4 -top-4 h-28 w-28 text-emerald-300 opacity-[0.06]" />
+          <p className="relative text-xs font-semibold text-emerald-100/70">Projected returns</p>
 
           <div className="relative space-y-4">
             {/* Daily earnings */}
             <div>
-              <p className="text-xs text-emerald-100/60 mb-0.5">Daily Earnings</p>
-              <p className="text-2xl font-extrabold tracking-tight">
+              <p className="mb-0.5 text-xs text-emerald-100/60">Daily earnings</p>
+              <p className="text-xl font-extrabold tracking-tight tabular-nums">
                 +${dailyEarnings.toFixed(2)}
-                <span className="text-sm font-semibold opacity-50">/day</span>
+                <span className="text-xs font-semibold opacity-50"> /day</span>
               </p>
-              <p className="text-[11px] text-emerald-100/50 mt-0.5">
+              <p className="mt-0.5 text-[11px] text-emerald-100/50">
                 ${amount.toLocaleString()} × {Math.round(roiRate * 100)}%
               </p>
             </div>
@@ -305,13 +306,13 @@ function InvestmentCalculator({ setSelectedPlan, setIsModalOpen }: { setSelected
 
             {/* Total profit */}
             <div>
-              <p className="text-xs text-emerald-100/60 mb-0.5">
-                Total Profit After {days} {days === 1 ? "Day" : "Days"}
+              <p className="mb-0.5 text-xs text-emerald-100/60">
+                Total profit after {days} {days === 1 ? "day" : "days"}
               </p>
-              <p className="text-2xl font-extrabold tracking-tight">
+              <p className="text-xl font-extrabold tracking-tight tabular-nums">
                 +${totalProfit.toFixed(2)}
               </p>
-              <p className="text-[11px] text-emerald-100/50 mt-0.5">
+              <p className="mt-0.5 text-[11px] text-emerald-100/50">
                 ${dailyEarnings.toFixed(2)} × {days} {days === 1 ? "day" : "days"}
               </p>
             </div>
@@ -320,11 +321,11 @@ function InvestmentCalculator({ setSelectedPlan, setIsModalOpen }: { setSelected
 
             {/* Total returned */}
             <div>
-              <p className="text-xs text-emerald-100/60 mb-0.5">Total Returned to Wallet</p>
-              <p className="text-3xl font-extrabold text-emerald-300 tracking-tight">
+              <p className="mb-0.5 text-xs text-emerald-100/60">Total returned to wallet</p>
+              <p className="text-2xl font-extrabold tracking-tight tabular-nums text-emerald-300">
                 ${totalReturn.toFixed(2)}
               </p>
-              <p className="text-[11px] text-emerald-100/50 mt-0.5">
+              <p className="mt-0.5 text-[11px] text-emerald-100/50">
                 ${amount.toLocaleString()} + ${totalProfit.toFixed(2)}
               </p>
             </div>
@@ -340,88 +341,108 @@ function PlanCard({ plan, onInvestClick }: { plan: Plan; onInvestClick: (plan: P
   const dailyEarnings = plan.min * (plan.roi / 100);
   const totalProfit = dailyEarnings * plan.duration;
   const totalReturn = plan.min + totalProfit;
+  const featured = !!plan.badge;
 
   return (
     <div
-      className={`${CARD} cursor-pointer group hover:border-emerald-400/30 hover:-translate-y-0.5 transition-all duration-500 ease-out`}
+      className={`${CARD} group flex flex-col transition-all duration-500 ease-out hover:-translate-y-0.5 hover:border-emerald-400/30 ${
+        featured ? "ring-1 ring-emerald-400/30 dark:border-t-emerald-400/50" : ""
+      }`}
     >
-      {/* Badge */}
-      {plan.badge && (
-        <div className="absolute top-4 right-4 bg-[#0d3b2e] border border-emerald-400/40 text-emerald-100 text-[10px] font-bold uppercase px-3 py-1.5 rounded-full flex items-center gap-1.5">
-          <Star className="w-3 h-3 fill-current" />
-          {plan.badge}
-        </div>
-      )}
-
-      <div className="p-6 space-y-5">
-        {/* Header — each plan keeps its own accent colour on the icon */}
-        <div className="flex items-start gap-3">
-          <div className={`w-11 h-11 shrink-0 rounded-full flex items-center justify-center bg-gradient-to-br ${plan.color} ${plan.accent} border ${plan.border} group-hover:scale-110 transition-transform duration-300`}>
-            {plan.icon}
+      <div className="flex flex-1 flex-col p-5">
+        {/* Header */}
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <div
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-105 ${GREEN_TILE} ${ACCENT}`}
+            >
+              {plan.icon}
+            </div>
+            <div className="min-w-0">
+              <h3 className="truncate text-sm font-bold leading-tight tracking-tight text-foreground">
+                {plan.name}
+              </h3>
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                ${plan.min.toLocaleString()}
+                {plan.max ? ` – $${plan.max.toLocaleString()}` : "+"}
+              </p>
+            </div>
           </div>
-          <div className="flex-1 pr-16">
-            <h3 className="text-base font-bold tracking-tight text-foreground leading-tight">{plan.name}</h3>
-            <p className="text-xs text-muted-foreground mt-1">
-              ${plan.min.toLocaleString()}
-              {plan.max ? ` – $${plan.max.toLocaleString()}` : "+"}
+
+          {plan.badge && (
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-400/40 bg-[#0d3b2e] px-2.5 py-1 text-[10px] font-semibold text-emerald-100">
+              <Star className="h-3 w-3 fill-current" />
+              {plan.badge}
+            </span>
+          )}
+        </div>
+
+        {/* ROI hero */}
+        <div className={`${TILE} mt-4 p-4`}>
+          <div className="flex items-end justify-between gap-3">
+            <div>
+              <p className="text-[11px] font-medium text-muted-foreground">Daily ROI</p>
+              <p className={`text-3xl font-extrabold leading-none tracking-tight tabular-nums ${ACCENT}`}>
+                {plan.roi}%
+              </p>
+            </div>
+            <p className="pb-0.5 text-right text-[11px] text-muted-foreground">
+              for {plan.duration} days
             </p>
           </div>
-        </div>
-
-        {/* ROI Display */}
-        <div className={`${TILE} p-5 text-center`}>
-          <p className={`text-5xl font-extrabold tracking-tight ${plan.accent}`}>
-            {plan.roi}%
-          </p>
-          <p className="text-xs font-medium text-muted-foreground mt-1">
-            Daily ROI · {plan.duration} Days
-          </p>
-        </div>
-
-        {/* Stats Grid */}
-        <div className="grid grid-cols-3 gap-2">
-          <div className={`${TILE} p-3 text-center`}>
-            <p className={`text-sm font-bold ${plan.accent}`}>+${dailyEarnings.toLocaleString()}</p>
-            <p className="text-[11px] text-muted-foreground mt-0.5">Per Day</p>
-          </div>
-          <div className={`${TILE} p-3 text-center`}>
-            <p className="text-sm font-bold text-foreground">{plan.duration}d</p>
-            <p className="text-[11px] text-muted-foreground mt-0.5">Duration</p>
-          </div>
-          <div className={`${TILE} p-3 text-center`}>
-            <p className="text-sm font-bold text-foreground">${totalReturn.toLocaleString()}</p>
-            <p className="text-[11px] text-muted-foreground mt-0.5">Returned</p>
+          {/* ROI meter (relative to the top 100% tier) */}
+          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted dark:bg-white/[0.08]">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-emerald-600 to-emerald-300"
+              style={{ width: `${Math.min(100, plan.roi)}%` }}
+            />
           </div>
         </div>
 
-        {/* Example Note */}
-        <div className="rounded-2xl bg-emerald-500/[0.06] border border-emerald-500/15 py-3 px-4">
-          <p className="text-xs text-muted-foreground text-center leading-relaxed">
-            ${plan.min.toLocaleString()} deposit → <span className={`font-bold ${plan.accent}`}>+${totalProfit.toLocaleString()}</span> profit in {plan.duration} days
-          </p>
+        {/* Stats */}
+        <div className="mt-3 grid grid-cols-3 gap-2">
+          <div className={`${TILE} px-2 py-2.5 text-center`}>
+            <p className={`text-xs font-bold tabular-nums ${ACCENT}`}>+${dailyEarnings.toLocaleString()}</p>
+            <p className="mt-0.5 text-[10px] text-muted-foreground">Per day</p>
+          </div>
+          <div className={`${TILE} px-2 py-2.5 text-center`}>
+            <p className="text-xs font-bold text-foreground">{plan.duration} days</p>
+            <p className="mt-0.5 text-[10px] text-muted-foreground">Duration</p>
+          </div>
+          <div className={`${TILE} px-2 py-2.5 text-center`}>
+            <p className="text-xs font-bold tabular-nums text-foreground">${totalReturn.toLocaleString()}</p>
+            <p className="mt-0.5 text-[10px] text-muted-foreground">Returned</p>
+          </div>
         </div>
+
+        {/* Example */}
+        <p className="mt-3 rounded-xl border border-emerald-500/15 bg-emerald-500/[0.06] px-3 py-2 text-center text-[11px] leading-relaxed text-muted-foreground">
+          ${plan.min.toLocaleString()} deposit →{" "}
+          <span className={`font-bold ${ACCENT}`}>+${totalProfit.toLocaleString()}</span> profit in {plan.duration} days
+        </p>
 
         {/* Perks */}
-        <ul className="space-y-2.5">
+        <ul className={`mt-4 flex-1 space-y-2 border-t pt-4 ${DIVIDER}`}>
           {plan.perks.map((perk: string, i: number) => (
-            <li key={i} className="flex items-center gap-2.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors">
-              <CheckCircle2 className={`w-4 h-4 shrink-0 ${ACCENT}`} />
+            <li key={i} className="flex items-start gap-2.5 text-xs leading-snug text-foreground/85">
+              <span className={`mt-px flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${GREEN_TILE}`}>
+                <Check className={`h-2.5 w-2.5 ${ACCENT}`} strokeWidth={3} />
+              </span>
               {perk}
             </li>
           ))}
         </ul>
 
-        {/* CTA Button */}
+        {/* CTA */}
         <button
           onClick={() => onInvestClick(plan)}
-          className={`${PRIMARY_BTN} group/btn w-full py-2.5`}
+          className={`${featured ? PRIMARY_BTN : SECONDARY_BTN} group/btn mt-5 w-full py-2.5`}
         >
           Start Trading
-          <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
+          <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
         </button>
 
-        {/* Min Deposit */}
-        <p className="text-center text-[11px] text-muted-foreground">
+        <p className="mt-2.5 text-center text-[11px] text-muted-foreground">
           Minimum deposit: ${plan.min.toLocaleString()}
         </p>
       </div>
@@ -516,47 +537,60 @@ export default function InvestPage() {
 
   return (
     <div className="w-full pt-4 mb-5 md:pt-10">
-      <div className="max-w-7xl mx-auto space-y-8">
+      <div className="mx-auto max-w-7xl space-y-8">
 
         {/* Page Hero */}
-        <section className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
-          <div className="flex-1 w-full">
-            <h1 className="text-2xl font-extrabold tracking-tight text-foreground">
+        <section className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+          <div className="w-full flex-1">
+            <h1 className="text-xl font-extrabold tracking-tight text-foreground">
               Investment Plans
             </h1>
-            <div className="flex items-center gap-4 mt-1">
-              <p className="text-muted-foreground text-sm flex items-center gap-2">
-                <ShieldCheck className={`w-4 h-4 shrink-0 ${ACCENT}`} />
+            <div className="mt-1 flex items-center gap-4">
+              <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                <ShieldCheck className={`h-4 w-4 shrink-0 ${ACCENT}`} />
                 40–100% daily ROI · 14-day plans · daily payouts
               </p>
-              <div className="h-[1px] flex-1 bg-border dark:bg-white/[0.07] hidden md:block" />
+              <div className="hidden h-[1px] flex-1 bg-border dark:bg-white/[0.07] md:block" />
             </div>
           </div>
 
-          {/* CHEAP PLAN OFFER */}
-          <button
-            onClick={() => setIsCheapPlanOpen(true)}
-            className={`${PRIMARY_BTN} px-4 rounded-xl py-3 w-full md:w-auto`}
-          >
-            <Gift className="w-4 h-4" />
-            $20 Welcome Bonus Plan
-          </button>
+          <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center md:w-auto">
+            {!isLoading && (
+              <span className={`${TILE} inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-muted-foreground`}>
+                <Wallet className={`h-4 w-4 ${ACCENT}`} />
+                Balance
+                <span className={`font-bold tabular-nums ${ACCENT}`}>
+                  ${userBalance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                </span>
+              </span>
+            )}
+
+            {/* CHEAP PLAN OFFER */}
+            <button
+              onClick={() => setIsCheapPlanOpen(true)}
+              className={`${PRIMARY_BTN} w-full rounded-xl px-4 py-2.5 md:w-auto`}
+            >
+              <Gift className="h-4 w-4" />
+              $20 Welcome Bonus Plan
+            </button>
+          </div>
         </section>
 
         {/* Fixed Calculator Button */}
         <button
           onClick={scrollToCalc}
-          className="fixed bottom-15 lg:bottom-6 right-1 lg:right-8 z-50 flex items-center justify-center w-12 h-12 rounded-xl border border-emerald-400/40 bg-[#0d3b2e] text-emerald-100 shadow-xl shadow-black/30 hover:bg-[#11503d] hover:scale-110 transition-all duration-300 cursor-pointer"
+          aria-label="Jump to investment calculator"
+          className="fixed bottom-15 right-1 z-50 flex h-12 w-12 cursor-pointer items-center justify-center rounded-xl border border-emerald-400/40 bg-[#0d3b2e] text-emerald-100 shadow-xl shadow-black/30 transition-all duration-300 hover:scale-110 hover:bg-[#11503d] lg:bottom-6 lg:right-8"
         >
-          <Calculator className="w-5 h-5" />
+          <Calculator className="h-5 w-5" />
         </button>
 
         {/* Plans Grid */}
         <section className="space-y-4">
           <h2 className={CARD_TITLE}>
-            <BarChart2 className={`w-4 h-4 ${ACCENT}`} /> Choose your plan
+            <BarChart2 className={`h-4 w-4 ${ACCENT}`} /> Choose your plan
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {plans.map((plan) => (
               <PlanCard key={plan.id} plan={plan} onInvestClick={handleInvestClick} />
             ))}
@@ -569,18 +603,20 @@ export default function InvestPage() {
         </div>
 
         {/* Trust strip */}
-        <section className="grid grid-cols-2 sm:grid-cols-2 gap-4">
+        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {[
             { icon: ShieldCheck,  title: "Safe & Protected",  desc: "All investments are insured and secured" },
             { icon: Zap,          title: "Instant Activation",   desc: "Here, Plans activate immediately after deposit" },
             // { icon: CheckCircle2, title: "Daily Withdrawals",    desc: "Withdraw your earnings every 7 days" },
           ].map((t, i) => (
-            <div key={i} className={`${CARD} p-5 flex flex-col items-center gap-2 text-center`}>
-              <div className={`w-11 h-11 rounded-full flex items-center justify-center ${GREEN_TILE}`}>
-                <t.icon className={`w-5 h-5 ${ACCENT}`} />
+            <div key={i} className={`${CARD} flex items-center gap-4 p-4`}>
+              <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${GREEN_TILE}`}>
+                <t.icon className={`h-5 w-5 ${ACCENT}`} />
               </div>
-              <p className="text-sm font-bold text-foreground">{t.title}</p>
-              <p className="text-xs text-muted-foreground">{t.desc}</p>
+              <div>
+                <p className="text-sm font-bold text-foreground">{t.title}</p>
+                <p className="text-xs text-muted-foreground">{t.desc}</p>
+              </div>
             </div>
           ))}
         </section>

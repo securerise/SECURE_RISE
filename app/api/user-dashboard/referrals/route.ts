@@ -96,13 +96,28 @@ export async function GET(request: NextRequest) {
       unlocked: stats.qualified >= m.referrals,
     }));
 
+    // Look up referred users for avatars / display names
+    const referredIds = referralDocs.map((r) => r.referredUserId).filter(Boolean);
+    const referredUsers = await db
+      .collection('users')
+      .find({ _id: { $in: referredIds } })
+      .project({ profileImage: 1, fullName: 1, username: 1 })
+      .toArray();
+    const referredById = new Map(referredUsers.map((u) => [u._id.toString(), u]));
+
     const referrals = referralDocs.map((r) => {
+      const referredUser = r.referredUserId
+        ? referredById.get(r.referredUserId.toString())
+        : undefined;
+      const profileImage = referredUser?.profileImage;
       const name =
+        referredUser?.fullName ||
         r.referredUsername ||
         (r.referredEmail ? r.referredEmail.split('@')[0] : 'New member');
       return {
         id: r._id.toString(),
         name,
+        avatar: profileImage || undefined,
         note: `Referred · +${r.xpEarned || 100} XP`,
         status: r.status === 'qualified' ? 'Qualified' : r.status === 'verified' ? 'Verified' : 'Invited',
         createdAt: r.createdAt,

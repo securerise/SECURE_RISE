@@ -15,29 +15,28 @@ export const EmailHeader: React.FC<EmailHeaderProps> = ({
   return (
     <Section style={{ textAlign: 'center', marginBottom: '32px' }}>
       {showLogo && (
-        <div style={{ marginBottom: '16px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', marginBottom: '16px' }}>
           <Img
             src={LOGO_URL}
             alt="Secure Rise Logo"
-            width={64}
-            height={64}
-            style={{
-              display: 'block',
-              marginLeft: 'auto',
-              marginRight: 'auto'
-            }}
+            width={44}
+            height={44}
+            style={{ display: 'block' }}
           />
           <Text
             style={{
-              fontSize: '13px',
+              flex: 1,
+              textAlign: 'center',
+              fontSize: '18px',
               fontWeight: 800,
-              letterSpacing: '0.14em',
+              letterSpacing: '0.12em',
               color: BRAND_COLORS.deepGreen,
-              margin: '10px 0 0 0',
+              margin: 0,
             }}
           >
-            SECURE RISE
+            SECURE RISE BROKER
           </Text>
+          <div style={{ width: '44px', flexShrink: 0 }} />
         </div>
       )}
       <Heading

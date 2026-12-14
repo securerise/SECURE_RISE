@@ -11,6 +11,7 @@ import {
   Gift,
   User,
   Briefcase,
+  Send,
 } from "lucide-react";
 
 export default function AdminNav() {
@@ -24,6 +25,7 @@ export default function AdminNav() {
     { name: "gifts", icon: Gift, href: `${basePath}/manage-gift-cards` },
     { name: "Users", icon: User, href: `${basePath}/user-management` },
     { name: "Roles", icon: Settings, href: `${basePath}/role-settings` },
+    { name: "Reports", icon: Send, href: `${basePath}/telegram-reports` },
   ];
 
   const isActive = (href: string) =>

@@ -22,7 +22,7 @@ export default function SR_Loader({
           className="h-15 w-15 animate-spin text-emerald-500"
           strokeWidth={1}
         />
-        <span className="absolute text-lg font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+        <span className="absolute text-sm font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
           SR
         </span>
       </div>

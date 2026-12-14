@@ -174,7 +174,7 @@ export default function TradingReports() {
   }, [transactions]);
 
   return (
-    <section className="pt-3 border-border dark:border-white/[0.06]">
+    <section className="pt-3 border-border dark:border-white/[0.06] hidden md:block lg:block">
       {/* Header — title left, Real/Demo toggle right */}
       <div className="flex items-center justify-between mb-5 gap-2">
         <div className="flex items-center gap-3">

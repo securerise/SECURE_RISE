@@ -40,6 +40,7 @@ export interface User {
   resetPasswordToken?: string;
   resetPasswordExpires?: Date;
   profileImage?: string;
+  coverImage?: string;
   fullName?: string;
   phone?: string;
   country?: string;
@@ -68,5 +69,6 @@ export const createDefaultUser = (userData: {
     role: ['user'],
     isActive: true,
     profileImage: '/favicon.ico',
+    coverImage: `/BANNER_IMG/banner${1 + Math.floor(Math.random() * 8)}.jfif`,
   };
 };

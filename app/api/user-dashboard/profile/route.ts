@@ -44,7 +44,7 @@ export async function PUT(request: NextRequest) {
     }
 
     const body = await request.json();
-    const { username, fullName, phone, country, profileImage } = body;
+    const { username, fullName, phone, country, profileImage, coverImage } = body;
 
     const client = await clientPromise;
     const db = client.db();
@@ -58,6 +58,7 @@ export async function PUT(request: NextRequest) {
     if (phone !== undefined) updateData.phone = phone;
     if (country !== undefined) updateData.country = country;
     if (profileImage !== undefined) updateData.profileImage = profileImage;
+    if (coverImage !== undefined) updateData.coverImage = coverImage;
 
     const result = await db.collection('users').updateOne(
       { email: authUser.email },

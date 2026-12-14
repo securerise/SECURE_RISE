@@ -25,9 +25,10 @@ import {
   ChevronDown,
   Loader2,
   Globe,
+  Image as ImageIcon,
+  Check,
+  X,
 } from "lucide-react";
-
-import ImageCropModal from "@/components/user-dashboard/ImageCropModal";
 
 import {
   DropdownMenu,
@@ -36,68 +37,97 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
+// ─── Cover Banner Presets (public/BANNER_IMG/banner1.jfif to banner8.jfif) ──
+const COVER_BANNERS = [
+  { id: "banner1", label: "Banner 1", src: "/BANNER_IMG/banner1.jfif" },
+  { id: "banner2", label: "Banner 2", src: "/BANNER_IMG/banner2.jfif" },
+  { id: "banner3", label: "Banner 3", src: "/BANNER_IMG/banner3.jfif" },
+  { id: "banner4", label: "Banner 4", src: "/BANNER_IMG/banner4.jfif" },
+  { id: "banner5", label: "Banner 5", src: "/BANNER_IMG/banner5.jfif" },
+  { id: "banner6", label: "Banner 6", src: "/BANNER_IMG/banner6.jfif" },
+  { id: "banner7", label: "Banner 7", src: "/BANNER_IMG/banner7.jfif" },
+  { id: "banner8", label: "Banner 8", src: "/BANNER_IMG/banner8.jfif" },
+];
+
 // ─── Design tokens (near-black cards + dark-green glow from the top edge) ────
-const CARD =
-  "relative overflow-hidden rounded-3xl border border-border bg-card p-6 " +
+// PANEL has no padding, so the cover can sit flush with its edges
+const PANEL =
+  "relative overflow-hidden rounded-2xl sm:rounded-3xl border border-border bg-card " +
   "dark:bg-[#070908] dark:border-white/[0.07] dark:border-t-emerald-400/25 " +
   "dark:bg-[linear-gradient(180deg,rgba(16,185,129,0.11)_0%,rgba(16,185,129,0.03)_30%,rgba(0,0,0,0)_60%)]";
 
-// Inner tiles / rows sitting inside a card
+const CARD = `${PANEL} p-4 sm:p-5`;
+
 const TILE =
-  "rounded-2xl border border-border bg-muted/30 " +
+  "rounded-xl border border-border bg-muted/30 " +
   "dark:border-white/[0.08] dark:bg-[#0b0d0c] " +
   "dark:bg-[linear-gradient(180deg,rgba(16,185,129,0.06)_0%,rgba(0,0,0,0)_55%)]";
 
-// Mint accent text (like "View all", "5 days remaining")
 const ACCENT = "text-emerald-600 dark:text-emerald-300";
 
-// Dark green fill for icon tiles / avatars
 const GREEN_TILE =
   "bg-emerald-900/10 dark:bg-[#0d3b2e] border border-emerald-500/20 dark:border-emerald-400/20";
 
-// Text inputs
+// 16px text on phones stops iOS zooming in when a field is tapped
 const INPUT =
-  "w-full rounded-2xl border border-border bg-muted/30 text-foreground " +
+  "h-11 w-full rounded-xl border border-border bg-muted/30 text-foreground " +
   "dark:border-white/10 dark:bg-white/[0.03] " +
-  "text-sm outline-none transition-colors placeholder:text-muted-foreground/60 " +
+  "text-base sm:text-sm outline-none transition-colors placeholder:text-muted-foreground/60 " +
   "focus:border-emerald-400/40 focus:ring-2 focus:ring-emerald-400/10";
 
-// Primary: dark green fill, mint text, pill
-const PRIMARY_BTN =
-  "group flex w-full cursor-pointer items-center justify-center gap-2 rounded-full " +
-  "border border-emerald-400/30 bg-[#0d3b2e] text-emerald-100 font-bold text-sm " +
-  "transition-all duration-300 hover:bg-[#11503d] hover:border-emerald-400/50 " +
-  "active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed";
+// Compact variant for the payout wallet address field
+const PAYOUT_INPUT =
+  "h-11 w-full rounded-xl border border-border bg-muted/30 text-foreground " +
+  "dark:border-white/10 dark:bg-white/[0.03] " +
+  "text-[10px] font-mono outline-none transition-colors " +
+  "placeholder:text-[10px] placeholder:text-muted-foreground/60 " +
+  "focus:border-emerald-400/40 focus:ring -2 focus:ring-emerald-400/10 px-4";
 
-// Secondary: dark pill with thin border (like "Tap In" / "Vote")
+const PRIMARY_BTN =
+  "inline-flex w-full sm:w-auto cursor-pointer items-center justify-center gap-1.5 rounded-full px-5 py-2.5 " +
+  "border border-emerald-400/30 bg-[#0d3b2e] text-emerald-100 font-bold text-sm " +
+  "transition-all hover:bg-[#11503d] hover:border-emerald-400/50 active:scale-[0.97] " +
+  "disabled:opacity-50 disabled:cursor-not-allowed";
+
 const SECONDARY_BTN =
-  "flex items-center justify-center gap-2 rounded-full border border-border bg-muted/40 " +
-  "text-foreground font-semibold text-sm cursor-pointer transition-all " +
+  "inline-flex w-full sm:w-auto cursor-pointer items-center justify-center gap-1.5 rounded-full px-5 py-2.5 " +
+  "border border-border bg-muted/40 text-foreground font-semibold text-sm transition-all " +
   "dark:border-white/15 dark:bg-white/[0.04] hover:bg-muted dark:hover:bg-white/[0.08] " +
   "disabled:opacity-50 disabled:cursor-not-allowed";
 
-const LABEL = "text-xs font-semibold text-muted-foreground";
+const LABEL = "block text-xs font-semibold text-muted-foreground";
 
-const CARD_TITLE = "text-base font-bold tracking-tight flex items-center gap-2 text-foreground";
+const CARD_TITLE = "text-sm font-bold tracking-tight flex items-center gap-2 text-foreground";
 
-// Skeleton block color
 const SK = "bg-muted dark:bg-white/[0.06]";
 
 // ─── Loading Skeleton Components ───────────────────────────────────────────
-function IdentitySkeleton() {
+// One small switch for every on/off setting
+function Toggle({ label, on, onClick, disabled }: { label: string; on: boolean; onClick: () => void; disabled?: boolean }) {
   return (
-    <div className={CARD}>
-      <div className="flex items-center gap-2 mb-6">
-        <div className={`w-4 h-4 ${SK} rounded animate-pulse`} />
-        <div className={`h-4 w-20 ${SK} rounded animate-pulse`} />
-      </div>
-      <div className="flex flex-col items-center">
-        <div className="relative mb-6">
-          <div className={`w-32 h-32 rounded-full ${SK} animate-pulse`} />
-          <div className={`absolute -bottom-1 -right-1 w-10 h-10 ${SK} rounded-full animate-pulse`} />
-        </div>
-        <div className={`h-5 w-24 ${SK} rounded animate-pulse mb-2`} />
-        <div className={`h-3 w-32 ${SK} rounded animate-pulse`} />
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      aria-label={label}
+      onClick={onClick}
+      disabled={disabled}
+      className={`relative h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors ${
+        on ? "bg-emerald-600" : "bg-gray-300 dark:bg-white/15"
+      }`}
+    >
+      <span className={`absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${on ? "translate-x-5" : ""}`} />
+    </button>
+  );
+}
+
+function HeroBannerSkeleton() {
+  return (
+    <div className={PANEL}>
+      <div className={`h-32 w-full sm:h-44 lg:h-52 ${SK} animate-pulse`} />
+      <div className="flex items-end gap-3 px-4 pb-4 sm:px-5 sm:pb-5">
+        <div className={`-mt-8 h-20 w-20 rounded-full border-4 border-card dark:border-[#070908] ${SK} animate-pulse`} />
+        <div className={`mb-2 h-4 w-32 rounded ${SK} animate-pulse`} />
       </div>
     </div>
   );
@@ -181,11 +211,10 @@ const SUPPORTED_CRYPTOS = [
 
 interface PayoutAddress {
   id: string;
-  crypto: typeof SUPPORTED_CRYPTOS[0];
+  crypto: (typeof SUPPORTED_CRYPTOS)[0];
   address: string;
 }
 
-// Function to truncate wallet address
 const truncateAddress = (address: string, startChars: number = 6, endChars: number = 4) => {
   if (!address || address.length <= startChars + endChars) {
     return address;
@@ -196,7 +225,7 @@ const truncateAddress = (address: string, startChars: number = 6, endChars: numb
 export default function UserSettingsPage() {
   const router = useRouter();
 
-  const { theme, setTheme, resolvedTheme } = useTheme();
+  const { setTheme, resolvedTheme } = useTheme();
   const darkMode = resolvedTheme === "dark";
   const [mounted, setMounted] = useState(false);
 
@@ -213,6 +242,9 @@ export default function UserSettingsPage() {
     country: "",
   });
 
+  // Last values saved on the server
+  const [savedInfo, setSavedInfo] = useState(personalInfo);
+
   const [isLoading, setIsLoading] = useState(true);
   const [isUpdating, setIsUpdating] = useState(false);
   const [isUpdatingPassword, setIsUpdatingPassword] = useState(false);
@@ -226,29 +258,27 @@ export default function UserSettingsPage() {
   const [showCurrentPassword, setShowCurrentPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [passwordsMatch, setPasswordsMatch] = useState(true);
 
-  // Profile image
+  // Profile avatar & cover image states
   const [profileImage, setProfileImage] = useState<string>("");
+  const [coverImage, setCoverImage] = useState<string>("/BANNER_IMG/banner1.jfif");
+  const [pendingCoverImage, setPendingCoverImage] = useState<string>("/BANNER_IMG/banner1.jfif");
+  const [coverModalOpen, setCoverModalOpen] = useState(false);
+  const [isPublishingCover, setIsPublishingCover] = useState(false);
   const [isUploadingImage, setIsUploadingImage] = useState(false);
-
-  // Image crop modal state
-  const [showCropModal, setShowCropModal] = useState(false);
-  const [selectedImageSrc, setSelectedImageSrc] = useState<string | null>(null);
 
   // 2FA state
   const [twoFactorEnabled, setTwoFactorEnabled] = useState(false);
 
-  // Member since
+  // Member since & User role
   const [memberSince, setMemberSince] = useState("");
-  // User role
   const [userRole, setUserRole] = useState<string[]>([]);
 
   // Crypto Payout Settings
   const [payoutAddresses, setPayoutAddresses] = useState<PayoutAddress[]>([]);
   const [selectedCrypto, setSelectedCrypto] = useState(SUPPORTED_CRYPTOS[0]);
   const [walletAddress, setWalletAddress] = useState("");
-  const [showAddForm, setShowAddForm] = useState(true);
+  const [showAddForm, setShowAddForm] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
 
   // Confirmation dialog state
@@ -260,31 +290,42 @@ export default function UserSettingsPage() {
   useEffect(() => {
     const fetchUserProfile = async () => {
       try {
-        const response = await fetch('/api/user-dashboard/profile');
+        const response = await fetch("/api/user-dashboard/profile");
         const data = await response.json();
 
         if (data.success) {
           const user = data.user;
-          setPersonalInfo({
+          const info = {
             username: user.username || "",
             name: user.fullName || "",
             email: user.email || "",
             phone: user.phone || "",
             country: user.country || "",
-          });
+          };
+          setPersonalInfo(info);
+          setSavedInfo(info);
           setProfileImage(user.profileImage || "");
+          const initialCover = user.coverImage || "/BANNER_IMG/banner1.jfif";
+          setCoverImage(initialCover);
+          setPendingCoverImage(initialCover);
           setUserRole(user.role || ["user"]);
-          setMemberSince(new Date(user.createdAt).toLocaleString('en-US', {
-            month: 'short',
-            day: 'numeric',
-            year: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit'
-          }).toUpperCase());
+          if (user.createdAt) {
+            setMemberSince(
+              new Date(user.createdAt)
+                .toLocaleString("en-US", {
+                  month: "short",
+                  day: "numeric",
+                  year: "numeric",
+                  hour: "2-digit",
+                  minute: "2-digit",
+                })
+                .toUpperCase()
+            );
+          }
         }
       } catch (error) {
-        console.error('Error fetching user profile:', error);
-        toast.error('Failed to load profile data');
+        console.error("Error fetching user profile:", error);
+        toast.error("Failed to load profile data");
       } finally {
         setIsLoading(false);
       }
@@ -298,14 +339,14 @@ export default function UserSettingsPage() {
     const fetchCryptoAddresses = async () => {
       setIsLoadingCryptoAddresses(true);
       try {
-        const response = await fetch('/api/user-dashboard/crypto-addresses');
+        const response = await fetch("/api/user-dashboard/crypto-addresses");
         const data = await response.json();
 
         if (data.success) {
           setPayoutAddresses(data.cryptoAddresses);
         }
       } catch (error) {
-        console.error('Error fetching crypto addresses:', error);
+        console.error("Error fetching crypto addresses:", error);
       } finally {
         setIsLoadingCryptoAddresses(false);
       }
@@ -323,6 +364,41 @@ export default function UserSettingsPage() {
     setPersonalInfo((prev) => ({ ...prev, [name]: value }));
   };
 
+  // Publish selected cover image to user's DB
+  const handlePublishCoverImage = async () => {
+    setIsPublishingCover(true);
+    try {
+      const response = await fetch("/api/user-dashboard/profile", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          username: savedInfo.username,
+          fullName: savedInfo.name,
+          phone: savedInfo.phone,
+          country: savedInfo.country,
+          coverImage: pendingCoverImage,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        setCoverImage(pendingCoverImage);
+        setCoverModalOpen(false);
+        toast.success("Cover image published to your profile");
+      } else {
+        toast.error(data.error || "Failed to publish cover image");
+      }
+    } catch (error) {
+      console.error("Error publishing cover image:", error);
+      toast.error("Failed to publish cover image");
+    } finally {
+      setIsPublishingCover(false);
+    }
+  };
+
   // Save Payout Address (Add or Update)
   const handleSavePayoutAddress = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -334,10 +410,8 @@ export default function UserSettingsPage() {
     setIsSavingPayout(true);
 
     try {
-      const url = editingId
-        ? '/api/user-dashboard/crypto-addresses'
-        : '/api/user-dashboard/crypto-addresses';
-      const method = editingId ? 'PUT' : 'POST';
+      const url = "/api/user-dashboard/crypto-addresses";
+      const method = editingId ? "PUT" : "POST";
 
       const body = editingId
         ? { id: editingId, crypto: selectedCrypto, address: walletAddress.trim() }
@@ -346,7 +420,7 @@ export default function UserSettingsPage() {
       const response = await fetch(url, {
         method,
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(body),
       });
@@ -356,8 +430,7 @@ export default function UserSettingsPage() {
       if (data.success) {
         toast.success(editingId ? "Address updated successfully" : "New payout address added");
 
-        // Refetch addresses to get updated list
-        const fetchResponse = await fetch('/api/user-dashboard/crypto-addresses');
+        const fetchResponse = await fetch("/api/user-dashboard/crypto-addresses");
         const fetchData = await fetchResponse.json();
         if (fetchData.success) {
           setPayoutAddresses(fetchData.cryptoAddresses);
@@ -367,11 +440,11 @@ export default function UserSettingsPage() {
         setShowAddForm(false);
         setEditingId(null);
       } else {
-        toast.error(data.error || 'Failed to save address');
+        toast.error(data.error || "Failed to save address");
       }
     } catch (error) {
-      console.error('Error saving address:', error);
-      toast.error('Failed to save address');
+      console.error("Error saving address:", error);
+      toast.error("Failed to save address");
     } finally {
       setIsSavingPayout(false);
     }
@@ -395,20 +468,20 @@ export default function UserSettingsPage() {
     setIsDeleting(true);
     try {
       const response = await fetch(`/api/user-dashboard/crypto-addresses?id=${deleteTargetId}`, {
-        method: 'DELETE',
+        method: "DELETE",
       });
 
       const data = await response.json();
 
       if (data.success) {
         toast.success("Address deleted");
-        setPayoutAddresses(prev => prev.filter(item => item.id !== deleteTargetId));
+        setPayoutAddresses((prev) => prev.filter((item) => item.id !== deleteTargetId));
       } else {
-        toast.error(data.error || 'Failed to delete address');
+        toast.error(data.error || "Failed to delete address");
       }
     } catch (error) {
-      console.error('Error deleting address:', error);
-      toast.error('Failed to delete address');
+      console.error("Error deleting address:", error);
+      toast.error("Failed to delete address");
     } finally {
       setIsDeleting(false);
       setDeleteConfirmOpen(false);
@@ -428,30 +501,25 @@ export default function UserSettingsPage() {
     setShowAddForm(true);
   };
 
-  // Profile image upload - show crop modal
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  // Profile image upload - uploads directly, no cropping
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = "";
     if (!file) return;
 
-    // Read file as data URL for crop modal
-    const reader = new FileReader();
-    reader.onload = () => {
-      setSelectedImageSrc(reader.result as string);
-      setShowCropModal(true);
-    };
-    reader.readAsDataURL(file);
-  };
+    if (!file.type.startsWith("image/")) {
+      toast.error("Please select an image file");
+      return;
+    }
 
-  // Handle cropped image upload
-  const handleCroppedImageUpload = async (croppedBlob: Blob) => {
     setIsUploadingImage(true);
 
     try {
       const formData = new FormData();
-      formData.append('file', croppedBlob, 'profile-image.jpg');
+      formData.append("file", file, "profile-image.jpg");
 
-      const response = await fetch('/api/user-dashboard/profile/image', {
-        method: 'POST',
+      const response = await fetch("/api/user-dashboard/profile/image", {
+        method: "POST",
         body: formData,
       });
 
@@ -459,16 +527,15 @@ export default function UserSettingsPage() {
 
       if (data.success) {
         setProfileImage(data.imageUrl);
-        toast.success('Profile image uploaded successfully');
+        toast.success("Profile image uploaded successfully");
       } else {
-        toast.error(data.error || 'Failed to upload image');
+        toast.error(data.error || "Failed to upload image");
       }
     } catch (error) {
-      console.error('Error uploading image:', error);
-      toast.error('Failed to upload image');
+      console.error("Error uploading image:", error);
+      toast.error("Failed to upload image");
     } finally {
       setIsUploadingImage(false);
-      setSelectedImageSrc(null);
     }
   };
 
@@ -478,29 +545,31 @@ export default function UserSettingsPage() {
     setIsUpdating(true);
 
     try {
-      const response = await fetch('/api/user-dashboard/profile', {
-        method: 'PUT',
+      const response = await fetch("/api/user-dashboard/profile", {
+        method: "PUT",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
           username: personalInfo.username,
           fullName: personalInfo.name,
           phone: personalInfo.phone,
           country: personalInfo.country,
+          coverImage,
         }),
       });
 
       const data = await response.json();
 
       if (data.success) {
-        toast.success('Profile updated successfully');
+        setSavedInfo(personalInfo);
+        toast.success("Profile updated successfully");
       } else {
-        toast.error(data.error || 'Failed to update profile');
+        toast.error(data.error || "Failed to update profile");
       }
     } catch (error) {
-      console.error('Error updating profile:', error);
-      toast.error('Failed to update profile');
+      console.error("Error updating profile:", error);
+      toast.error("Failed to update profile");
     } finally {
       setIsUpdating(false);
     }
@@ -522,10 +591,10 @@ export default function UserSettingsPage() {
     setIsUpdatingPassword(true);
 
     try {
-      const response = await fetch('/api/user-dashboard/password', {
-        method: 'PUT',
+      const response = await fetch("/api/user-dashboard/password", {
+        method: "PUT",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
           currentPassword,
@@ -541,282 +610,226 @@ export default function UserSettingsPage() {
         setNewPassword("");
         setConfirmPassword("");
       } else {
-        toast.error(data.error || 'Failed to update password');
+        toast.error(data.error || "Failed to update password");
       }
     } catch (error) {
-      console.error('Error updating password:', error);
-      toast.error('Failed to update password');
+      console.error("Error updating password:", error);
+      toast.error("Failed to update password");
     } finally {
       setIsUpdatingPassword(false);
     }
   };
 
+  const openCoverPicker = () => {
+    setPendingCoverImage(coverImage || "/BANNER_IMG/banner1.jfif");
+    setCoverModalOpen(true);
+  };
+
+  const closePayoutForm = () => {
+    setEditingId(null);
+    setWalletAddress("");
+    setShowAddForm(false);
+  };
+
+  const payoutFormOpen = showAddForm || payoutAddresses.length === 0;
+
+  const statusCells = [
+    { label: "Role", value: userRole.join(", ").toUpperCase() || "USER" },
+    { label: "Verification", value: "Verified" },
+    { label: "Member Since", value: memberSince || "N/A" },
+    { label: "Payout Wallets", value: isLoadingCryptoAddresses ? "…" : String(payoutAddresses.length) },
+  ];
+
+  const fields = [
+    { name: "username", label: "Username", type: "text", icon: User, span: "" },
+    { name: "name", label: "Full Name", type: "text", icon: User, span: "" },
+    { name: "email", label: "Email Address", type: "email", icon: Mail, span: "sm:col-span-2" },
+    { name: "country", label: "Country", type: "text", icon: Globe, span: "" },
+    { name: "phone", label: "Phone Number", type: "tel", icon: Phone, span: "" },
+  ] as const;
+
+  const passwordFields = [
+    { label: "Current Password", value: currentPassword, set: setCurrentPassword, show: showCurrentPassword, toggle: setShowCurrentPassword, hint: "Enter current password" },
+    { label: "New Password", value: newPassword, set: setNewPassword, show: showNewPassword, toggle: setShowNewPassword, hint: "At least 8 characters" },
+    { label: "Confirm New Password", value: confirmPassword, set: setConfirmPassword, show: showConfirmPassword, toggle: setShowConfirmPassword, hint: "Repeat new password" },
+  ];
+
   return (
-    <div className="w-full pt-4 mb-5 lg:mb-0 md:pt-10">
-      <div className="max-w-5xl mx-auto">
-        <div className="mb-5">
-          <h1 className="text-2xl font-extrabold tracking-tight text-foreground">
+    <div className="w-full pt-3 mb-8 lg:mb-4 md:pt-8">
+      <div className="max-w-5xl mx-auto space-y-3 sm:space-y-4">
+        {/* Page title */}
+        {/* <div>
+          <h1 className="text-lg sm:text-xl font-extrabold tracking-tight text-foreground">
             Profile &amp; Settings
           </h1>
-          <div className="flex items-center gap-4 mt-1">
-            <p className="text-muted-foreground text-sm">
-              Manage your identity and preferences
-            </p>
-            <div className="h-[1px] flex-1 bg-border dark:bg-white/[0.07]" />
-          </div>
-        </div>
+          <p className="text-muted-foreground text-xs mt-0.5">
+            Manage your identity, cover banner, and preferences
+          </p>
+        </div> */}
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Left Column */}
-          <div className="space-y-6 lg:sticky lg:top-4 lg:self-start">
-            {/* Identity */}
-            {isLoading ? (
-              <IdentitySkeleton />
-            ) : (
-              <div className={CARD}>
-                <h3 className={`${CARD_TITLE} mb-6`}>
-                  <User className={`w-4 h-4 ${ACCENT}`} /> Identity
-                </h3>
-                <div className="flex flex-col items-center">
-                  <div className="relative mb-6">
-                    <div className="w-35 h-35 rounded-full overflow-hidden border-2 border-emerald-500/40 bg-[#0d3b2e]">
-                      <img
-                        src={profileImage || "https://github.com/shadcn.png"}
-                        alt="Profile"
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <label className="absolute bottom-1 -right-1 cursor-pointer rounded-full border border-emerald-400/30 bg-[#0d3b2e] p-2 text-emerald-100 transition-colors hover:bg-[#11503d]">
-                      {isUploadingImage ? (
-                        <Loader2 className="w-5 h-5 animate-spin" />
-                      ) : (
-                        <Camera className="w-4 h-4" />
-                      )}
-                      <input
-                        type="file"
-                        accept="image/*"
-                        className="hidden"
-                        disabled={isUploadingImage}
-                        onChange={handleImageUpload}
-                      />
-                    </label>
-                  </div>
-                  <p className="text-base font-bold text-foreground">{personalInfo.username}</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">This is an Investor Account</p>
+        {/* ─── Identity: cover + avatar ─── */}
+        {isLoading ? (
+          <HeroBannerSkeleton />
+        ) : (
+          <section aria-label="Identity" className={PANEL}>
+            <div className="relative h-32 w-full sm:h-44 lg:h-52 bg-[#06120c]">
+              <img
+                src={coverImage || "/BANNER_IMG/banner1.jfif"}
+                alt="Profile Cover"
+                className="absolute inset-0 h-full w-full object-cover object-center"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+              <button
+                type="button"
+                onClick={openCoverPicker}
+                className="absolute right-3 top-3 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-black/65 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-md transition hover:border-emerald-400/50 hover:bg-black/80"
+              >
+                {/* <ImageIcon className="h-3.5 w-3.5 text-emerald-300" /> */}
+                Change cover
+              </button>
+            </div>
+
+            <div className="flex items-end gap-3 px-4 pb-4 sm:gap-4 sm:px-5 sm:pb-5">
+              <div className="relative -mt-8 shrink-0 sm:-mt-10">
+                <div className="h-25 w-25 overflow-hidden rounded-full border-4 border-card bg-[#0d3b2e] shadow-lg dark:border-[#070908] sm:h-24 sm:w-24">
+                  <img
+                    src={profileImage || "https://github.com/shadcn.png"}
+                    alt="Avatar"
+                    className="h-full w-full object-cover"
+                  />
                 </div>
+                <label
+                  title="Update avatar"
+                  className="absolute bottom-1 right-0 cursor-pointer rounded-full border border-emerald-400/40 bg-[#0d3b2e] p-1.5 text-emerald-100 shadow transition-colors hover:bg-[#11503d]"
+                >
+                  {isUploadingImage ? (
+                    <Loader2 className="h-3 w-3 animate-spin" />
+                  ) : (
+                    <Camera className="h-3 w-3" />
+                  )}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    aria-label="Update avatar"
+                    disabled={isUploadingImage}
+                    onChange={handleImageUpload}
+                  />
+                </label>
               </div>
-            )}
-
-            {/* Account Status */}
-            {isLoading ? (
-              <AccountStatusSkeleton />
-            ) : (
-              <div className={CARD}>
-                <div className="absolute -right-4 -top-4 opacity-[0.06]">
-                  <Shield className="w-24 h-24 text-emerald-400" />
-                </div>
-                <h3 className={`${CARD_TITLE} mb-4`}>Account Status</h3>
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center">
-                    <span className="text-xs font-medium text-muted-foreground">Role</span>
-                    <span className={`text-[10px] bg-emerald-500/10 ${ACCENT} px-2.5 py-1 rounded-full font-bold uppercase border border-emerald-500/20`}>
-                      {userRole.join(", ").toUpperCase() || "USER"}
-                    </span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-xs font-medium text-muted-foreground">Verification</span>
-                    <span className={`text-[10px] bg-emerald-500/10 ${ACCENT} px-2.5 py-1 rounded-full font-bold uppercase border border-emerald-500/20`}>Verified</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-xs font-medium text-muted-foreground">Member Since</span>
-                    <span className="text-xs font-semibold text-foreground">{memberSince || "N/A"}</span>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Appearance */}
-            <div className={CARD}>
-              <h3 className={`${CARD_TITLE} mb-6`}>
-                <Palette className={`w-4 h-4 ${ACCENT}`} /> Appearance
-              </h3>
-              <div className="flex items-center justify-between">
-                <p className="text-sm font-semibold text-foreground">Dark Mode</p>
-                {mounted ? (
-                  <button
-                    onClick={toggleTheme}
-                    className={`relative w-14 h-8 rounded-full cursor-pointer border transition-colors ${
-                      darkMode
-                        ? "bg-[#0d3b2e] border-emerald-400/40"
-                        : "bg-muted border-border"
-                    }`}
-                  >
-                    <div className={`absolute top-1 w-6 h-6 rounded-full bg-white transition-transform flex items-center justify-center ${darkMode ? "translate-x-6" : "translate-x-1"}`}>
-                      {darkMode ? <Moon className="w-3.5 h-3.5 text-black" /> : <Sun className="w-3.5 h-3.5 text-yellow-500" />}
-                    </div>
-                  </button>
-                ) : (
-                  <div className="relative w-14 h-8 rounded-full border border-border bg-muted">
-                    <div className="absolute top-1 w-6 h-6 rounded-full bg-white transition-transform flex items-center justify-center translate-x-1">
-                      <Sun className="w-3.5 h-3.5 text-yellow-500" />
-                    </div>
-                  </div>
-                )}
+              <div className="min-w-0 pt-3">
+                <h2 className="truncate text-base font-extrabold tracking-tight text-foreground sm:text-lg">
+                  {personalInfo.username || "Investor"}
+                </h2>
+                <p className="truncate text-[11px] text-muted-foreground">
+                  {personalInfo.email || "Investor Account"}
+                </p>
               </div>
             </div>
-          </div>
+          </section>
+        )}
 
-          {/* Right Column */}
-          <div className="lg:col-span-2 space-y-6">
-            {/* Personal Information */}
+        {/* ─── Account Status ─── */}
+        {isLoading ? (
+          <AccountStatusSkeleton />
+        ) : (
+          <section className={CARD}>
+            <h3 className={`${CARD_TITLE} mb-3`}>
+              <Shield className={`h-3.5 w-3.5 ${ACCENT}`} /> Account Status
+            </h3>
+            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border dark:border-white/[0.08] dark:bg-white/[0.08] md:grid-cols-4">
+              {statusCells.map((cell) => (
+                <div key={cell.label} className="min-w-0 bg-card px-3 py-2.5 dark:bg-[#0b0d0c]">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{cell.label}</p>
+                  <p className="mt-1 text-xs font-bold text-foreground">{cell.value}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <div className="grid grid-cols-1 items-start gap-3 sm:gap-4 lg:grid-cols-5">
+          {/* Left: details and money */}
+          <div className="min-w-0 space-y-3 sm:space-y-4 lg:col-span-3">
             {isLoading ? (
               <PersonalInfoSkeleton />
             ) : (
               <form onSubmit={handleProfileUpdate} className={CARD}>
-                <h3 className={`${CARD_TITLE} mb-6`}>
-                  <User className={`w-4 h-4 ${ACCENT}`} /> Personal Information
+                <h3 className={`${CARD_TITLE} mb-4`}>
+                  <User className={`h-3.5 w-3.5 ${ACCENT}`} /> Personal Information
                 </h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-1.5">
-                    <label className={LABEL}>Username</label>
-                    <div className="relative">
-                      <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                      <input
-                        name="username"
-                        type="text"
-                        value={personalInfo.username}
-                        onChange={handleInputChange}
-                        className={`${INPUT} pl-10 pr-4 py-3`}
-                      />
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {fields.map((field) => (
+                    <div key={field.name} className={`space-y-1 ${field.span}`}>
+                      <label htmlFor={field.name} className={LABEL}>{field.label}</label>
+                      <div className="relative">
+                        <field.icon className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+                        <input
+                          id={field.name}
+                          name={field.name}
+                          type={field.type}
+                          value={personalInfo[field.name]}
+                          onChange={handleInputChange}
+                          readOnly={field.name === "email"}
+                          className={`${INPUT} pl-9 pr-3 ${field.name === "email" ? "cursor-not-allowed opacity-70" : ""}`}
+                        />
+                      </div>
                     </div>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className={LABEL}>Full Name</label>
-                    <div className="relative">
-                      <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                      <input
-                        name="name"
-                        type="text"
-                        value={personalInfo.name}
-                        onChange={handleInputChange}
-                        className={`${INPUT} pl-10 pr-4 py-3`}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className={LABEL}>Email Address</label>
-                    <div className="relative">
-                      <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                      <input
-                        name="email"
-                        type="email"
-                        value={personalInfo.email}
-                        readOnly
-                        className={`${INPUT} pl-10 pr-4 py-3 cursor-not-allowed opacity-70`}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className={LABEL}>Country</label>
-                    <div className="relative">
-                      <Globe className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                      <input
-                        name="country"
-                        type="text"
-                        value={personalInfo.country}
-                        onChange={handleInputChange}
-                        className={`${INPUT} pl-10 pr-4 py-3`}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-1.5 md:col-span-2">
-                    <label className={LABEL}>Phone Number</label>
-                    <div className="relative">
-                      <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                      <input
-                        name="phone"
-                        type="tel"
-                        value={personalInfo.phone}
-                        onChange={handleInputChange}
-                        className={`${INPUT} pl-10 pr-4 py-3`}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="md:col-span-2 pt-2">
-                    <button
-                      type="submit"
-                      disabled={isUpdating}
-                      className={`${PRIMARY_BTN} px-8 py-3`}
-                    >
-                      {isUpdating ? (
-                        <>
-                          <Loader2 className="w-4 h-4 animate-spin" /> Updating...
-                        </>
-                      ) : (
-                        "Update Profile"
-                      )}
-                    </button>
-                  </div>
+                  ))}
+                </div>
+                <div className="mt-4 flex justify-end">
+                  <button type="submit" disabled={isUpdating} className={PRIMARY_BTN}>
+                    {isUpdating ? (
+                      <>
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" /> Updating...
+                      </>
+                    ) : (
+                      "Update Profile"
+                    )}
+                  </button>
                 </div>
               </form>
             )}
 
-            {/* Crypto Payout Settings */}
             {isLoadingCryptoAddresses ? (
               <CryptoPayoutSkeleton />
             ) : (
-              <div className={CARD}>
-                <div className="flex items-center justify-between mb-6">
+              <section className={CARD}>
+                <div className="mb-3 flex items-center justify-between gap-3">
                   <h3 className={CARD_TITLE}>
-                    <Wallet className={`w-4 h-4 ${ACCENT}`} />Payout Settings
+                    <Wallet className={`h-3.5 w-3.5 ${ACCENT}`} /> Payout Settings
                   </h3>
-                  {payoutAddresses.length > 0 && (
-                    <button
-                      onClick={handleAddNew}
-                      className={`flex items-center cursor-pointer gap-1.5 text-sm font-semibold ${ACCENT} hover:underline transition-colors`}
-                    >
-                      <Plus className="w-4 h-4" /> Add New
+                  {!payoutFormOpen && (
+                    <button type="button" onClick={handleAddNew} className={`flex cursor-pointer items-center gap-1 text-xs font-semibold ${ACCENT} hover:underline`}>
+                      <Plus className="h-3.5 w-3.5" /> Add New
                     </button>
                   )}
                 </div>
 
-                {/* Saved Addresses - Always Visible Icons */}
                 {payoutAddresses.length > 0 && (
-                  <div className="space-y-3 mb-8">
+                  <div className="space-y-2">
                     {payoutAddresses.map((item) => (
-                      <div key={item.id} className={`flex items-center justify-between p-4 ${TILE}`}>
-                        <div className="flex items-center gap-4">
-                          <div className={`w-10 h-10 rounded-full flex items-center justify-center ${GREEN_TILE}`}>
-                            <img src={item.crypto.icon} alt={item.crypto.name} className="w-6 h-6" />
+                      <div key={item.id} className={`flex items-center justify-between gap-2 px-3 py-2 ${TILE}`}>
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <div className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${GREEN_TILE}`}>
+                            <img src={item.crypto.icon} alt={item.crypto.name} className="h-4 w-4" />
                           </div>
-                          <div>
-                            <div className="font-semibold text-sm flex items-center gap-2 text-foreground">
-                              {item.crypto.name}
-                              <span className="text-xs text-muted-foreground font-mono">({item.crypto.symbol})</span>
-                            </div>
-                            <div className="font-mono text-xs text-muted-foreground">
+                          <div className="min-w-0">
+                            <p className="truncate text-[11px] font-semibold text-foreground">
+                              {item.crypto.name}{" "}
+                              <span className="font-mono text-[9px] text-muted-foreground">({item.crypto.symbol})</span>
+                            </p>
+                            <p className="truncate font-mono text-[10px] text-muted-foreground">
                               {truncateAddress(item.address)}
-                            </div>
+                            </p>
                           </div>
                         </div>
-
-                        <div className="flex items-center gap-1">
-                          <button
-                            onClick={() => handleEdit(item)}
-                            className="p-2 text-muted-foreground cursor-pointer hover:text-emerald-500 dark:hover:text-emerald-300 transition-colors"
-                          >
-                            <Edit2 className="w-4 h-4" />
+                        <div className="flex shrink-0 items-center">
+                          <button type="button" onClick={() => handleEdit(item)} aria-label={`Edit ${item.crypto.name} address`} className="cursor-pointer p-1.5 text-muted-foreground transition-colors hover:text-emerald-500">
+                            <Edit2 className="h-3 w-3" />
                           </button>
-                          <button
-                            onClick={() => handleDelete(item.id)}
-                            className="p-2 text-muted-foreground cursor-pointer hover:text-destructive transition-colors"
-                          >
-                            <Trash2 className="w-4 h-4" />
+                          <button type="button" onClick={() => handleDelete(item.id)} aria-label={`Delete ${item.crypto.name} address`} className="cursor-pointer p-1.5 text-muted-foreground transition-colors hover:text-destructive">
+                            <Trash2 className="h-3 w-3" />
                           </button>
                         </div>
                       </div>
@@ -824,296 +837,282 @@ export default function UserSettingsPage() {
                   </div>
                 )}
 
-                {/* Add / Edit Form */}
-                {showAddForm && (
-                  <form onSubmit={handleSavePayoutAddress} className="space-y-5 border-t border-border dark:border-white/[0.07] pt-6">
-                    <div className="space-y-1.5">
+                {payoutFormOpen && (
+                  <form onSubmit={handleSavePayoutAddress} className={`space-y-3 ${payoutAddresses.length ? "mt-4 border-t border-border pt-4 dark:border-white/[0.07]" : ""}`}>
+                    <div className="space-y-1">
                       <label className={LABEL}>Payout Currency</label>
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <button
                             type="button"
-                            className={`w-full flex cursor-pointer items-center justify-between gap-3 px-4 py-3 text-sm transition-colors hover:bg-emerald-500/10 ${TILE}`}
+                            className={`w-full flex cursor-pointer items-center justify-between h-11 gap-3 px-4 text-sm transition-colors hover:bg-emerald-500/10 ${TILE}`}
                           >
                             <div className="flex items-center gap-3">
-                              <div className={`w-8 h-8 rounded-full flex items-center justify-center ${GREEN_TILE}`}>
-                                <img src={selectedCrypto.icon} alt={selectedCrypto.name} className="w-5 h-5" />
-                              </div>
-                              <span className="font-semibold text-foreground">{selectedCrypto.name}</span>
-                              <span className="text-xs text-muted-foreground font-semibold uppercase tracking-wide">{selectedCrypto.symbol}</span>
+                              <img
+                                src={selectedCrypto.icon}
+                                alt={selectedCrypto.name}
+                                className="w-5 h-5"
+                              />
+                              <span className="font-semibold text-foreground">
+                                {selectedCrypto.name}
+                              </span>
+                              <span className="text-[10px] text-muted-foreground font-mono">
+                                ({selectedCrypto.symbol})
+                              </span>
                             </div>
                             <ChevronDown className="w-4 h-4 text-muted-foreground" />
                           </button>
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent className="w-full min-w-[240px]">
-                          {SUPPORTED_CRYPTOS.map((coin) => (
-                            <DropdownMenuItem key={coin.symbol} onClick={() => setSelectedCrypto(coin)} className="flex items-center gap-3 cursor-pointer">
-                              <img src={coin.icon} alt={coin.name} className="w-6 h-6" />
-                              <span className="font-semibold">{coin.name}</span>
-                              <span className="ml-auto text-xs text-muted-foreground">({coin.symbol})</span>
+                        <DropdownMenuContent align="start" className="w-64">
+                          {SUPPORTED_CRYPTOS.map((crypto) => (
+                            <DropdownMenuItem
+                              key={crypto.symbol}
+                              onClick={() => setSelectedCrypto(crypto)}
+                              className="flex items-center gap-2 cursor-pointer text-xs"
+                            >
+                              <img src={crypto.icon} alt={crypto.name} className="w-4 h-4" />
+                              <span className="font-medium">{crypto.name}</span>
+                              <span className="text-[10px] text-muted-foreground font-mono ml-auto">
+                                {crypto.symbol}
+                              </span>
                             </DropdownMenuItem>
                           ))}
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </div>
 
-                    <div className="space-y-1.5">
-                      <label className={LABEL}>
-                        {selectedCrypto.symbol} Wallet Address
-                      </label>
-                      <div className="relative">
-                        <Wallet className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                        <input
-                          type="text"
-                          value={walletAddress}
-                          onChange={(e) => setWalletAddress(e.target.value)}
-                          placeholder={`Enter ${selectedCrypto.symbol} wallet address`}
-                          className={`${INPUT} pl-10 pr-4 py-3 font-mono`}
-                        />
-                      </div>
-                      <p className="text-[11px] text-muted-foreground mt-1">
-                        Make sure to double-check your address. Payouts sent to wrong addresses cannot be recovered.
-                      </p>
+                    <div className="space-y-1">
+                      <label className={LABEL}>Wallet Address</label>
+                      <input
+                        type="text"
+                        value={walletAddress}
+                        onChange={(e) => setWalletAddress(e.target.value)}
+                        placeholder={`Enter ${selectedCrypto.symbol} wallet address`}
+                        className={PAYOUT_INPUT}
+                      />
                     </div>
-
-                    <div className="flex gap-3 pt-2">
-                      <button
-                        type="submit"
-                        disabled={isSavingPayout}
-                        className={`${PRIMARY_BTN} flex-1 py-3`}
-                      >
+                    <div className="flex justify-end gap-2">
+                      {payoutAddresses.length > 0 && (
+                        <button type="button" onClick={closePayoutForm} className={SECONDARY_BTN}>
+                          Cancel
+                        </button>
+                      )}
+                      <button type="submit" disabled={isSavingPayout} className={PRIMARY_BTN}>
                         {isSavingPayout ? (
                           <>
-                            <Loader2 className="w-4 h-4 cursor-pointer animate-spin" /> Saving...
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" /> Saving...
                           </>
                         ) : editingId ? (
                           "Update Address"
                         ) : (
-                          "Add Wallet Address"
+                          "Save Address"
                         )}
                       </button>
-
-                      {editingId && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setShowAddForm(false);
-                            setEditingId(null);
-                            setWalletAddress("");
-                          }}
-                          className={`${SECONDARY_BTN} flex-1 py-3`}
-                        >
-                          Cancel
-                        </button>
-                      )}
                     </div>
                   </form>
                 )}
-
-                {!showAddForm && payoutAddresses.length === 0 && (
-                  <button
-                    onClick={handleAddNew}
-                    className="w-full py-6 border border-dashed border-border dark:border-white/15 rounded-3xl text-muted-foreground hover:text-foreground hover:border-emerald-400/40 transition-colors flex flex-col items-center gap-2"
-                  >
-                    <Plus className="w-8 h-8" />
-                    <span className="font-semibold">Add your first payout address</span>
-                  </button>
-                )}
-              </div>
+              </section>
             )}
+          </div>
 
-            {/* Security */}
-            <div className={CARD}>
-              <h3 className={`${CARD_TITLE} mb-6`}>
-                <Lock className={`w-4 h-4 ${ACCENT}`} /> Security
+          {/* Right: security and preferences */}
+          <div className="min-w-0 space-y-3 sm:space-y-4 lg:col-span-2">
+            <section className={CARD}>
+              <h3 className={`${CARD_TITLE} mb-4`}>
+                <Lock className={`h-3.5 w-3.5 ${ACCENT}`} /> Security
               </h3>
-
-              {/* Two-Factor Authentication */}
-              <div className="flex items-center justify-between mb-6 pb-6 border-b border-border dark:border-white/[0.07]">
-                <div className="flex-1">
-                  <p className="text-sm font-semibold text-foreground">Two-Factor Authentication</p>
-                  <p className="text-xs text-muted-foreground mt-1">Add an extra layer of security</p>
-                </div>
-                <button
-                  onClick={() => setTwoFactorEnabled(!twoFactorEnabled)}
-                  className={`relative w-14 h-8 rounded-full cursor-pointer border transition-colors ${
-                    twoFactorEnabled
-                      ? "bg-[#0d3b2e] border-emerald-400/40"
-                      : "bg-muted border-border"
-                  }`}
-                >
-                  <div className={`absolute top-1 w-6 h-6 rounded-full bg-white transition-transform flex items-center justify-center ${twoFactorEnabled ? "translate-x-6" : "translate-x-1"}`}>
-                    {twoFactorEnabled ? <Shield className="w-3.5 h-3.5 text-black" /> : <ShieldOff className="w-3.5 h-3.5 text-muted-foreground" />}
-                  </div>
-                </button>
-              </div>
-
-              <form onSubmit={handlePasswordUpdate} className="space-y-4">
-                <div className="space-y-1.5">
-                  <label className={LABEL}>Current Password</label>
-                  <div className="relative">
-                    <input
-                      type={showCurrentPassword ? "text" : "password"}
-                      value={currentPassword}
-                      onChange={(e) => setCurrentPassword(e.target.value)}
-                      className={`${INPUT} px-4 py-3`}
-                      placeholder="Enter current password"
-                      required
-                    />
-                    <button type="button" onClick={() => setShowCurrentPassword(!showCurrentPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
-                      {showCurrentPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                    </button>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <label className={LABEL}>New Password</label>
+              <form onSubmit={handlePasswordUpdate} className="space-y-3">
+                {passwordFields.map((field) => (
+                  <div key={field.label} className="space-y-1">
+                    <label className={LABEL}>{field.label}</label>
                     <div className="relative">
                       <input
-                        type={showNewPassword ? "text" : "password"}
-                        value={newPassword}
-                        onChange={(e) => {
-                          setNewPassword(e.target.value);
-                          setPasswordsMatch(e.target.value === confirmPassword);
-                        }}
-                        className={`${INPUT} px-4 py-3`}
-                        placeholder="Enter new password"
-                        required
-                        minLength={8}
+                        type={field.show ? "text" : "password"}
+                        value={field.value}
+                        onChange={(e) => field.set(e.target.value)}
+                        placeholder={field.hint}
+                        aria-label={field.label}
+                        className={`${INPUT} pl-3 pr-9`}
                       />
-                      <button type="button" onClick={() => setShowNewPassword(!showNewPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
-                        {showNewPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      <button type="button" onClick={() => field.toggle(!field.show)} aria-label={`Show ${field.label}`} className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-muted-foreground hover:text-foreground">
+                        {field.show ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                       </button>
                     </div>
-                    <p className="text-[11px] text-muted-foreground mt-1">Min 8 chars with uppercase, lowercase, and number</p>
                   </div>
-
-                  <div className="space-y-1.5">
-                    <label className={LABEL}>Confirm New</label>
-                    <div className="relative">
-                      <input
-                        type={showConfirmPassword ? "text" : "password"}
-                        value={confirmPassword}
-                        onChange={(e) => {
-                          setConfirmPassword(e.target.value);
-                          setPasswordsMatch(newPassword === e.target.value);
-                        }}
-                        className={`${INPUT} px-4 py-3 ${confirmPassword && !passwordsMatch ? "!border-destructive" : ""}`}
-                        placeholder="Confirm new password"
-                        required
-                      />
-                      <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
-                        {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                      </button>
-                    </div>
-                    {confirmPassword && !passwordsMatch && (
-                      <p className="text-[11px] font-semibold text-destructive flex items-center gap-1 mt-1">
-                        <AlertCircle className="w-3 h-3" /> Passwords don&apos;t match
-                      </p>
+                ))}
+                <div className="flex justify-end pt-1">
+                  <button type="submit" disabled={isUpdatingPassword} className={PRIMARY_BTN}>
+                    {isUpdatingPassword ? (
+                      <>
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" /> Updating...
+                      </>
+                    ) : (
+                      "Update Password"
                     )}
-                  </div>
+                  </button>
                 </div>
-
-                <button
-                  type="submit"
-                  disabled={isUpdatingPassword || !currentPassword || !newPassword || !confirmPassword || !passwordsMatch}
-                  className={`${PRIMARY_BTN} px-6 py-3.5`}
-                >
-                  {isUpdatingPassword ? (
-                    <>
-                      <svg className="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                      </svg>
-                      Updating...
-                    </>
-                  ) : (
-                    "Update Security"
-                  )}
-                </button>
               </form>
-            </div>
 
-            {/* Danger Zone */}
-            <div className="relative overflow-hidden rounded-3xl border border-destructive/25 bg-card p-6 dark:bg-[#070908] dark:bg-[linear-gradient(180deg,rgba(239,68,68,0.07)_0%,rgba(0,0,0,0)_55%)]">
-              <h3 className={`${CARD_TITLE} mb-6 text-destructive`}>
-                <Shield className="w-4 h-4" /> Danger Zone
-              </h3>
-              <div className="flex flex-col sm:flex-row gap-3">
-                <button
+              <div className="mt-4 flex items-center justify-between gap-3 border-t border-border pt-4 dark:border-white/[0.07]">
+                <div>
+                  <p className="text-xs font-semibold text-foreground">Two-Factor Authentication</p>
+                  <p className="mt-0.5 text-[11px] text-muted-foreground">Extra check for sign-ins and withdrawals</p>
+                </div>
+                <Toggle
+                  label="Two-Factor Authentication"
+                  on={twoFactorEnabled}
                   onClick={() => {
-                    toast.success("Logged out successfully");
-                    router.push("/auth-page/login");
+                    const next = !twoFactorEnabled;
+                    setTwoFactorEnabled(next);
+                    toast.info(next ? "2FA preference enabled" : "2FA preference disabled");
                   }}
-                  className="flex-1 text-sm font-bold py-3 px-4 rounded-full border border-destructive text-destructive hover:bg-destructive hover:text-white transition-all cursor-pointer"
-                >
-                  Log out everywhere
-                </button>
-                <button className="flex-1 text-sm font-bold py-3 px-4 rounded-full bg-destructive text-white hover:opacity-90 transition-all cursor-pointer">
-                  Delete Account
-                </button>
+                />
               </div>
-            </div>
+            </section>
+
+            <section className={CARD}>
+              <h3 className={`${CARD_TITLE} mb-3`}>
+                <Palette className={`h-3.5 w-3.5 ${ACCENT}`} /> Appearance
+              </h3>
+              <div className="flex items-center justify-between gap-3">
+                <p className="flex items-center gap-2 text-xs font-semibold text-foreground">
+                  {mounted && darkMode ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5 text-yellow-500" />}
+                  Dark Mode
+                </p>
+                <Toggle label="Dark Mode" on={mounted && darkMode} onClick={toggleTheme} disabled={!mounted} />
+              </div>
+            </section>
+
+            <section className={`${CARD} !border-rose-500/25`}>
+              <h3 className="mb-2 flex items-center gap-2 text-sm font-bold text-rose-500">
+                <AlertCircle className="h-3.5 w-3.5" /> Danger Zone
+              </h3>
+              <p className="text-[11px] text-muted-foreground">
+                Contact support or review account closure terms before proceeding.
+              </p>
+              <button
+                type="button"
+                onClick={() => toast.info("Please contact support to request account closure.")}
+                className="mt-3 w-full cursor-pointer rounded-full border border-rose-500/35 bg-rose-500/10 px-4 py-2 text-xs font-bold text-rose-500 transition-colors hover:bg-rose-500/20 sm:w-auto"
+              >
+                Request Closure
+              </button>
+            </section>
           </div>
         </div>
       </div>
 
-      {/* Image Crop Modal */}
-      <ImageCropModal
-        isOpen={showCropModal}
-        onClose={() => {
-          setShowCropModal(false);
-          setSelectedImageSrc(null);
-        }}
-        imageSrc={selectedImageSrc}
-        onCropComplete={handleCroppedImageUpload}
-      />
+      {/* ─── Cover picker: bottom sheet on phones ─── */}
+      {coverModalOpen && (
+        <div
+          className="fixed inset-0 z-[110] flex items-end justify-center bg-black/75 backdrop-blur-sm sm:items-center sm:px-4"
+          onClick={() => !isPublishingCover && setCoverModalOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Choose cover image"
+            className="flex max-h-[85dvh] w-full max-w-2xl flex-col rounded-t-3xl border border-border bg-card dark:border-white/[0.1] dark:bg-[#070908] sm:rounded-3xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-border px-4 py-3 dark:border-white/[0.07]">
+              <h3 className="text-sm font-bold text-foreground">Choose cover image</h3>
+              <button type="button" aria-label="Close" onClick={() => !isPublishingCover && setCoverModalOpen(false)} className="cursor-pointer rounded-full p-1.5 text-muted-foreground hover:bg-muted/50 hover:text-foreground">
+                <X className="h-4 w-4" />
+              </button>
+            </div>
 
-      {/* Custom Confirmation Dialog */}
-      {deleteConfirmOpen && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className={`${CARD} max-w-md w-full`}>
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-full bg-destructive/10 border border-destructive/20 flex items-center justify-center">
-                <Trash2 className="w-6 h-6 text-destructive" />
+            <div className="min-h-0 overflow-y-auto p-4">
+              <div className="relative mb-3 h-28 w-full overflow-hidden rounded-xl bg-[#06120c] sm:h-40">
+                <img src={pendingCoverImage} alt="Selected cover preview" className="absolute inset-0 h-full w-full object-cover" />
               </div>
-              <div>
-                <h3 className="text-lg font-bold tracking-tight text-foreground">Delete Payout Address</h3>
-                <p className="text-sm text-muted-foreground">This action cannot be undone</p>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {COVER_BANNERS.map((banner) => {
+                  const isSelected = pendingCoverImage === banner.src;
+                  return (
+                    <button
+                      key={banner.id}
+                      type="button"
+                      onClick={() => setPendingCoverImage(banner.src)}
+                      aria-pressed={isSelected}
+                      className={`relative aspect-[16/9] cursor-pointer overflow-hidden rounded-lg border transition-all ${
+                        isSelected
+                          ? "border-emerald-400 ring-2 ring-emerald-400/40"
+                          : "border-border hover:border-emerald-400/40 dark:border-white/10"
+                      }`}
+                    >
+                      <img src={banner.src} alt={banner.label} className="absolute inset-0 h-full w-full object-cover" />
+                      {isSelected && (
+                        <span className="absolute right-1.5 top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-400 text-black">
+                          <Check className="h-2.5 w-2.5" strokeWidth={3} />
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            <p className="text-sm text-muted-foreground mb-6">
-              Are you sure you want to delete this payout address? Any future payouts to this address will fail.
-            </p>
-
-            <div className="flex gap-3">
-              <button
-                onClick={cancelDelete}
-                disabled={isDeleting}
-                className={`${SECONDARY_BTN} flex-1 py-3`}
-              >
+            <div className="flex justify-end gap-2 border-t border-border px-4 py-3 dark:border-white/[0.07]">
+              <button type="button" disabled={isPublishingCover} onClick={() => setCoverModalOpen(false)} className={SECONDARY_BTN}>
                 Cancel
               </button>
-              <button
-                onClick={confirmDelete}
-                disabled={isDeleting}
-                className="flex-1 bg-destructive cursor-pointer text-white py-3 rounded-full font-bold text-sm hover:bg-destructive/90 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
-              >
-                {isDeleting ? (
+              <button type="button" disabled={isPublishingCover} onClick={handlePublishCoverImage} className={PRIMARY_BTN}>
+                {isPublishingCover ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    Deleting...
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" /> Publishing...
                   </>
                 ) : (
-                  "Delete Address"
+                  "Publish"
                 )}
               </button>
             </div>
           </div>
         </div>
       )}
+
+      {/* ─── Delete Payout Address Confirmation Modal ─── */}
+      {deleteConfirmOpen && (
+        <div
+          className="fixed inset-0 z-[110] flex items-center justify-center bg-black/75 px-4 backdrop-blur-sm"
+          onClick={() => !isDeleting && cancelDelete()}
+        >
+          <div
+            className={`${CARD} w-full max-w-sm p-6`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 className="text-base font-bold text-foreground">Delete Payout Address</h3>
+            <p className="text-xs text-muted-foreground mt-1.5">
+              Are you sure you want to remove this saved payout wallet address?
+            </p>
+            <div className="mt-5 flex gap-3">
+              <button
+                type="button"
+                disabled={isDeleting}
+                onClick={cancelDelete}
+                className={`${SECONDARY_BTN} flex-1 text-xs`}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={isDeleting}
+                onClick={confirmDelete}
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-full border border-rose-500/40 bg-rose-500/15 text-xs font-bold text-rose-500 hover:bg-rose-500/25 transition-colors cursor-pointer disabled:opacity-50"
+              >
+                {isDeleting ? (
+                  <>
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" /> Deleting...
+                  </>
+                ) : (
+                  "Delete"
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }

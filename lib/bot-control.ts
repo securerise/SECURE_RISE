@@ -33,6 +33,22 @@ export async function transitionBot(
     return { ok: false, status: 403, error: 'Demo bot is not activated for this account' };
   }
 
+  // An active auto bot session owns this account mode — manual start is
+  // blocked until the session ends or auto bot is disabled.
+  if (transition === 'start') {
+    const autoCfg = await db.collection('auto_bot_configs').findOne({ userId });
+    const autoState = autoCfg?.state as { activeSession?: string | null; accountMode?: string | null } | undefined;
+    if (autoState?.activeSession && (autoState.accountMode ?? 'live') === accountMode) {
+      return {
+        ok: false,
+        status: 409,
+        error:
+          'An auto bot session is currently running on this account. ' +
+          'Disable the session in Auto Bot settings (or wait for it to finish) before starting manually.',
+      };
+    }
+  }
+
   const rule = TRANSITIONS[transition];
   const now = new Date();
   const setFields: Record<string, unknown> = {

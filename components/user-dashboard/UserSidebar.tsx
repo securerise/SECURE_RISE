@@ -37,6 +37,7 @@ import {
   PartyPopper,
   Image as ImageIcon,
   X,
+  Zap,
 } from "lucide-react";
 
 // ─── DESIGN TOKENS (near-black + dark-green glow from the top edge) ──────────
@@ -185,6 +186,7 @@ export default function UserSidebar({
           icon: Dices,
           children: [
             { name: "Get Trading Bot", icon: Bot, href: `${basePath}/OPTIONS_TRADING/bot` },
+            { name: "Auto Bot Config", icon: Zap, href: `${basePath}/OPTIONS_TRADING/auto-bot` },
             { name: "Web Trading Terminal", icon: ChartCandlestick, href: `${basePath}/OPTIONS_TRADING/terminal` },
             { name: "Trading Portfolio", icon: WalletMinimal, href: `${basePath}/OPTIONS_TRADING/portfolio` },
             { name: "Report Library", icon: ImageIcon, href: `${basePath}/OPTIONS_TRADING/library` },

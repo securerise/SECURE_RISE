@@ -2,7 +2,7 @@ name: Daily Secure Rise Cron
 
 on:
   schedule:
-    # Runs every day at 00:00 UTC (1:00 AM Nigeria)
+    # Runs every day at 23:00 UTC (midnight Nigeria time, UTC+1)
     - cron: '0 23 * * *'
 
   # Allows you to run it manually from GitHub
@@ -15,12 +15,6 @@ jobs:
     steps:
       - name: Trigger profit distribution
         run: |
-          curl --fail -L \
+          curl --fail-with-body -sS -L \
             -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
             https://securerise.vercel.app/api/cron/distribute-profits
-
-      - name: Trigger prediction processing
-        run: |
-          curl --fail -L \
-            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
-            https://securerise.vercel.app/api/cron/process-predictions

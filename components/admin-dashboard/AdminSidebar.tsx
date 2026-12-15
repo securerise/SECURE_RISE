@@ -28,6 +28,7 @@ import {
   Lock,
   Send,
   Mail,
+  ShieldAlert,
 } from "lucide-react";
 
 interface SidebarProps {
@@ -63,6 +64,7 @@ export default function AdminSidebar({ sidebarOpen, setSidebarOpen }: SidebarPro
     { name: "Telegram Reports", icon: Send, href: `${basePath}/telegram-reports` },
     { name: "Telegram Messages", icon: MessageCircle, href: `${basePath}/telegram-messages` },
     { name: "Contact Messages", icon: Mail, href: `${basePath}/contact-messages` },
+    { name: "Danger Zone", icon: ShieldAlert, href: `${basePath}/danger-zone` },
 
     {
       name: "Deposits",

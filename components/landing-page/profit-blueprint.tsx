@@ -1,8 +1,9 @@
 "use client";
-import React, { useEffect, useState } from "react";
+
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Bricolage_Grotesque } from "next/font/google";
-import { Coins, Cpu, Gift } from "lucide-react";
+import { ArrowUpRight, Coins, Cpu, Gift, Layers, Sparkles } from "lucide-react";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], display: "swap" });
 
@@ -10,22 +11,23 @@ const display = Bricolage_Grotesque({ subsets: ["latin"], display: "swap" });
 const CARD =
   "relative overflow-hidden rounded-[28px] border border-border bg-card " +
   "dark:border-white/[0.09] dark:border-t-emerald-300/25 dark:border-l-emerald-300/20 dark:bg-[#080b0a] " +
-  "dark:bg-[radial-gradient(120%_90%_at_0%_0%,rgba(16,185,129,0.10),transparent_55%),linear-gradient(180deg,rgba(255,255,255,0.025),transparent)]";
+  "dark:bg-[radial-gradient(120%_90%_at_0%_0%,rgba(16,185,129,0.11),transparent_55%),linear-gradient(180deg,rgba(255,255,255,0.025),transparent)]";
 
 const ROW =
-  "flex min-h-[75px] items-center gap-2.5 rounded-[20px] border border-border bg-muted/40 py-2 pl-2.5 pr-3 " +
-  "dark:border-white/[0.08] dark:bg-white/[0.02] transition-colors duration-300 " +
-  "hover:border-emerald-500/40 dark:hover:border-emerald-300/30 dark:hover:bg-emerald-400/[0.05]";
+  "group flex min-h-[76px] items-center gap-3 rounded-[20px] border border-border bg-muted/40 py-2.5 pl-3 pr-3.5 " +
+  "dark:border-white/[0.08] dark:bg-white/[0.02] transition-all duration-200 " +
+  "hover:-translate-y-0.5 hover:border-emerald-500/45 hover:bg-emerald-500/[0.04] " +
+  "dark:hover:border-emerald-300/35 dark:hover:bg-emerald-400/[0.05]";
 
 const TILE =
-  "flex h-[50px] w-[50px] items-center justify-center overflow-hidden rounded-xl border-2 border-emerald-400/70";
+  "flex h-[50px] w-[50px] items-center justify-center overflow-hidden rounded-xl border-2 border-emerald-400/70 shadow-sm";
 
 const PILL =
   "absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full " +
-  "bg-[#7cf0c0] px-[7px] text-[9.5px] font-extrabold leading-[16px] text-emerald-950";
+  "bg-[#7cf0c0] px-2 text-[9.5px] font-extrabold leading-[16px] text-emerald-950 shadow-sm";
 
 const BUTTON =
-  "inline-flex h-[38px] min-w-[85px] shrink-0 items-center justify-center rounded-full border border-emerald-300/25 px-4 " +
+  "inline-flex h-[38px] min-w-[86px] shrink-0 items-center justify-center gap-1 rounded-full border border-emerald-300/25 px-4 " +
   "bg-[linear-gradient(180deg,#14412f,#0a2a1f)] text-[13px] font-bold text-white " +
   "shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition hover:border-emerald-300/60 hover:brightness-125 " +
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400";
@@ -138,7 +140,8 @@ function Row({
         <p className="mt-0.5 truncate text-[12.5px] leading-tight text-muted-foreground">{text}</p>
       </div>
       <Link href={href} className={BUTTON} aria-label={`${action}: ${title}`}>
-        {action}
+        <span>{action}</span>
+        <ArrowUpRight className="h-3.5 w-3.5 opacity-80 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </Link>
     </div>
   );
@@ -215,19 +218,31 @@ function HeroCluster() {
 export default function InvestmentFeatureGrid() {
   const [tab, setTab] = useState<TabId>("overview");
   const [page, setPage] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [category, setCategory] = useState<string>("All");
 
   const overview = tab === "overview";
   const start = PAGE_STARTS[page];
-  const visible = overview ? BROKERS.slice(start, start + PER_PAGE) : BROKERS;
+
+  const categories = useMemo(() => {
+    const unique = Array.from(new Set(BROKERS.map((b) => b.tag)));
+    return ["All", ...unique];
+  }, []);
+
+  const visible = useMemo(() => {
+    if (overview) {
+      return BROKERS.slice(start, start + PER_PAGE);
+    }
+    if (category === "All") return BROKERS;
+    return BROKERS.filter((b) => b.tag === category);
+  }, [overview, start, category]);
 
   // auto-advance the platform list on the overview tab
   useEffect(() => {
-    if (!overview || paused) return;
+    if (!overview) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setTimeout(() => setPage((p) => (p + 1) % PAGE_STARTS.length), 6000);
     return () => clearTimeout(t);
-  }, [overview, paused, page]);
+  }, [overview, page]);
 
   return (
     <section className="w-full font-sans">
@@ -238,33 +253,40 @@ export default function InvestmentFeatureGrid() {
       `}</style>
 
       <div className="mx-auto w-full max-w-[1500px] px-4 py-10 lg:px-5">
-        {/* ───────── Tabs ───────── */}
-        <div className="mb-[18px] inline-flex max-w-full items-center overflow-x-auto rounded-full border border-border bg-muted/40 p-px dark:border-white/10 dark:bg-white/[0.03]">
-          {TABS.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              aria-pressed={tab === t.id}
-              onClick={() => setTab(t.id)}
-              className={`h-[34px] cursor-pointer whitespace-nowrap rounded-full border px-2.5 text-[12px] font-bold transition-colors sm:px-4 sm:text-[13px] ${
-                tab === t.id
-                  ? "border-emerald-300/20 bg-[linear-gradient(180deg,#0f4a34,#0a2c20)] text-white"
-                  : "border-transparent text-foreground/80 hover:text-foreground"
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
-          <span className="flex cursor-not-allowed items-center gap-1 whitespace-nowrap px-2 text-[12px] font-semibold text-muted-foreground/60 sm:gap-1.5 sm:px-4 sm:text-[13px]">
-            Analytics
-            <span className="rounded-full border border-border bg-muted px-1.5 text-[10px] font-bold leading-[16px] dark:border-white/10 dark:bg-white/[0.07]">
-              Soon
+        {/* ───────── Top Navigation & Status Bar ───────── */}
+        <div className="mb-[18px] flex flex-wrap items-center justify-center gap-3 sm:justify-between">
+          <div className="inline-flex max-w-full items-center overflow-x-auto rounded-full border border-border bg-muted/40 p-1 dark:border-white/10 dark:bg-white/[0.03]">
+            {TABS.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                aria-pressed={tab === t.id}
+                onClick={() => setTab(t.id)}
+                className={`h-[34px] cursor-pointer whitespace-nowrap rounded-full border px-3.5 text-[12px] font-bold transition-colors sm:px-4 sm:text-[13px] ${
+                  tab === t.id
+                    ? "border-emerald-300/20 bg-[linear-gradient(180deg,#0f4a34,#0a2c20)] text-white shadow-sm"
+                    : "border-transparent text-foreground/80 hover:text-foreground"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="hidden items-center gap-2 text-xs text-muted-foreground sm:flex">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-muted/30 px-3 py-1.5 dark:border-white/10 dark:bg-white/[0.02]">
+              <Layers className="h-3.5 w-3.5 text-emerald-400" />
+              <strong className="font-semibold text-foreground">{BROKERS.length}</strong> Platforms
             </span>
-          </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-muted/30 px-3 py-1.5 dark:border-white/10 dark:bg-white/[0.02]">
+              <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
+              <strong className="font-semibold text-foreground">{REWARDS.length}</strong> Rewards
+            </span>
+          </div>
         </div>
 
         {/* ───────── Hero banner ───────── */}
-        <div className={`${CARD} mb-[18px] flex min-h-[160px] items-center`}>
+        <div className={`${CARD} mb-[18px] flex min-h-[168px] items-center justify-between`}>
           <div
             className="pointer-events-none absolute inset-0 opacity-[0.08]"
             style={{
@@ -273,45 +295,40 @@ export default function InvestmentFeatureGrid() {
               WebkitMaskImage: "linear-gradient(90deg, transparent 40%, black 85%)",
             }}
           />
-          <h2
-            className={`${display.className} relative z-10 flex-1 px-5 py-7 text-center text-[28px] font-medium leading-[1.15] tracking-[-0.015em] text-foreground sm:text-[34px] xl:text-[35px] lg:text-left`}
-          >
-            Trade With Our <em className="text-emerald-600 dark:text-white">Expert</em>
-            <br className="hidden sm:block" /> Trading Platforms
-          </h2>
+          <div className="relative z-10 flex-1 px-6 py-7 text-center lg:pl-8 lg:text-left">
+            <h2
+              className={`${display.className} text-[28px] font-medium leading-[1.15] tracking-[-0.015em] text-foreground sm:text-[34px] xl:text-[36px]`}
+            >
+              Trade With Our <em className="not-italic text-emerald-600 dark:text-emerald-300">Expert</em>
+              <br className="hidden sm:block" /> Trading Platforms
+            </h2>
+          </div>
           <HeroCluster />
         </div>
 
         {/* ───────── Lower cards ───────── */}
-        <div className={`grid grid-cols-1 gap-[13px] ${overview ? "xl:grid-cols-[minmax(0,2.02fr)_minmax(0,1fr)]" : ""}`}>
+        <div className={`grid grid-cols-1 gap-[14px] ${overview ? "xl:grid-cols-[minmax(0,2.02fr)_minmax(0,1fr)]" : ""}`}>
           {tab !== "rewards" && (
-            <div
-              className={`${CARD} p-[21px]`}
-              onMouseEnter={() => setPaused(true)}
-              onMouseLeave={() => setPaused(false)}
-              onFocus={() => setPaused(true)}
-              onBlur={() => setPaused(false)}
-            >
-              <div className="mb-4 flex min-h-[26px] items-center justify-between gap-4">
+            <div className={`${CARD} p-5 sm:p-[22px]`}>
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <h3 className={`${display.className} text-[19px] font-semibold text-foreground`}>
                   Supported Trading Platforms
                 </h3>
-                {overview && (
-                  <div className="flex shrink-0 items-center gap-[5px]">
-                    {PAGE_STARTS.map((_, i) => (
+
+                {!overview && (
+                  <div className="flex w-full flex-wrap items-center justify-center gap-1.5 lg:w-auto lg:justify-end">
+                    {categories.map((cat) => (
                       <button
-                        key={i}
+                        key={cat}
                         type="button"
-                        aria-label={`Page ${i + 1}`}
-                        aria-current={i === page}
-                        onClick={() => setPage(i)}
-                        className="cursor-pointer py-2"
+                        onClick={() => setCategory(cat)}
+                        className={`cursor-pointer rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+                          category === cat
+                            ? "bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-400/40"
+                            : "bg-muted/40 text-muted-foreground hover:text-foreground border border-transparent dark:bg-white/[0.03]"
+                        }`}
                       >
-                        <span
-                          className={`block h-[3px] w-7 rounded-full transition-colors ${
-                            i === page ? "bg-foreground" : "bg-muted-foreground/30"
-                          }`}
-                        />
+                        {cat}
                       </button>
                     ))}
                   </div>
@@ -327,9 +344,14 @@ export default function InvestmentFeatureGrid() {
           )}
 
           {tab !== "platforms" && (
-            <div className={`${CARD} p-[21px]`}>
-              <div className="mb-4 flex min-h-[26px] items-center">
-                <h3 className={`${display.className} text-[19px] font-semibold text-foreground`}>Rewards &amp; Income</h3>
+            <div className={`${CARD} p-5 sm:p-[22px]`}>
+              <div className="mb-4 flex min-h-[28px] items-center justify-between gap-2">
+                <h3 className={`${display.className} text-[19px] font-semibold text-foreground`}>
+                  Rewards &amp; Income
+                </h3>
+                <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-300">
+                  Member Perks
+                </span>
               </div>
               <div className={`grid grid-cols-1 gap-3.5 ${overview ? "" : "lg:grid-cols-3"}`}>
                 {REWARDS.map((r) => (

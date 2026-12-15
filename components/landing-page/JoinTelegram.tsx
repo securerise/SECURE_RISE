@@ -12,7 +12,7 @@ export default function PromoSection() {
         <img
           src="https://i.postimg.cc/fL5VfmqY/tg.png"
           alt=""
-          className="absolute bottom-0 right-0 w-[200px] md:w-[280px] h-auto object-contain opacity-60 md:opacity-100 pointer-events-none translate-x-10 translate-y-10 lg:translate-x-0 lg:translate-y-5 [filter:grayscale(1)_sepia(1)_hue-rotate(95deg)_saturate(2.5)]"
+          className="absolute bottom-0 right-0 w-[200px] md:w-[280px] h-auto object-contain opacity-60 md:opacity-100 pointer-events-none translate-x-10 translate-y-10 lg:translate-x-0 lg:translate-y-5"
         />
 
         <div className="relative z-10 max-w-2xl">

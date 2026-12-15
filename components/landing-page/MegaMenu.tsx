@@ -68,7 +68,7 @@ const BANNER_IMAGES = [
 
 const LEARN_MORE_LINKS = [
   { label: "Account Security", href: "/landing-page/security", icon: Shield },
-  { label: "Learn More", href: "/landing-page/learn-more", icon: BookOpen },  { label: "Platform API Docs", href: "/landing-page/#", icon: Code },
+  { label: "Learn More", href: "/landing-page/learn-more", icon: BookOpen },  { label: "Platform API Docs", href: "#", icon: Code },
   { label: "Refund Policy", href: "/landing-page/refund", icon: RotateCcw },
   { label: "Privacy Policy", href: "/landing-page/privacy", icon: Lock },
   { label: "Terms & Conditions", href: "/landing-page/terms", icon: FileText },
@@ -80,13 +80,13 @@ const COMPANY_LINKS = [
   { label: "Blog and News", href: "/landing-page/blog", icon: Newspaper },
   { label: "Contact Us", href: "/landing-page/contact-us", icon: Phone },
   { label: "Affiliate Program", href: "/landing-page/blog", icon: Users },
-  { label: "Traders Testimonials", href: "/landing-page/testimonials", icon: Star },
+  { label: "Traders Testimonials", href: "#", icon: Star },
   { label: "Frequently Asked Questions", href: "/landing-page/faq", icon: HelpCircle },
 ];
 
 const PLATFORM_LINKS = [
   { label: "Investment Plans", href: "/landing-page/investment-plan", icon: TrendingUp },
-  { label: "About Deposition", href: "/landing-page/about-deposit", icon: Coins },
+  { label: "About Deposition", href: "/landing-page/faq", icon: Coins },
   { label: "Login Account", href: "/auth-page/login", icon: LogIn },
   { label: "Register Account", href: "/auth-page/register", icon: UserPlus },
 ];

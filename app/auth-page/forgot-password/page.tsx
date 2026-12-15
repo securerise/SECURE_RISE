@@ -188,17 +188,9 @@ export default function ForgotPasswordPage() {
 
         <div className="flex flex-1 flex-col justify-center">
           <div className="w-full max-w-md mx-auto">
-            {/* Back to login */}
-            <Link
-              href="/auth-page/login"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors mb-8"
-            >
-              <ArrowLeft className="h-4 w-4" /> Back to Login
-            </Link>
-
             {/* Header */}
             <div className="text-center">
-              <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-foreground">
+              <h1 className="text-xl md:text-2xl font-extrabold tracking-tight text-foreground">
                 {step === 1 && "Forgot Password"}
                 {step === 2 && "Verify Code"}
                 {step === 3 && "Reset Password"}
@@ -336,6 +328,13 @@ export default function ForgotPasswordPage() {
                   "Continue"
                 )}
               </Button>
+
+              {/* Back to login */}
+              <Link
+                href="/auth-page/login"
+                className="inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+              >Back to Login
+              </Link>
             </form>
           </div>
         </div>
@@ -363,7 +362,7 @@ export default function ForgotPasswordPage() {
 
           {/* Logo */}
           <Link href="/" className="relative z-10 w-fit">
-            <span className={`${montserrat.className} text-3xl font-black italic tracking-tight uppercase text-emerald-50`}>
+            <span className={`${montserrat.className} text-2xl font-black italic tracking-tight uppercase text-emerald-50`}>
               SECURE<span className="text-emerald-400 not-italic ml-1">RISE</span>
             </span>
           </Link>
@@ -373,7 +372,7 @@ export default function ForgotPasswordPage() {
             <p className="text-sm font-semibold text-emerald-300/80 mb-3">
               You can easily
             </p>
-            <h2 className="text-4xl xl:text-4xl font-extrabold leading-[1.1] tracking-tight">
+            <h2 className="text-3xl xl:text-3xl font-extrabold leading-[1.1] tracking-tight">
               Get access to your personal hub for clarity and productivity
             </h2>
           </div>
@@ -383,7 +382,7 @@ export default function ForgotPasswordPage() {
             <div className="absolute inset-0 overflow-hidden rounded-tl-2xl border-l border-t border-white/20 bg-emerald-950 shadow-[0_-10px_60px_rgba(0,0,0,0.45)]">
               <video
                 className="h-full w-full object-cover object-left-top"
-                src="/VIDEOS/chart.mp4"
+                src="/SR_VIDEOS/sr4.mp4"
                 autoPlay
                 muted
                 loop

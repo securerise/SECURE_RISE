@@ -608,7 +608,7 @@ export default function MyInvestmentsPage() {
                 <stat.icon className={`w-5 h-5 ${ACCENT}`} />
               </div>
 
-              <p className="text-2xl font-extrabold tracking-tight text-foreground mt-1">
+              <p className="text-xl font-extrabold tracking-tight text-foreground mt-1">
                 {stat.value}
               </p>
 

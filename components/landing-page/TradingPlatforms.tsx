@@ -107,7 +107,7 @@ export default function TradingPlatforms() {
                     Platform
                   </p>
                   <h3
-                    className={`${montserrat.className} text-xl font-extrabold leading-tight text-foreground md:text-2xl`}
+                    className={`${montserrat.className} text-lg font-extrabold leading-tight text-foreground md:text-lg`}
                   >
                     {p.name}
                   </h3>

@@ -131,6 +131,15 @@ type LiveBot = { activatedAt: string; expiresAt: string; plan?: LivePlanKey } | 
 const fmt = (n: number) =>
   n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+const fmtCompact = (n: number) => {
+  const abs = Math.abs(n);
+  const trim = (v: number) => String(parseFloat(v.toFixed(2)));
+  if (abs >= 1e9) return `${trim(n / 1e9)}B`;
+  if (abs >= 1e6) return `${trim(n / 1e6)}M`;
+  if (abs >= 1e3) return `${trim(n / 1e3)}K`;
+  return trim(n);
+};
+
 const addMonths = (date: Date, months: number) => {
   const d = new Date(date);
   d.setMonth(d.getMonth() + months);
@@ -425,7 +434,7 @@ export default function TradingBotsPage() {
             {[
               {
                 label: "Available Balance",
-                value: `$${fmt(balance)}`,
+                value: `$${fmtCompact(balance)}`,
                 icon: Wallet,
               },
               {
@@ -504,11 +513,11 @@ export default function TradingBotsPage() {
 
               <div className="flex gap-2 sm:shrink-0">
                 {liveActive || demoActivated ? (
-                  <Link href={TERMINAL_HREF} className={`${PRIMARY_BTN} px-6 py-3`}>
+                  <Link href={TERMINAL_HREF} className={`${PRIMARY_BTN} w-full px-6 py-3 sm:w-auto`}>
                     Open terminal <ArrowRight className="h-4 w-4" />
                   </Link>
                 ) : (
-                  <button onClick={activateDemo} disabled={activatingDemo} className={`${PRIMARY_BTN} px-6 py-3`}>
+                  <button onClick={activateDemo} disabled={activatingDemo} className={`${PRIMARY_BTN} w-full px-6 py-3 sm:w-auto`}>
                     {activatingDemo ? (
                       <>
                         <Loader2 className="h-4 w-4 animate-spin" /> Activating…

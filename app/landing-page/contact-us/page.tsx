@@ -45,7 +45,7 @@ const CONTACT = {
 };
 
 const SOCIALS = [
-  { label: "Telegram", href: "https://t.me/+2J3hQtWxTbVlZjVk", icon: Send },
+  { label: "Telegram", href: "https://t.me/SecureriseOfficial", icon: Send },
   { label: "Discord", href: "#", icon: FaDiscord },
   { label: "Instagram", href: "#", icon: Instagram },
   { label: "X (Twitter)", href: "#", icon: Twitter },

@@ -27,6 +27,7 @@ import {
   ChevronDown,
   Lock,
   Send,
+  Mail,
 } from "lucide-react";
 
 interface SidebarProps {
@@ -61,6 +62,7 @@ export default function AdminSidebar({ sidebarOpen, setSidebarOpen }: SidebarPro
     { name: "Dashboard", icon: LayoutDashboard, href: `${basePath}/dashboard` },
     { name: "Telegram Reports", icon: Send, href: `${basePath}/telegram-reports` },
     { name: "Telegram Messages", icon: MessageCircle, href: `${basePath}/telegram-messages` },
+    { name: "Contact Messages", icon: Mail, href: `${basePath}/contact-messages` },
 
     {
       name: "Deposits",

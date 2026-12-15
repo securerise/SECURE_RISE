@@ -112,7 +112,7 @@ export default function SignupPage() {
         <div className="flex flex-1 flex-col justify-center">
           <div className="w-full max-w-md mx-auto">
             <div className="text-center">
-              <h1 className="text-2xl md:text-2xl font-extrabold tracking-tight text-foreground">
+              <h1 className="text-xl md:text-2xl font-extrabold tracking-tight text-foreground">
                 Create Account
               </h1>
               <p className="text-sm md:text-base text-muted-foreground mt-1 mb-10">
@@ -348,7 +348,7 @@ export default function SignupPage() {
             <div className="absolute inset-0 overflow-hidden rounded-tl-2xl border-l border-t border-white/20 bg-emerald-950 shadow-[0_-10px_60px_rgba(0,0,0,0.45)]">
               <video
                 className="h-full w-full object-cover object-left-top"
-                src="/VIDEOS/trade.mp4"
+                src="/SR_VIDEOS/sr3.mp4"
                 autoPlay
                 muted
                 loop

@@ -5,7 +5,7 @@ import Link from "next/link";
 
 export default function PromoSection() {
   return (
-    <section className="mx-auto max-w-[1500px] px-4 lg:px-8 py-10 w-full">
+    <section className="mx-auto max-w-[1500px] pt-20 px-4 lg:px-8 py-10 w-full">
       <div className="relative overflow-hidden rounded-[1.5rem] bg-primary px-5 py-5 md:px-6 md:py-5">
         
         {/* Background Image - Positioned at right end corner */}

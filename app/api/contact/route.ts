@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { connectToDatabase } from '@/lib/mongodb';
 import { sendContactFormNotificationToAdmins } from '@/lib/email';
 
 export async function POST(request: NextRequest) {
@@ -49,19 +50,32 @@ export async function POST(request: NextRequest) {
       submittedAt: new Date().toISOString(),
     };
 
-    // Send email to all admin users
+    // Store the message in the database
+    const db = await connectToDatabase();
+    const contactMessagesCollection = db.collection('contactMessages');
+    const now = new Date();
+    const insertResult = await contactMessagesCollection.insertOne({
+      firstName: contactData.firstName,
+      lastName: contactData.lastName,
+      email: contactData.email,
+      contactReason: contactData.contactReason,
+      message: contactData.message,
+      status: 'new',
+      replies: [],
+      createdAt: now,
+      updatedAt: now,
+    });
+
+    // Notify admins by email (non-blocking — the message is already stored)
     try {
       await sendContactFormNotificationToAdmins(contactData);
     } catch (emailError) {
       console.error('Failed to send contact form email:', emailError);
-      return NextResponse.json(
-        { error: 'Failed to send notification. Please try again later.' },
-        { status: 500 }
-      );
     }
 
     return NextResponse.json({
       success: true,
+      id: insertResult.insertedId.toString(),
       message: 'Your inquiry has been sent successfully. Our team will get back to you soon.'
     });
 

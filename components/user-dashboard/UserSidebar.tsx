@@ -23,13 +23,16 @@ import {
   Wallet,
   Info,
   Lightbulb,
+  ChartLine,
   Gift,
+  ChartNoAxesColumn,
   History,
   ArrowUpRight,
   PieChart,
   Gem,
   Users,
   Lock,
+  CircleDollarSign,
   Settings,
   LogOut,
   BadgeDollarSign,
@@ -183,14 +186,14 @@ export default function UserSidebar({
       items: [
         {
           name: "Option Trading",
-          icon: Dices,
+          icon: BarChart3,
           children: [
             { name: "Get Trading Bot", icon: Bot, href: `${basePath}/OPTIONS_TRADING/bot` },
             { name: "Auto Bot Config", icon: Zap, href: `${basePath}/OPTIONS_TRADING/auto-bot` },
             { name: "Web Trading Terminal", icon: ChartCandlestick, href: `${basePath}/OPTIONS_TRADING/terminal` },
             { name: "Trading Portfolio", icon: WalletMinimal, href: `${basePath}/OPTIONS_TRADING/portfolio` },
-            { name: "Report Library", icon: ImageIcon, href: `${basePath}/OPTIONS_TRADING/library` },
-            { name: "Trading Transactions", icon: ReceiptText, href: `${basePath}/OPTIONS_TRADING/transactions` },
+            { name: "Trading Report Library", icon: ImageIcon, href: `${basePath}/OPTIONS_TRADING/library` },
+            { name: "Trading Transactions", icon: PieChart, href: `${basePath}/OPTIONS_TRADING/transactions` },
           ],
         },
       ],
@@ -198,8 +201,8 @@ export default function UserSidebar({
     {
       title: "Investments",
       items: [
-        { name: "Start Investing", icon: BarChart3, href: `${basePath}/invest` },
-        { name: "Investment Portfolio", icon: Package, href: `${basePath}/my-investments` },
+        { name: "Start Investing", icon: Package, href: `${basePath}/invest` },
+        { name: "Investment Portfolio", icon: ChartNoAxesColumn, href: `${basePath}/my-investments` },
         { name: "Investment Analytics", icon: PieChart, href: `${basePath}/analytics` },
         { name: "Gift a Member", icon: Smile, href: `${basePath}/gift-member` },
       ],
@@ -230,8 +233,8 @@ export default function UserSidebar({
       title: "Rewards & Support",
       items: [
         {
-          name: "Earn Free USDT",
-          icon: ChartSpline,
+          name: "Earn Free USD",
+          icon: CircleDollarSign,
           children: [
             { name: "Daily Streak", icon: PartyPopper, href: `${basePath}/FREE_USD/daily-streak` },
             { name: "My Achievements", icon: Gem, href: `${basePath}/FREE_USD/achievements` },

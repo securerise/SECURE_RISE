@@ -17,10 +17,24 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-// File lives in /public — change the name/case here if yours differs (case-sensitive on Vercel).
-const HERO_VIDEO = "/VIDEOS/MTR.mp4";
+// Files live in /public — folder name is case-sensitive on Vercel.
+const HERO_VIDEOS = [
+  "/SR_VIDEOS/sr1.mp4",
+  "/SR_VIDEOS/sr2.mp4",
+  "/SR_VIDEOS/sr3.mp4",
+  "/SR_VIDEOS/sr4.mp4",
+];
 
-const PILLS = ["SR Trading Bot", "Volatility 100", "Broker Accounts"];
+function shuffled<T>(arr: T[]): T[] {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+const PILLS = ["SR Trading Bot", "Broker Accounts"];
 
 const BULLETS = [
   "Fund your own broker account and let the SR Trading Bot trade it automatically — currently on Volatility 100, more instruments coming.",
@@ -49,25 +63,37 @@ const Counter = ({ target }: { target: number }) => {
 
 export default function HeroSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [playlist, setPlaylist] = useState(() => shuffled(HERO_VIDEOS));
+  const [index, setIndex] = useState(0);
 
   // Some browsers pause autoplay videos — nudge it
   useEffect(() => {
     videoRef.current?.play().catch(() => {});
-  }, []);
+  }, [playlist, index]);
+
+  const handleEnded = () => {
+    if (index + 1 < playlist.length) {
+      setIndex(index + 1);
+    } else {
+      setPlaylist(shuffled(HERO_VIDEOS));
+      setIndex(0);
+    }
+  };
 
   return (
     <section className="relative w-full overflow-x-clip lg:mb-30">
       {/* ───────────── Full-screen video background ───────────── */}
       <div className="relative h-[calc(100svh-2rem)] w-full overflow-hidden bg-emerald-950 lg:min-h-[630px]">
         <video
+          key={playlist[index]}
           ref={videoRef}
           className="absolute inset-0 h-full w-full object-cover"
-          src={HERO_VIDEO}
+          src={playlist[index]}
           autoPlay
-          loop
           muted
           playsInline
           preload="auto"
+          onEnded={handleEnded}
           aria-hidden="true"
         />
 
@@ -93,7 +119,7 @@ export default function HeroSection() {
         </motion.div>
 
         {/* Bottom-left: global traders + AI execution */}
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
@@ -118,7 +144,7 @@ export default function HeroSection() {
               around the clock — you set the risk limits, it does the trading.
             </p>
           </div>
-        </motion.div>
+        </motion.div> */}
       </div>
 
       {/* ───────────── Overlapping content box (bottom-right) ───────────── */}

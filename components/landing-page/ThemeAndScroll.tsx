@@ -60,8 +60,9 @@ export default function ThemeAndScroll({ children }: ThemeAndScrollProps) {
           border border-emerald-300/60 dark:border-emerald-500/30
           flex items-center justify-center
           shadow-lg shadow-emerald-600/10 dark:shadow-black/30
-          hover:bg-gradient-to-br hover:from-emerald-600 hover:to-green-600 hover:text-white
-          hover:border-transparent hover:scale-110 hover:shadow-emerald-600/40
+          hover:bg-emerald-50 dark:hover:bg-emerald-900/60
+          hover:border-emerald-400/60 dark:hover:border-emerald-400/50
+          hover:scale-105
           active:scale-95
           transition-all duration-300 cursor-pointer
           ${

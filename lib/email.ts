@@ -899,3 +899,76 @@ export const sendBroadcastEmail = async (recipientEmails: string[], subject: str
 
   await Promise.all(emailPromises);
 };
+
+const escapeHtml = (value: string) =>
+  value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+export const sendContactReplyEmail = async (
+  to: string,
+  data: { firstName: string; subject: string; body: string }
+) => {
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://securerise.com';
+  const safeSubject = escapeHtml(data.subject);
+  const safeFirstName = escapeHtml(data.firstName);
+  const safeBody = escapeHtml(data.body);
+
+  const htmlContent = `
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>${safeSubject}</title>
+    </head>
+    <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #0d3b2e; max-width: 600px; margin: 0 auto; padding: 40px 16px; background-color: #f3f6f4;">
+      <div style="background: #ffffff; border: 1px solid #e2e8e6; border-radius: 24px; padding: 40px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);">
+        <div style="text-align: center; margin-bottom: 32px;">
+          <h1 style="color: #0d3b2e; font-size: 26px; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 8px;">
+            SECURE<span style="color: #10b981;">RISE</span>
+          </h1>
+          <p style="color: #64748b; font-size: 15px; margin: 0;">${safeSubject}</p>
+        </div>
+
+        <p style="color: #334155; font-size: 15px;">Hi ${safeFirstName},</p>
+
+        <div style="color: #334155; font-size: 15px; line-height: 1.7; white-space: pre-wrap; margin: 16px 0 24px;">
+          ${safeBody}
+        </div>
+
+        <a href="${appUrl}" style="display: inline-block; background: #059669; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 12px 28px; border-radius: 9999px;">
+          Visit Secure Rise
+        </a>
+
+        <div style="margin-top: 32px; color: #334155; font-size: 15px;">
+          <p>Best regards,<br><strong>The Secure Rise Team</strong></p>
+        </div>
+
+        <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid #e2e8e6; font-size: 11px; color: #94a3b8; text-align: center;">
+          <a href="${appUrl}" style="color: #64748b;">Secure Rise</a> - Your trusted investment platform<br>
+          &copy; 2026 Secure Rise. All rights reserved.
+        </div>
+      </div>
+    </body>
+    </html>
+  `;
+
+  const mailOptions = {
+    from: process.env.EMAIL_FROM,
+    to,
+    subject: `Secure Rise - ${data.subject}`,
+    html: htmlContent,
+  };
+
+  try {
+    await transporter.sendMail(mailOptions);
+    console.log(`Contact reply email sent to ${to}`);
+  } catch (error) {
+    console.error(`Error sending contact reply email to ${to}:`, error);
+    throw error;
+  }
+};

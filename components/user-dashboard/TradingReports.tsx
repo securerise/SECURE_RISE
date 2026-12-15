@@ -178,9 +178,9 @@ export default function TradingReports() {
       {/* Header — title left, Real/Demo toggle right */}
       <div className="flex items-center justify-between mb-5 gap-2">
         <div className="flex items-center gap-3">
-          <div className={`w-9 h-9 rounded-lg flex items-center justify-center ${GREEN_TILE}`}>
+          {/* <div className={`w-9 h-9 rounded-lg flex items-center justify-center ${GREEN_TILE}`}>
             <LineChart className={`w-4 h-4 ${ACCENT}`} />
-          </div>
+          </div> */}
           <div>
             <h2 className="text-base font-extrabold tracking-tight text-foreground">
               Trading Reports

@@ -1,19 +1,50 @@
 "use client";
 
-import { ArrowRight, Gift } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { useEffect, useState } from "react";
+
+const SOCIAL_GIFS = [
+  "/ANIMATED_SOCIALS/tg.gif",
+  "/ANIMATED_SOCIALS/facebook.gif",
+  "/ANIMATED_SOCIALS/ig.gif",
+  "/ANIMATED_SOCIALS/linkedin.gif",
+  "/ANIMATED_SOCIALS/tiktok.gif",
+  "/ANIMATED_SOCIALS/x.gif",
+  "/ANIMATED_SOCIALS/youtube.gif",
+];
+
+const ROTATE_MS = 2500;
 
 export default function PromoSection() {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const t = setInterval(
+      () => setActive((i) => (i + 1) % SOCIAL_GIFS.length),
+      ROTATE_MS
+    );
+    return () => clearInterval(t);
+  }, []);
+
   return (
     <section className="mx-auto max-w-[1500px] px-4 lg:px-8 py-10 w-full">
       <div className="relative overflow-hidden rounded-[1.5rem] bg-primary px-5 py-6 md:px-6 md:py-8">
 
-        {/* Background Image - Positioned at right end corner */}
-        <img
-          src="https://i.postimg.cc/fL5VfmqY/tg.png"
-          alt=""
-          className="absolute bottom-0 right-0 w-[200px] md:w-[280px] h-auto object-contain opacity-60 md:opacity-100 pointer-events-none translate-x-10 translate-y-10 lg:translate-x-0 lg:translate-y-5"
-        />
+        {/* Looping social gifs - positioned at right end corner */}
+        <div className="absolute bottom-5 right-0 w-[200px] md:w-[200px] h-auto pointer-events-none translate-x-10 translate-y-10 lg:translate-x-0 lg:translate-y-5">
+          {SOCIAL_GIFS.map((src, i) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={src}
+              src={src}
+              alt=""
+              className={`h-auto w-full object-contain transition-opacity duration-700 ${
+                i === active ? "opacity-100" : "opacity-0"
+              } ${i === 0 ? "" : "absolute inset-0"}`}
+            />
+          ))}
+        </div>
 
         <div className="relative z-10 max-w-2xl">
 

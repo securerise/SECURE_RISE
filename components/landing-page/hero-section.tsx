@@ -61,33 +61,65 @@ const Counter = ({ target }: { target: number }) => {
   return <>{count.toLocaleString()}</>;
 };
 
+const FADE_MS = 1200;
+
 export default function HeroSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playlist, setPlaylist] = useState(() => shuffled(HERO_VIDEOS));
   const [index, setIndex] = useState(0);
+  const [prevSrc, setPrevSrc] = useState<string | null>(null);
+  const [mounted, setMounted] = useState(false);
+
+  // Fade the new clip in once mounted
+  useEffect(() => {
+    const t = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(t);
+  }, []);
 
   // Some browsers pause autoplay videos — nudge it
   useEffect(() => {
-    videoRef.current?.play().catch(() => {});
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.ended) v.currentTime = 0;
+    v.play().catch(() => {});
   }, [playlist, index]);
 
   const handleEnded = () => {
+    setPrevSrc(playlist[index]);
     if (index + 1 < playlist.length) {
       setIndex(index + 1);
     } else {
       setPlaylist(shuffled(HERO_VIDEOS));
       setIndex(0);
     }
+    // Unmount the outgoing clip after the crossfade finishes
+    window.setTimeout(() => setPrevSrc(null), FADE_MS + 100);
   };
+
+  const fadeClass = (isActive: boolean) =>
+    `absolute inset-0 h-full w-full object-cover transition-opacity duration-[1200ms] ease-in-out ${
+      mounted && isActive ? "opacity-100" : "opacity-0"
+    }`;
 
   return (
     <section className="relative w-full overflow-x-clip lg:mb-30">
       {/* ───────────── Full-screen video background ───────────── */}
       <div className="relative h-[calc(100svh-2rem)] w-full overflow-hidden bg-emerald-950 lg:min-h-[630px]">
+        {prevSrc !== null && prevSrc !== playlist[index] && (
+          <video
+            key={prevSrc}
+            className={fadeClass(false)}
+            src={prevSrc}
+            muted
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+          />
+        )}
         <video
           key={playlist[index]}
           ref={videoRef}
-          className="absolute inset-0 h-full w-full object-cover"
+          className={fadeClass(true)}
           src={playlist[index]}
           autoPlay
           muted

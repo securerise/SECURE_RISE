@@ -70,7 +70,15 @@ export default function UserDashboardLayout({
   return (
     <MainContentLoadingContext.Provider value={handlePendingChange}>
       <ActivityTracker />
-      <div className="flex h-screen w-full overflow-hidden bg-background supports-[height:100dvh]:h-dvh">
+      {/*
+        MOBILE FIX: on mobile the root is pinned to the *visible* viewport
+        (fixed inset-0) instead of h-screen / 100vh, which is taller than the
+        visible area while Chrome's address bar + bottom bar are showing.
+        That mismatch let the document scroll, sliding the page under the
+        fixed header and bottom nav. From md: up, the original desktop
+        sizing (h-screen / h-dvh) is restored exactly.
+      */}
+      <div className="fixed inset-0 flex w-full overflow-hidden bg-background md:static md:inset-auto md:h-screen md:supports-[height:100dvh]:h-dvh">
         {/* 1. Left Sidebar (Takes full screen height on desktop) */}
         <UserSidebar
           sidebarOpen={leftSidebarOpen}
@@ -89,7 +97,7 @@ export default function UserDashboardLayout({
           </div>
 
           {/* Only this section scrolls */}
-          <main className={`relative flex-1 min-h-0 min-w-0 overflow-y-auto overscroll-contain px-4 scrollbar-hide lg:px-6 ${isChatPage ? "pb-6" : "pb-20 lg:pb-6"}`}>
+          <main className={`relative flex-1 min-h-0 min-w-0 overflow-y-auto overscroll-contain px-4 scrollbar-hide lg:px-6 ${isChatPage ? "pb-6" : "pb-24 lg:pb-6"}`}>
             {/* Fixed animated ambient shadows */}
             <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
               <div className="absolute -bottom-32 -right-32 h-[450px] w-[450px] animate-glow-secondary rounded-full bg-emerald-500/15 blur-[120px]" />

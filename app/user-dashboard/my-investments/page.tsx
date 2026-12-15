@@ -209,7 +209,7 @@ function InvestmentCard({ inv, onDelete, onRefresh }: { inv: Investment; onDelet
               {inv.status}
             </p>
           </div>
-          <h3 className="text-xl md:text-2xl font-extrabold text-white tracking-tight leading-none">
+          <h3 className="text-lg md:text-xl font-extrabold text-white tracking-tight leading-none">
             {inv.planName}
           </h3>
         </div>

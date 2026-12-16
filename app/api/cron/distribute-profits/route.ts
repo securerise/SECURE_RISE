@@ -64,7 +64,7 @@ export async function GET(request: NextRequest) {
             $set: { 
               lastProfitDate: now,
               updatedAt: now,
-              completionPercentage: Math.min(100, ((investment.daysPassed + 1) / investment.durationDays) * 100)
+              completionPercentage: Math.min(100, (((investment.daysPassed || 0) + 1) / investment.durationDays) * 100)
             }
           }
         );
@@ -93,7 +93,7 @@ export async function GET(request: NextRequest) {
               planName: investment.planName,
               dailyProfit: dailyProfit,
               totalProfit: investment.profitEarned + dailyProfit,
-              daysPassed: investment.daysPassed + 1,
+              daysPassed: (investment.daysPassed || 0) + 1,
               totalDays: investment.durationDays,
               accountBalance: updatedUser.accountBalance
             });
@@ -115,7 +115,7 @@ export async function GET(request: NextRequest) {
         investmentsProcessed++;
 
         // Check if investment should be marked as completed or expired
-        const updatedDaysPassed = investment.daysPassed + 1;
+        const updatedDaysPassed = (investment.daysPassed || 0) + 1;
         if (updatedDaysPassed >= investment.durationDays) {
           await db.collection<Investment>('investments').updateOne(
             { _id: investment._id },

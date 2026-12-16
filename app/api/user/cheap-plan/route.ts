@@ -158,7 +158,7 @@ export async function POST(request: NextRequest) {
     );
 
     // Process first ROI immediately
-    await processDailyROI(result.insertedId.toString());
+    await processDailyROI(result.insertedId.toString(), true);
 
     // Send cheap plan activation email
     try {
@@ -197,7 +197,7 @@ export async function POST(request: NextRequest) {
 }
 
 // Helper function to process daily ROI
-async function processDailyROI(investmentId: string) {
+async function processDailyROI(investmentId: string, force = false) {
   try {
     const { client } = await connectToDatabase();
     const db = client.db();
@@ -215,10 +215,11 @@ async function processDailyROI(investmentId: string) {
     const lastProfitDate = investment.lastProfitDate || investment.startDate;
     const daysSinceLastProfit = Math.floor((now.getTime() - lastProfitDate.getTime()) / (1000 * 60 * 60 * 24));
 
-    if (daysSinceLastProfit < 1) {
+    if (!force && daysSinceLastProfit < 1) {
       return; // Already processed today
     }
 
+    const daysPassed = investment.daysPassed || 0;
     const dailyProfit = (investment.investmentAmount * investment.roiRate) / 100;
     const profitHistoryEntry = {
       date: now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
@@ -239,7 +240,7 @@ async function processDailyROI(investmentId: string) {
           profitHistory: [...(investment.profitHistory || []), profitHistoryEntry],
           lastProfitDate: now,
           updatedAt: now,
-          completionPercentage: Math.min(100, ((investment.daysPassed + 1) / investment.durationDays) * 100)
+          completionPercentage: Math.min(100, ((daysPassed + 1) / investment.durationDays) * 100)
         }
       }
     );
@@ -261,7 +262,7 @@ async function processDailyROI(investmentId: string) {
       _id: new ObjectId(investmentId)
     });
 
-    if (updatedInvestment && updatedInvestment.daysPassed >= updatedInvestment.durationDays) {
+    if (updatedInvestment && (updatedInvestment.daysPassed || 0) >= updatedInvestment.durationDays) {
       await db.collection('investments').updateOne(
         { _id: new ObjectId(investmentId) },
         { 

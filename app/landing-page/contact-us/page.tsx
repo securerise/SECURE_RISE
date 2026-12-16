@@ -29,8 +29,8 @@ import { toast } from "sonner";
 const CONTACT = {
   hotline: {
     label: "Support Hotline",
-    value: "+234 805 848 3041",
-    href: "tel:+2348058483041",
+    value: "000 000 000 00",
+    href: "tel:00000000000",
   },
   telegram: {
     label: "Telegram Group",
@@ -39,8 +39,8 @@ const CONTACT = {
   },
   email: {
     label: "Email",
-    value: "shillmonger0@gmail.com",
-    href: "mailto:shillmonger0@gmail.com",
+    value: "securerise0@gmail.com",
+    href: "mailto:securerise0@gmail.com",
   },
 };
 

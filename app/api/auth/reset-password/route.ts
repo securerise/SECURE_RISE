@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
 
     // Connect to database
     const client = await clientPromise;
-    const db = client.db('secure-rise');
+    const db = client.db('SECURE_RISE');
     const usersCollection = db.collection('users');
 
     // Find user by email and reset token

@@ -5,7 +5,7 @@ import clientPromise from '@/lib/mongodb';
 export async function GET(request: NextRequest) {
   try {
     const client = await clientPromise;
-    const db = client.db('secure-rise');
+    const db = client.db('SECURE_RISE');
     
     // Fetch all KYC submissions
     const kycCollection = db.collection('kyc');

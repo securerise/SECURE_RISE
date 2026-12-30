@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
 
     // Connect to database
     const client = await clientPromise;
-    const db = client.db('secure-rise');
+    const db = client.db('SECURE_RISE');
 
     // Fetch redemption history
     const redemptions = await db.collection('xpredemptions')

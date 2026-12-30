@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
 
     // Connect to database
     const client = await clientPromise;
-    const db = client.db('secure-rise');
+    const db = client.db('SECURE_RISE');
     const userObjectId = new ObjectId(userId);
 
     // Fetch user data

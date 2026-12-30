@@ -39,7 +39,7 @@ export async function GET(request: NextRequest) {
 
     // Connect to database and fetch user XP
     const client = await clientPromise;
-    const db = client.db('secure-rise');
+    const db = client.db('SECURE_RISE');
     const userXpCollection = db.collection('userxp');
     
     let userXP = await userXpCollection.findOne({ userId: new ObjectId(userId) }) as UserXP;
@@ -122,7 +122,7 @@ export async function POST(request: NextRequest) {
 
     // Connect to database
     const client = await clientPromise;
-    const db = client.db('secure-rise');
+    const db = client.db('SECURE_RISE');
     const userXpCollection = db.collection('userxp');
     
     let userXP = await userXpCollection.findOne({ userId: new ObjectId(userId) }) as UserXP;

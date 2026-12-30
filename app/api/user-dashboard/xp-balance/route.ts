@@ -38,7 +38,7 @@ export async function GET(request: NextRequest) {
 
     // Connect to database
     const client = await clientPromise;
-    const db = client.db('secure-rise');
+    const db = client.db('SECURE_RISE');
     
     // Fetch user data for account balance
     const user = await db.collection('users').findOne({ _id: new ObjectId(userId) }) as User;

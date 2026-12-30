@@ -27,7 +27,7 @@ const getClient = () => {
   }
   return client;
 };
-const getDb = () => getClient().db('secure-rise');
+const getDb = () => getClient().db('SECURE_RISE');
 
 async function uploadToCloudinary(file: File, folder: string = 'kyc-documents'): Promise<string> {
   const buffer = await file.arrayBuffer();

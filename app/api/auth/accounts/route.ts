@@ -18,7 +18,7 @@ export async function GET(request: NextRequest) {
 
     // Get current user from database
     const client = await clientPromise;
-    const db = client.db('secure-rise');
+    const db = client.db('SECURE_RISE');
     const usersCollection = db.collection('users');
     
     const currentUser = await usersCollection.findOne({ _id: new ObjectId(authUser.userId) }) as User;

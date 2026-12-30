@@ -1,4 +1,5 @@
 const { MongoClient } = require('mongodb');
+require('dotenv').config({ path: '.env.local' });
 
 // Achievement definitions (same as in API)
 const ACHIEVEMENTS = [
@@ -393,7 +394,11 @@ async function checkAndUnlockAchievements(db, userId) {
 }
 
 async function initializeAchievements() {
-  const uri = 'mongodb+srv://codelab042:codelab042@chidera.2ffbe.mongodb.net/secure-rise';
+  const uri = process.env.MONGODB_URI;
+  if (!uri) {
+    console.error('MONGODB_URI not found in .env.local');
+    process.exit(1);
+  }
   const client = new MongoClient(uri);
   
   try {

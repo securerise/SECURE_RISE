@@ -1,5 +1,5 @@
 // Human-readable descriptions for known MongoDB collections in the
-// 'secure-rise' database. Used by the admin Danger Zone page so admins
+// 'SECURE_RISE' database. Used by the admin Danger Zone page so admins
 // understand what they are deleting. Unknown collections get a generic label.
 
 export const COLLECTION_DESCRIPTIONS: Record<string, string> = {

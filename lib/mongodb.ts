@@ -40,6 +40,6 @@ export default clientPromise;
 
 export const connectToDatabase = async () => {
   const client = await getClientPromise();
-  const db = client.db('secure-rise');
+  const db = client.db('SECURE_RISE');
   return db;
 };

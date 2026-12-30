@@ -20,7 +20,7 @@ export async function PUT(
     }
 
     const client = await clientPromise;
-    const db = client.db('secure-rise');
+    const db = client.db('SECURE_RISE');
     const kycCollection = db.collection('kyc');
 
     // Update KYC status

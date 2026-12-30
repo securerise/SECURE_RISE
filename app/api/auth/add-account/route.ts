@@ -53,7 +53,7 @@ export async function POST(request: NextRequest) {
 
     // Validate the credentials against the database
     const client = await clientPromise;
-    const db = client.db('secure-rise');
+    const db = client.db('SECURE_RISE');
     const usersCollection = db.collection('users');
     
     // Find user by email

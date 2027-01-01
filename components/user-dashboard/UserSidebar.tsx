@@ -61,7 +61,7 @@ const DIVIDER = "border-border dark:border-white/[0.07]";
 
 // Nav row base
 const NAV_ROW =
-  "group flex w-full items-center gap-3 border px-3 font-bold transition-colors duration-200 cursor-pointer " +
+  "group flex w-full items-center gap-3 border px-3 font-bold uppercase transition-colors duration-200 cursor-pointer " +
   TEXT;
 
 // Current page
@@ -178,7 +178,7 @@ export default function UserSidebar({
 
 
 
-  const topLink: NavLink = { name: "Dashboard Overview", icon: LayoutDashboard, href: `${basePath}/dashboard` };
+  const topLink: NavLink = { name: "My Dashboard", icon: LayoutDashboard, href: `${basePath}/dashboard` };
 
   const navSections: NavSection[] = [
     {
@@ -215,7 +215,7 @@ export default function UserSidebar({
           icon: Wallet,
           children: [
             { name: "Crypto Deposit", icon: BadgeDollarSign, href: `${basePath}/FUND_ACCOUNT/deposit` },
-            { name: "Gift Card Deposit", icon: Gift, href: `${basePath}/FUND_ACCOUNT/gift-card` },
+            // { name: "Gift Card Deposit", icon: Gift, href: `${basePath}/FUND_ACCOUNT/gift-card` },
           ],
         },
         {

@@ -53,6 +53,8 @@ const SECONDARY_BTN =
   "text-foreground font-semibold text-sm cursor-pointer transition-all " +
   "dark:border-white/15 dark:bg-white/[0.04] hover:bg-muted dark:hover:bg-white/[0.08]";
 
+const MIN_DEPOSIT = 300;
+
 const LABEL = "text-xs font-semibold text-muted-foreground";
 
 // Coin logo shown in the "Pay with" bar, keyed by the deposit route id
@@ -86,7 +88,7 @@ const MakePaymentPage = () => {
   const [qrCodeUrl, setQrCodeUrl] = useState("");
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [amount, setAmount] = useState("100");
+  const [amount, setAmount] = useState(String(MIN_DEPOSIT));
   const [showSuccess, setShowSuccess] = useState(false);
   const [depositData, setDepositData] = useState<any>(null);
   
@@ -140,6 +142,10 @@ const MakePaymentPage = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!(parseFloat(amount) >= MIN_DEPOSIT)) {
+      toast.error(`Minimum deposit is $${MIN_DEPOSIT}`);
+      return;
+    }
     if (!selectedFile) {
       toast.error('Please upload proof of transfer');
       return;
@@ -248,6 +254,9 @@ const MakePaymentPage = () => {
                 </p>
                 <p className={`text-lg sm:text-xl font-black tracking-tight ${ACCENT}`}>
                   ${parseFloat(amount).toLocaleString()}
+                </p>
+                <p className="text-[10px] font-medium text-muted-foreground dark:text-emerald-100/50">
+                  Minimum ${MIN_DEPOSIT}
                 </p>
               </div>
             </div>

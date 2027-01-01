@@ -46,7 +46,8 @@ const ROW_ONE = Array.from({ length: 10 }, (_, i) => i); // 0-9
 const ROW_TWO = Array.from({ length: 10 }, (_, i) => i + 10); // 10-19
 
 /** Seconds for one full loop. Higher = slower. */
-const LOOP_SECONDS = 70;
+const LOOP_SECONDS_MOBILE = 45; // cards are smaller, so a shorter loop keeps the pace
+const LOOP_SECONDS_DESKTOP = 70;
 
 const imgFor = (i: number) => `/PAYOUTS_IMG/pay${i + 1}.png`;
 
@@ -101,10 +102,7 @@ function MarqueeRow({ indexes, direction }: { indexes: number[]; direction: "lef
       }}
     >
       {/* The set is rendered twice; the track slides exactly half its width, then loops seamlessly. */}
-      <div
-        className={`flex w-max ${direction === "left" ? "sr-marquee-left" : "sr-marquee-right"}`}
-        style={{ animationDuration: `${LOOP_SECONDS}s` }}
-      >
+      <div className={`flex w-max ${direction === "left" ? "sr-marquee-left" : "sr-marquee-right"}`}>
         {[0, 1].map((copy) => (
           <div key={copy} className="flex" aria-hidden={copy === 1}>
             {indexes.map((idx) => (
@@ -120,7 +118,7 @@ function MarqueeRow({ indexes, direction }: { indexes: number[]; direction: "lef
 export default function PayoutsPage() {
   return (
     <main className="relative overflow-hidden bg-background">
-      {/* Marquee animation */}
+      {/* Marquee animation: runs on every screen size */}
       <style>{`
         @keyframes sr-scroll-left {
           from { transform: translate3d(0, 0, 0); }
@@ -132,12 +130,17 @@ export default function PayoutsPage() {
         }
         .sr-marquee-left,
         .sr-marquee-right {
+          animation-duration: ${LOOP_SECONDS_MOBILE}s;
           animation-timing-function: linear;
           animation-iteration-count: infinite;
           will-change: transform;
         }
         .sr-marquee-left  { animation-name: sr-scroll-left; }
         .sr-marquee-right { animation-name: sr-scroll-right; }
+        @media (min-width: 1024px) {
+          .sr-marquee-left,
+          .sr-marquee-right { animation-duration: ${LOOP_SECONDS_DESKTOP}s; }
+        }
         /* Pause on hover only for devices with a real hover pointer —
            on touch screens :hover sticks after the first tap and would
            freeze the marquee permanently. */
@@ -146,15 +149,6 @@ export default function PayoutsPage() {
           .sr-marquee:hover .sr-marquee-right {
             animation-play-state: paused;
           }
-        }
-        .sr-marquee:focus-within .sr-marquee-left,
-        .sr-marquee:focus-within .sr-marquee-right {
-          animation-play-state: paused;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .sr-marquee-left,
-          .sr-marquee-right { animation: none; }
-          .sr-marquee { overflow-x: auto; }
         }
       `}</style>
 

@@ -20,7 +20,7 @@ const plexMono = IBM_Plex_Mono({
 // Files live in /public — folder name is case-sensitive on Vercel.
 const HERO_VIDEOS = [
   "/SR_VIDEOS/sr1.mp4",
-  "/SR_VIDEOS/sr2.mp4",
+  // "/SR_VIDEOS/sr2.mp4",
   "/SR_VIDEOS/sr3.mp4",
   "/SR_VIDEOS/sr4.mp4",
 ];

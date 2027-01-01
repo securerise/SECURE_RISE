@@ -6,9 +6,6 @@ import {
   Wallet,
   ArrowUpRight,
   Building2,
-  Smartphone,
-  Landmark,
-  CreditCard,
   ShieldCheck,
   Loader2,
   CheckCircle2,
@@ -72,7 +69,7 @@ interface WithdrawMethod {
   id: MethodId;
   name: string;
   description: string;
-  icon: React.ElementType;
+  image: string;
 }
 
 interface BankTransferData {
@@ -112,25 +109,25 @@ const WITHDRAW_METHODS: WithdrawMethod[] = [
     id: "bank",
     name: "Bank Transfer",
     description: "Direct transfer to your bank account",
-    icon: Landmark,
+    image: "/PAYOUT_OPTIONS/banktransfer.png",
   },
   {
     id: "paypal",
     name: "PayPal",
     description: "Fast payout to your PayPal balance",
-    icon: Wallet,
+    image: "/PAYOUT_OPTIONS/paypal.png",
   },
   {
     id: "payoneer",
     name: "Payoneer",
     description: "Withdraw to your Payoneer account",
-    icon: CreditCard,
+    image: "/PAYOUT_OPTIONS/payoneer.png",
   },
   {
     id: "momo",
     name: "Mobile Money",
     description: "Send straight to your mobile wallet",
-    icon: Smartphone,
+    image: "/PAYOUT_OPTIONS/mobilemoney.png",
   },
 ];
 
@@ -245,8 +242,6 @@ function WithdrawMethodCard({
   selected: boolean;
   onClick: () => void;
 }) {
-  const Icon = method.icon;
-
   return (
     <button
       type="button"
@@ -262,11 +257,12 @@ function WithdrawMethodCard({
           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-100" />
         </div>
       )}
-      <div
-        className={`w-11 h-11 rounded-full flex items-center justify-center mb-4 ${GREEN_TILE}`}
-      >
-        <Icon className={`w-5 h-5 ${ACCENT}`} />
-      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={method.image}
+        alt={method.name}
+        className="w-11 h-11 rounded-2xl object-contain mb-4"
+      />
       <p className="text-sm font-bold tracking-tight text-foreground leading-none mb-1.5">
         {method.name}
       </p>

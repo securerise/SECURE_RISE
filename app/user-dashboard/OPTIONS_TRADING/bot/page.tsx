@@ -106,6 +106,21 @@ const ACCENT = "text-emerald-600 dark:text-emerald-300";
 const GREEN_TILE =
   "bg-emerald-900/10 dark:bg-[#0d3b2e] border border-emerald-500/20 dark:border-emerald-400/20";
 
+// Amber/gold tokens — used for the free Demo plan
+const AMBER_TILE =
+  "bg-amber-500/10 border border-amber-500/25 dark:bg-amber-400/10 dark:border-amber-400/25";
+
+const AMBER_ACCENT = "text-amber-600 dark:text-amber-300";
+
+const AMBER_BADGE =
+  "border-amber-500/25 bg-amber-500/10 text-amber-600 dark:text-amber-300";
+
+const AMBER_BTN =
+  "flex items-center justify-center gap-2 rounded-full border border-amber-300/60 " +
+  "bg-amber-300 text-amber-950 font-bold text-sm transition-all duration-200 cursor-pointer " +
+  "hover:bg-amber-200 hover:border-amber-200 active:scale-[0.98] " +
+  "disabled:opacity-50 disabled:cursor-not-allowed";
+
 const PRIMARY_BTN =
   "flex items-center justify-center gap-2 rounded-full border border-emerald-400/30 " +
   "bg-[#0d3b2e] text-emerald-100 font-bold text-sm transition-all duration-200 cursor-pointer " +
@@ -159,6 +174,7 @@ function PlanCard({
   features,
   badge,
   highlight,
+  tone = "emerald",
   children,
 }: {
   icon: React.ElementType;
@@ -169,27 +185,40 @@ function PlanCard({
   features: string[];
   badge?: string;
   highlight?: boolean;
+  tone?: "emerald" | "amber";
   children: React.ReactNode;
 }) {
+  const isAmber = tone === "amber";
+  const tile = isAmber ? AMBER_TILE : GREEN_TILE;
+  const accent = isAmber ? AMBER_ACCENT : ACCENT;
+
   return (
     <div
       className={`${CARD} flex flex-col p-5 ${
-        highlight ? "ring-1 ring-emerald-400/30 dark:border-t-emerald-400/50" : ""
+        highlight
+          ? isAmber
+            ? "ring-1 ring-amber-400/40 dark:border-t-amber-400/50 dark:bg-[linear-gradient(180deg,rgba(245,158,11,0.10)_0%,rgba(245,158,11,0.02)_35%,rgba(0,0,0,0)_60%)]"
+            : "ring-1 ring-emerald-400/30 dark:border-t-emerald-400/50"
+          : ""
       }`}
     >
       {/* Header: icon + name + badge */}
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <div
-            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${GREEN_TILE}`}
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${tile}`}
           >
-            <Icon className={`h-5 w-5 ${ACCENT}`} />
+            <Icon className={`h-5 w-5 ${accent}`} />
           </div>
           <h3 className="truncate text-base font-bold tracking-tight text-foreground">{name}</h3>
         </div>
         {badge && (
           <span
-            className={`shrink-0 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-semibold ${ACCENT}`}
+            className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${
+              isAmber
+                ? AMBER_BADGE
+                : "border-emerald-500/20 bg-emerald-500/10 text-emerald-600 dark:text-emerald-300"
+            }`}
           >
             {badge}
           </span>
@@ -200,7 +229,9 @@ function PlanCard({
 
       {/* Price block */}
       <div className={`${TILE} mt-4 px-4 py-3`}>
-        <p className="text-3xl font-extrabold leading-none tracking-tight text-foreground">{price}</p>
+        <p className={`text-3xl font-extrabold leading-none tracking-tight ${isAmber ? accent : "text-foreground"}`}>
+          {price}
+        </p>
         <p className="mt-1.5 text-xs text-muted-foreground">{priceNote}</p>
       </div>
 
@@ -209,9 +240,9 @@ function PlanCard({
         {features.map((f) => (
           <li key={f} className="flex items-start gap-2.5 text-[13px] leading-snug text-foreground/90">
             <span
-              className={`mt-px flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${GREEN_TILE}`}
+              className={`mt-px flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${tile}`}
             >
-              <Check className={`h-2.5 w-2.5 ${ACCENT}`} strokeWidth={3} />
+              <Check className={`h-2.5 w-2.5 ${accent}`} strokeWidth={3} />
             </span>
             {f}
           </li>
@@ -419,14 +450,19 @@ export default function TradingBotsPage() {
       <div className="w-full pt-4 md:pt-8 mb-8">
         <div className="mx-auto max-w-7xl space-y-6">
           {/* Header */}
-          <div className="flex flex-col gap-1">
-            <h1 className="text-xl font-extrabold tracking-tight text-foreground">Trading Bots</h1>
-            <div className="flex items-center gap-4">
-              <p className="text-sm text-muted-foreground sm:whitespace-nowrap">
-                Let the bot trade for you. Start free with the demo, go live when you are ready.
-              </p>
-              <div className="h-[1px] flex-1 bg-border dark:bg-white/[0.07]" />
+          <div className="flex flex-col gap-3">
+            <div className="flex items-center gap-3.5">
+              <div className={`flex h-11 w-11 items-center justify-center rounded-2xl ${GREEN_TILE}`}>
+                <Bot className={`h-5 w-5 ${ACCENT}`} />
+              </div>
+              <div>
+                <h1 className="text-xl font-extrabold tracking-tight text-foreground">Trading Bots</h1>
+                <p className="text-xs font-medium text-muted-foreground">
+                  Let the bot trade for you. Start free with the demo, go live when you are ready.
+                </p>
+              </div>
             </div>
+            <div className="h-[1px] bg-border dark:bg-white/[0.07]" />
           </div>
 
           {/* Quick stats */}
@@ -567,6 +603,9 @@ export default function TradingBotsPage() {
               tagline="Try the bot with virtual funds. No deposit needed."
               price="Free"
               priceNote="forever"
+              badge="100% free"
+              highlight
+              tone="amber"
               features={[
                 "Practise on virtual funds, zero risk",
                 "Trades the 2-second Volatility Indices",
@@ -584,7 +623,7 @@ export default function TradingBotsPage() {
                   <Check className="h-4 w-4" /> Activated · Open terminal
                 </Link>
               ) : (
-                <button onClick={activateDemo} disabled={activatingDemo} className={`${SECONDARY_BTN} w-full py-3`}>
+                <button onClick={activateDemo} disabled={activatingDemo} className={`${AMBER_BTN} w-full py-3`}>
                   {activatingDemo ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" /> Activating…

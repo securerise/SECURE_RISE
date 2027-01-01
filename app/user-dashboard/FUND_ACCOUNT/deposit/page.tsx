@@ -71,7 +71,8 @@ const PAYMENT_METHODS = [
   { name: "BNB BEP20", ticker: "BNB" },
 ];
 
-const QUICK_AMOUNTS = [50, 100, 250, 500, 1000];
+const MIN_DEPOSIT = 300;
+const QUICK_AMOUNTS = [300, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000];
 
 // Coin logo watermarks blended into the right edge of each asset button
 const LOGO_MAP: Record<string, string> = {
@@ -143,7 +144,7 @@ function StepHeader({ n, title, hint }: { n: string; title: string; hint?: strin
 
 const DepositPage = () => {
 
-  const [amount, setAmount] = useState("100");
+  const [amount, setAmount] = useState(String(MIN_DEPOSIT));
   const [selectedMethod, setSelectedMethod] = useState("USDT-TRC20");
   const [deposits, setDeposits] = useState<DepositRecord[]>([]);
   const [loading, setLoading] = useState(true);
@@ -195,7 +196,7 @@ const DepositPage = () => {
 
   // ── Derived (UI only) ──
   const amountNum = parseFloat(amount);
-  const amountValid = Number.isFinite(amountNum) && amountNum > 0;
+  const amountValid = Number.isFinite(amountNum) && amountNum >= MIN_DEPOSIT;
   const activeMethod = PAYMENT_METHODS.find((m) => m.name === selectedMethod) ?? PAYMENT_METHODS[0];
   const amountLabel = amountValid
     ? `$${amountNum.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
@@ -237,7 +238,7 @@ const DepositPage = () => {
                   id="deposit-amount"
                   type="number"
                   inputMode="decimal"
-                  min="0"
+                  min={String(MIN_DEPOSIT)}
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
                   aria-label="Deposit amount in USD"
@@ -267,6 +268,9 @@ const DepositPage = () => {
                     </button>
                   );
                 })}
+                <p className="w-full text-[11px] text-muted-foreground">
+                  Minimum deposit is ${MIN_DEPOSIT}.
+                </p>
               </div>
             </div>
 
@@ -366,7 +370,7 @@ const DepositPage = () => {
                   disabled
                   className={`${PRIMARY_BTN} mt-4 w-full cursor-not-allowed py-3.5 opacity-50`}
                 >
-                  Enter an amount to continue
+                  Minimum ${MIN_DEPOSIT} deposit required
                 </button>
               )}
               <p className="mt-3 text-center text-[11px] text-muted-foreground">

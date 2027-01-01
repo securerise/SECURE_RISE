@@ -25,9 +25,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (amount <= 0) {
+    if (!Number.isFinite(amount) || amount < 300) {
       return NextResponse.json(
-        { error: 'Amount must be greater than 0' },
+        { error: 'Minimum deposit amount is $300' },
         { status: 400 }
       );
     }

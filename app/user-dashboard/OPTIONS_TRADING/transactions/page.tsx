@@ -11,6 +11,7 @@ import {
   ArrowDownRight,
   Receipt,
 } from "lucide-react";
+import StatChangeBadge from "@/components/user-dashboard/StatChangeBadge";
 
 // ─── DESIGN TOKENS (same family as gift-member / my-investments) ─────────────
 const CARD =
@@ -126,18 +127,30 @@ function StatCard({
   icon: Icon,
   value,
   label,
+  changePercent,
 }: {
   icon: React.ElementType;
   value: string;
   label: string;
+  changePercent?: number;
 }) {
   return (
     <div className={`${CARD} group px-5 py-3 transition-colors hover:border-emerald-400/40`}>
-      <div className={`inline-flex w-fit rounded-lg p-2 ${GREEN_TILE}`}>
-        <Icon className={`w-4 h-4 ${ACCENT}`} />
+      {/* TOP: Label + Icon */}
+      <div className="flex items-center justify-between mb-2">
+        <p className="text-xs font-medium text-muted-foreground">{label}</p>
+        <div className={`${GREEN_TILE} w-8 h-8 rounded-full flex items-center justify-center`}>
+          <Icon className={`w-4 h-4 ${ACCENT}`} />
+        </div>
       </div>
-      <p className="text-lg font-extrabold tracking-tight mt-1 text-foreground">{value}</p>
-      <p className="text-xs font-medium text-muted-foreground">{label}</p>
+
+      {/* CENTER: Value */}
+      <div className="mb-2">
+        <p className="text-xl font-extrabold tracking-tight text-foreground">{value}</p>
+      </div>
+
+      {/* BOTTOM: Percentage Indicator */}
+      <StatChangeBadge changePercent={changePercent} />
     </div>
   );
 }
@@ -269,11 +282,20 @@ export default function TransactionsPage() {
     };
   }, []);
 
+  const [changes, setChanges] = useState<Record<string, number>>({});
+
   // Fetch all transactions for the selected mode (paginated, capped).
   useEffect(() => {
     if (!mode) return;
     let cancelled = false;
     setLoading(true);
+    (async () => {
+      try {
+        const pcRes = await fetch(`/api/user-dashboard/period-change?accountType=${mode}`);
+        const pcJson = await pcRes.json();
+        if (!cancelled && pcJson.success) setChanges(pcJson.changes || {});
+      } catch { /* badge data is optional */ }
+    })();
     (async () => {
       try {
         const all: Tx[] = [];
@@ -321,15 +343,16 @@ export default function TransactionsPage() {
   );
 
   const stats = [
-    { label: "Total Trades", value: String(transactions.length), icon: Receipt },
-    { label: "Win Rate", value: `${fmt(winRate, 1)}%`, icon: TrendingUp },
+    { label: "Total Trades", value: String(transactions.length), icon: Receipt, changePercent: changes.tradesCount ?? 0 },
+    { label: "Win Rate", value: `${fmt(winRate, 1)}%`, icon: TrendingUp, changePercent: changes.tradesWinRate ?? 0 },
     {
       label: "Net Profit/Loss",
       value: `${netPL >= 0 ? "+" : ""}${fmt(netPL)} USD`,
       icon: netPL >= 0 ? ArrowUpRight : ArrowDownRight,
+      changePercent: changes.tradesNetPL ?? 0,
     },
-    { label: "Won / Lost", value: `${won} / ${lost}`, icon: History },
-    { label: "Total Staked", value: `${fmt(totalStaked)} USD`, icon: Wallet },
+    { label: "Won / Lost", value: `${won} / ${lost}`, icon: History, changePercent: changes.tradesClosed ?? 0 },
+    { label: "Total Staked", value: `${fmt(totalStaked)} USD`, icon: Wallet, changePercent: changes.tradesStaked ?? 0 },
   ];
 
   return (
@@ -368,7 +391,7 @@ export default function TransactionsPage() {
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
           {stats.map((s, i) => (
-            <StatCard key={i} icon={s.icon} value={s.value} label={s.label} />
+            <StatCard key={i} icon={s.icon} value={s.value} label={s.label} changePercent={s.changePercent} />
           ))}
         </div>
 

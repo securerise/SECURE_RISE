@@ -15,6 +15,7 @@ import {
   Wallet,
   Receipt,
 } from "lucide-react";
+import StatChangeBadge from "@/components/user-dashboard/StatChangeBadge";
 
 // ─── DESIGN TOKENS (same family as OPTIONS_TRADING/transactions) ─────────────
 const CARD =
@@ -188,20 +189,30 @@ function StatCard({
   icon: Icon,
   value,
   label,
+  changePercent,
 }: {
   icon: React.ElementType;
   value: string;
   label: string;
+  changePercent?: number;
 }) {
   return (
     <div className={`${CARD} group px-5 py-3 transition-colors hover:border-emerald-400/40`}>
-      <div className={`inline-flex w-fit rounded-lg p-2 ${GREEN_TILE}`}>
-        <Icon className={`w-4 h-4 ${ACCENT}`} />
+      {/* TOP: Label + Icon */}
+      <div className="flex items-center justify-between mb-2">
+        <p className="text-xs font-medium text-muted-foreground">{label}</p>
+        <div className={`${GREEN_TILE} w-8 h-8 rounded-full flex items-center justify-center`}>
+          <Icon className={`w-4 h-4 ${ACCENT}`} />
+        </div>
       </div>
-      <p className="text-lg font-extrabold tracking-tight mt-1 text-foreground">
-        {value}
-      </p>
-      <p className="text-xs font-medium text-muted-foreground">{label}</p>
+
+      {/* CENTER: Value */}
+      <div className="mb-2">
+        <p className="text-xl font-extrabold tracking-tight text-foreground">{value}</p>
+      </div>
+
+      {/* BOTTOM: Percentage Indicator */}
+      <StatChangeBadge changePercent={changePercent} />
     </div>
   );
 }
@@ -346,6 +357,7 @@ export default function TransactionsPage() {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
+  const [changes, setChanges] = useState<Record<string, number>>({});
 
   useEffect(() => {
     const fetchData = async () => {
@@ -381,6 +393,12 @@ export default function TransactionsPage() {
           `/api/user-dashboard/other-withdrawals?userId=${userResult.user.id}`
         );
         const otherWithdrawalsResult = await otherWithdrawalsResponse.json();
+
+        const periodResponse = await fetch("/api/user-dashboard/period-change");
+        const periodResult = await periodResponse.json();
+        if (periodResult.success) {
+          setChanges(periodResult.changes || {});
+        }
 
         const allTransactions: Transaction[] = [];
         const toTime = (raw: any): number => {
@@ -608,11 +626,11 @@ export default function TransactionsPage() {
   ).length;
 
   const stats = [
-    { label: "Total Transactions", value: String(transactions.length), icon: Receipt },
-    { label: "Money In", value: `+${fmt(totalIn)}`, icon: ArrowDownCircle },
-    { label: "Money Out", value: `-${fmt(totalOut)}`, icon: ArrowUpRight },
-    { label: "Pending", value: String(pendingCount), icon: Clock },
-    { label: "Completed", value: String(completedCount), icon: CheckCircle2 },
+    { label: "Total Transactions", value: String(transactions.length), icon: Receipt, changePercent: changes.transactionsCount ?? 0 },
+    { label: "Money In", value: `+${fmt(totalIn)}`, icon: ArrowDownCircle, changePercent: changes.totalDeposit ?? 0 },
+    { label: "Money Out", value: `-${fmt(totalOut)}`, icon: ArrowUpRight, changePercent: changes.totalWithdrawal ?? 0 },
+    { label: "Pending", value: String(pendingCount), icon: Clock, changePercent: 0 },
+    { label: "Completed", value: String(completedCount), icon: CheckCircle2, changePercent: 0 },
   ];
 
   // ─── Pagination ─────────────────────────────────────────────────────────────
@@ -659,7 +677,7 @@ export default function TransactionsPage() {
         {/* ── Stats ── */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
           {stats.map((s, i) => (
-            <StatCard key={i} icon={s.icon} value={s.value} label={s.label} />
+            <StatCard key={i} icon={s.icon} value={s.value} label={s.label} changePercent={s.changePercent} />
           ))}
         </div>
 

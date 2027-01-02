@@ -20,6 +20,7 @@ import {
   Layers,
   Gift,
 } from "lucide-react";
+import StatChangeBadge from "@/components/user-dashboard/StatChangeBadge";
 
 // ─── PLAN CONFIG ─────────────────────────────────────────────────────────────
 const LIVE_PLANS = {
@@ -323,6 +324,7 @@ export default function TradingBotsPage() {
   const [purchasePlan, setPurchasePlan] = useState<LivePlanKey>("standard");
   const [purchasing, setPurchasing] = useState(false);
   const [successOpen, setSuccessOpen] = useState(false);
+  const [changes, setChanges] = useState<Record<string, number>>({});
 
   const fetchState = useCallback(async () => {
     try {
@@ -349,6 +351,10 @@ export default function TradingBotsPage() {
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- initial data fetch
     fetchState();
+    fetch("/api/user-dashboard/period-change")
+      .then((r) => r.json())
+      .then((d) => { if (d.success) setChanges(d.changes || {}); })
+      .catch(() => {});
   }, [fetchState]);
 
   // ── Derived ──
@@ -472,34 +478,48 @@ export default function TradingBotsPage() {
                 label: "Available Balance",
                 value: `$${fmtCompact(balance)}`,
                 icon: Wallet,
+                changePercent: changes.accountBalance ?? 0,
               },
               {
                 label: "Active Bot",
                 value: liveActive ? "Live bot" : demoActivated ? "Demo bot" : "None",
                 icon: Bot,
+                changePercent: 0,
               },
               {
                 label: "Time Remaining",
                 value: liveActive ? `${daysLeft} days` : "Unlimited",
                 icon: Clock,
+                changePercent: 0,
               },
               {
                 label: "Plans Available",
                 value: "3",
                 icon: Layers,
+                changePercent: 0,
               },
             ].map((stat, i) => (
               <div
                 key={i}
                 className={`${CARD} px-5 py-3 transition-colors hover:border-emerald-400/40`}
               >
-                <div className={`inline-flex w-fit p-2 rounded-xl ${GREEN_TILE}`}>
-                  <stat.icon className={`w-5 h-5 ${ACCENT}`} />
+                {/* TOP: Label + Icon */}
+                <div className="flex items-center justify-between mb-2">
+                  <p className="text-xs font-medium text-muted-foreground">{stat.label}</p>
+                  <div className={`${GREEN_TILE} w-8 h-8 rounded-full flex items-center justify-center`}>
+                    <stat.icon className={`w-4 h-4 ${ACCENT}`} />
+                  </div>
                 </div>
-                <p className="text-lg font-extrabold tracking-tight text-foreground mt-1">
-                  {stat.value}
-                </p>
-                <p className="text-xs font-medium text-muted-foreground">{stat.label}</p>
+
+                {/* CENTER: Value */}
+                <div className="mb-2">
+                  <p className="text-xl font-extrabold tracking-tight text-foreground">
+                    {stat.value}
+                  </p>
+                </div>
+
+                {/* BOTTOM: Percentage Indicator */}
+                <StatChangeBadge changePercent={stat.changePercent} />
               </div>
             ))}
           </div>

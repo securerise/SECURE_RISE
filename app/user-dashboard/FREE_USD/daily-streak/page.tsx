@@ -18,6 +18,7 @@ import {
   PartyPopper,
   AlertTriangle,
 } from "lucide-react";
+import StatChangeBadge from "@/components/user-dashboard/StatChangeBadge";
 
 // ─── DESIGN TOKENS (same family as gift-member / my-investments) ─────────────
 const CARD =
@@ -241,11 +242,16 @@ const DailyStreakPage = () => {
   const [loading, setLoading] = useState(true);
   const [claiming, setClaiming] = useState(false);
   const [currentMonthOffset, setCurrentMonthOffset] = useState(0);
+  const [changes, setChanges] = useState<Record<string, number>>({});
   const today = new Date();
 
   // Fetch user XP data
   useEffect(() => {
     fetchUserXP();
+    fetch("/api/user-dashboard/period-change")
+      .then((r) => r.json())
+      .then((d) => { if (d.success) setChanges(d.changes || {}); })
+      .catch(() => {});
   }, []);
 
   const fetchUserXP = async () => {
@@ -334,30 +340,35 @@ const DailyStreakPage = () => {
       value: `${totalXP.toLocaleString()}`,
       unit: "XP",
       icon: Coins,
+      changePercent: changes.xpEarned ?? 0,
     },
     {
       label: "Current Streak",
       value: `${userXP?.currentStreak || 0}`,
       unit: "Days",
       icon: Flame,
+      changePercent: 0,
     },
     {
       label: "Total Completed",
       value: `${completedCount}`,
       unit: "Days",
       icon: CheckCircle2,
+      changePercent: changes.streakClaims ?? 0,
     },
     {
       label: "Days Missed",
       value: `${missedCount}`,
       unit: "Days",
       icon: XCircle,
+      changePercent: 0,
     },
     {
       label: "Ahead to Claim",
       value: `${upcomingCount}`,
       unit: "Days",
       icon: Target,
+      changePercent: 0,
     },
   ];
 
@@ -390,16 +401,26 @@ const DailyStreakPage = () => {
                   key={i}
                   className={`${CARD} group px-5 py-3 transition-colors hover:border-emerald-400/40`}
                 >
-                  <div className={`inline-flex w-fit rounded-lg p-2 ${GREEN_TILE}`}>
-                    <s.icon className={`w-4 h-4 ${ACCENT}`} />
+                  {/* TOP: Label + Icon */}
+                  <div className="flex items-center justify-between mb-2">
+                    <p className="text-xs font-medium text-muted-foreground">{s.label}</p>
+                    <div className={`${GREEN_TILE} w-8 h-8 rounded-full flex items-center justify-center`}>
+                      <s.icon className={`w-4 h-4 ${ACCENT}`} />
+                    </div>
                   </div>
-                  <p className="text-lg font-extrabold tracking-tight mt-1 text-foreground">
-                    {s.value}
-                    <span className="text-xs font-medium text-muted-foreground ml-1.5">
-                      {s.unit}
-                    </span>
-                  </p>
-                  <p className="text-xs font-medium text-muted-foreground">{s.label}</p>
+
+                  {/* CENTER: Value */}
+                  <div className="mb-2">
+                    <p className="text-xl font-extrabold tracking-tight text-foreground">
+                      {s.value}
+                      <span className="text-xs font-medium text-muted-foreground ml-1.5">
+                        {s.unit}
+                      </span>
+                    </p>
+                  </div>
+
+                  {/* BOTTOM: Percentage Indicator */}
+                  <StatChangeBadge changePercent={s.changePercent} />
                 </div>
               ))}
             </div>

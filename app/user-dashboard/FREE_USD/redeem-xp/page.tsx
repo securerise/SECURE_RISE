@@ -13,6 +13,7 @@ import {
   CheckCircle2,
   ChevronDown,
 } from "lucide-react";
+import StatChangeBadge from "@/components/user-dashboard/StatChangeBadge";
 
 // ─── DESIGN TOKENS (same family as gift-member / my-investments) ─────────────
 const CARD =
@@ -98,6 +99,7 @@ const DailyStreakPage = () => {
 
   const [selectedXPType, setSelectedXPType] = useState<XPType>("daily");
   const [xpInput, setXpInput] = useState<string>("");
+  const [changes, setChanges] = useState<Record<string, number>>({});
 
   const selectedPool = XP_POOLS.find((p) => p.type === selectedXPType)!;
   const currentMaxXP =
@@ -133,6 +135,10 @@ const DailyStreakPage = () => {
       }
     };
     fetchBalanceData();
+    fetch("/api/user-dashboard/period-change")
+      .then((r) => r.json())
+      .then((d) => { if (d.success) setChanges(d.changes || {}); })
+      .catch(() => {});
   }, []);
 
   const handleSetMax = () => setXpInput(currentMaxXP.toString());
@@ -189,24 +195,28 @@ const DailyStreakPage = () => {
       value: `$${formatNumber(balances.usdtBalance)}`,
       sub: "USDT",
       icon: Wallet,
+      changePercent: changes.accountBalance ?? 0,
     },
     {
       label: "Daily XP",
       value: formatNumber(balances.dailyXP),
       sub: "XP",
       icon: Flame,
+      changePercent: changes.xpEarned ?? 0,
     },
     {
       label: "Achievement XP",
       value: formatNumber(balances.achievementXP),
       sub: "XP",
       icon: Trophy,
+      changePercent: 0,
     },
     {
       label: "Referral XP",
       value: formatNumber(balances.referralXP),
       sub: "XP",
       icon: Users,
+      changePercent: 0,
     },
   ];
 
@@ -249,14 +259,24 @@ const DailyStreakPage = () => {
                   key={i}
                   className={`${CARD} group px-5 py-3 transition-colors hover:border-emerald-400/40`}
                 >
-                  <div className={`inline-flex w-fit rounded-lg p-2 ${GREEN_TILE}`}>
-                    <card.icon className={`w-4 h-4 ${ACCENT}`} />
+                  {/* TOP: Label + Icon */}
+                  <div className="flex items-center justify-between mb-2">
+                    <p className="text-xs font-medium text-muted-foreground">{card.label}</p>
+                    <div className={`${GREEN_TILE} w-8 h-8 rounded-full flex items-center justify-center`}>
+                      <card.icon className={`w-4 h-4 ${ACCENT}`} />
+                    </div>
                   </div>
-                  <p className="text-lg font-extrabold tracking-tight mt-1 text-foreground">
-                    {card.value}
-                    <span className="text-xs font-medium text-muted-foreground ml-1.5">{card.sub}</span>
-                  </p>
-                  <p className="text-xs font-medium text-muted-foreground">{card.label}</p>
+
+                  {/* CENTER: Value */}
+                  <div className="mb-2">
+                    <p className="text-xl font-extrabold tracking-tight text-foreground">
+                      {card.value}
+                      <span className="text-xs font-medium text-muted-foreground ml-1.5">{card.sub}</span>
+                    </p>
+                  </div>
+
+                  {/* BOTTOM: Percentage Indicator */}
+                  <StatChangeBadge changePercent={card.changePercent} />
                 </div>
               ))}
             </div>

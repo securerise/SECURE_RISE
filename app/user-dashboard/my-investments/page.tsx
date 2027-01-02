@@ -21,6 +21,7 @@ import {
 import { toast } from "sonner";
 
 import { InvestmentSlidePanel } from "@/components/user-dashboard/InvestmentSlidePanel";
+import StatChangeBadge from "@/components/user-dashboard/StatChangeBadge";
 
 import Link from "next/link";
 
@@ -490,9 +491,14 @@ export default function MyInvestmentsPage() {
   const [investments, setInvestments] = useState<Investment[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [showSlidePanel, setShowSlidePanel] = useState(false);
+  const [changes, setChanges] = useState<Record<string, number>>({});
 
   useEffect(() => {
     fetchInvestments();
+    fetch("/api/user-dashboard/period-change")
+      .then((r) => r.json())
+      .then((d) => { if (d.success) setChanges(d.changes || {}); })
+      .catch(() => {});
   }, []);
 
   const fetchInvestments = async () => {
@@ -529,16 +535,19 @@ export default function MyInvestmentsPage() {
       label: "Total Invested",
       value: `$${formatCompactNumber(investments.reduce((sum, inv) => sum + inv.investmentAmount, 0))}`,
       icon: Briefcase,
+      changePercent: changes.investedTotal ?? 0,
     },
     {
       label: "Cumulative ROI",
       value: `$${formatCompactNumber(investments.reduce((sum, inv) => sum + inv.profitEarned, 0))}`,
       icon: TrendingUp,
+      changePercent: changes.totalProfits ?? 0,
     },
     {
       label: "Active Nodes",
       value: investments.filter((i) => i.status === "active").length.toString(),
       icon: ShieldCheck,
+      changePercent: 0,
     },
     {
       label: "Completed",
@@ -546,6 +555,7 @@ export default function MyInvestmentsPage() {
         .filter((i) => i.status === "completed")
         .length.toString(),
       icon: ArrowUpRight,
+      changePercent: 0,
     },
   ];
 
@@ -601,20 +611,25 @@ export default function MyInvestmentsPage() {
               key={i}
               className={`${CARD} px-5 py-3 cursor-pointer hover:border-emerald-400/40 transition-colors group`}
             >
-              {/* Icon container */}
-              <div
-                className={`inline-flex w-fit p-2 rounded-xl ${GREEN_TILE} transition-colors group-hover:border-emerald-400/50`}
-              >
-                <stat.icon className={`w-5 h-5 ${ACCENT}`} />
+              {/* TOP: Label + Icon */}
+              <div className="flex items-center justify-between mb-2">
+                <p className="text-xs font-medium text-muted-foreground">
+                  {stat.label}
+                </p>
+                <div className={`${GREEN_TILE} w-8 h-8 rounded-full flex items-center justify-center transition-colors group-hover:border-emerald-400/50`}>
+                  <stat.icon className={`w-4 h-4 ${ACCENT}`} />
+                </div>
               </div>
 
-              <p className="text-xl font-extrabold tracking-tight text-foreground mt-1">
-                {stat.value}
-              </p>
+              {/* CENTER: Value */}
+              <div className="mb-2">
+                <p className="text-xl font-extrabold tracking-tight text-foreground">
+                  {stat.value}
+                </p>
+              </div>
 
-              <p className="text-xs font-medium text-muted-foreground">
-                {stat.label}
-              </p>
+              {/* BOTTOM: Percentage Indicator */}
+              <StatChangeBadge changePercent={stat.changePercent} />
             </div>
           ))}
         </div>

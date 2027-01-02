@@ -58,6 +58,8 @@ export default function UserOverviewPage() {
     totalDeposit: 0,
   });
 
+  const [changePercent, setChangePercent] = useState<Record<string, number>>({});
+
   const [tradingBalances, setTradingBalances] = useState({
     demo: 0,
     live: 0,
@@ -91,6 +93,9 @@ export default function UserOverviewPage() {
             totalWithdrawal: financialResult.financialData.totalWithdrawal,
             totalDeposit: financialResult.financialData.totalDeposit,
           });
+          if (financialResult.changePercent) {
+            setChangePercent(financialResult.changePercent);
+          }
         }
 
         const balancesResult = await balancesResponse.json();
@@ -117,36 +122,42 @@ export default function UserOverviewPage() {
       value: financialData.accountBalance,
       icon: Wallet,
       link: "/user-dashboard/transactions",
+      changePercent: changePercent.accountBalance ?? 0,
     },
     {
-      label: "Demo Trading Balance",
+      label: "Demo Trading",
       value: tradingBalances.demo,
       icon: FlaskConical,
       link: "/user-dashboard/OPTIONS_TRADING/portfolio",
+      changePercent: changePercent.demoTrading ?? 0,
     },
     {
-      label: "Live Trading Balance",
+      label: "Live Trading",
       value: tradingBalances.live,
       icon: Zap,
       link: "/user-dashboard/OPTIONS_TRADING/portfolio",
+      changePercent: changePercent.liveTrading ?? 0,
     },
     {
-      label: "Total Investments P/L",
+      label: "Investments P/L",
       value: financialData.totalProfits,
       icon: TrendingUp,
       link: "/user-dashboard/analytics",
+      changePercent: changePercent.totalProfits ?? 0,
     },
     {
-      label: "Total Deposits",
+      label: "Deposits",
       value: financialData.totalDeposit,
       icon: ArrowDownCircle,
       link: "/user-dashboard/transactions",
+      changePercent: changePercent.totalDeposit ?? 0,
     },
     {
-      label: "Total Withdrawals",
+      label: "Withdrawals",
       value: financialData.totalWithdrawal,
       icon: ArrowUpRight,
       link: "/user-dashboard/transactions",
+      changePercent: changePercent.totalWithdrawal ?? 0,
     },
   ];
 
@@ -175,37 +186,71 @@ export default function UserOverviewPage() {
       </section>
 
 
-      {/* Stats Grid */}
-      <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-        {moneyStats.map((stat) => (
-          <Link
-            key={stat.label}
-            href={stat.link}
-            className={`${CARD} p-4 group hover:border-emerald-500/40 transition-all`}
-          >
-            <div className="flex items-center justify-between mb-2">
-              <div className={`${GREEN_TILE} w-9 h-9`}>
-                <stat.icon className={`w-4 h-4 ${ACCENT}`} />
-              </div>
-            </div>
-            <p className="text-lg font-extrabold tracking-tight">
-              {loading ? (
-                <span className="block h-6 w-16 bg-muted rounded animate-pulse"></span>
-              ) : (
-                `$${formatNumber(stat.value)}`
-              )}
+      
+{/* Money Stats Grid */}
+<section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+  {moneyStats.map((stat) => {
+    const percentage = stat.changePercent ?? 0;
+    const isPositive = percentage > 0;
+
+    return (
+      <Link
+        key={stat.label}
+        href={stat.link}
+        className={`${CARD} p-4 rounded-2xl group hover:border-emerald-500/40 transition-all duration-300`}
+      >
+        {/* TOP: Label + Icon */}
+        <div className="flex items-center justify-between mb-2">
+          <p className="text-xs font-medium text-muted-foreground">
+            {stat.label}
+          </p>
+
+          <div className={`${GREEN_TILE} w-8 h-8 rounded-full flex items-center justify-center`}>
+            <stat.icon className={`w-4 h-4 ${ACCENT}`} />
+          </div>
+        </div>
+
+        {/* CENTER: Money Amount */}
+        <div className="mb-2">
+          {loading ? (
+            <span className="block h-8 w-24 bg-muted rounded animate-pulse" />
+          ) : (
+            <p className="text-xl font-extrabold tracking-tight">
+              ${formatNumber(stat.value)}
             </p>
-            {!loading && currency !== "USD" && !currencyLoading && (
-              <p className="text-[11px] font-medium text-emerald-500 mt-0.5">
-                {formatNumber(stat.value * exchangeRate)} {currency}
-              </p>
-            )}
-            <p className="text-xs text-muted-foreground font-medium">
-              {stat.label}
+          )}
+
+          {!loading && currency !== "USD" && !currencyLoading && (
+            <p className="text-[11px] font-medium text-muted-foreground mt-1">
+              {formatNumber(stat.value * exchangeRate)} {currency}
             </p>
-          </Link>
-        ))}
-      </section>
+          )}
+        </div>
+
+        {/* BOTTOM: Percentage Indicator */}
+        {!loading && (
+          <div className="flex justify-between items-center gap-2">
+            <span
+              className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold ${
+                isPositive
+                  ? "text-emerald-500 bg-emerald-500/10"
+                  : "text-red-500 bg-red-500/10"
+              }`}
+            >
+              {isPositive ? "↗" : "↘"}
+              {Math.abs(percentage).toFixed(1)}%
+            </span>
+
+            <span className="text-[10px] text-muted-foreground font-medium">
+              vs prev week
+            </span>
+          </div>
+        )}
+      </Link>
+    );
+  })}
+</section>
+
 
       {/* Promo / Info Row */}
       <div className="lg:flex lg:items-start grid grid-cols-1 gap-8">

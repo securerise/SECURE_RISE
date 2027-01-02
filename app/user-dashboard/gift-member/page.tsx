@@ -18,6 +18,7 @@ import {
   ArrowRight,
   ArrowLeft,
 } from "lucide-react";
+import StatChangeBadge from "@/components/user-dashboard/StatChangeBadge";
 
 const montserrat = Montserrat({ subsets: ["latin"], weight: ["700", "800", "900"] });
 
@@ -103,18 +104,30 @@ function StatCard({
   icon: Icon,
   value,
   label,
+  changePercent,
 }: {
   icon: React.ElementType;
   value: string;
   label: string;
+  changePercent?: number;
 }) {
   return (
     <div className={`${CARD} group px-5 py-3 transition-colors dark:hover:border-t-emerald-400/50`}>
-      <div className={`inline-flex w-fit rounded-lg p-2 ${GREEN_TILE}`}>
-        <Icon className={`w-4 h-4 ${ACCENT}`} />
+      {/* TOP: Label + Icon */}
+      <div className="flex items-center justify-between mb-2">
+        <p className="text-xs font-medium text-muted-foreground">{label}</p>
+        <div className={`${GREEN_TILE} w-8 h-8 rounded-full flex items-center justify-center`}>
+          <Icon className={`w-4 h-4 ${ACCENT}`} />
+        </div>
       </div>
-      <p className="text-xl font-extrabold tracking-tight mt-1 text-foreground">{value}</p>
-      <p className="text-xs font-medium text-muted-foreground">{label}</p>
+
+      {/* CENTER: Value */}
+      <div className="mb-2">
+        <p className="text-xl font-extrabold tracking-tight text-foreground">{value}</p>
+      </div>
+
+      {/* BOTTOM: Percentage Indicator */}
+      <StatChangeBadge changePercent={changePercent} />
     </div>
   );
 }
@@ -300,6 +313,7 @@ export default function GiftUserPage() {
   const [giftHistory, setGiftHistory] = useState<any[]>([]);
   const [loadingHistory, setLoadingHistory] = useState(false);
   const [loadingBalance, setLoadingBalance] = useState(true);
+  const [changes, setChanges] = useState<Record<string, number>>({});
 
   const formatNumber = (num: number) => {
     if (num >= 1000000000) {
@@ -363,6 +377,14 @@ export default function GiftUserPage() {
       }
     };
     fetchGiftHistory();
+  }, []);
+
+  // Fetch week-over-week change stats
+  useEffect(() => {
+    fetch("/api/user-dashboard/period-change")
+      .then((r) => r.json())
+      .then((d) => { if (d.success) setChanges(d.changes || {}); })
+      .catch(() => {});
   }, []);
 
   // Debounced search
@@ -498,10 +520,10 @@ export default function GiftUserPage() {
             <StatsSkeleton />
           ) : (
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <StatCard icon={Wallet} value={`$${formatNumber(balance)}`} label="Available Balance" />
-              <StatCard icon={Gift} value={`$${formatNumber(giftPercents)}`} label="Total Earnings" />
-              <StatCard icon={Users} value={String(giftHistory.length)} label="Gifted Members" />
-              <StatCard icon={DollarSign} value={`$${formatNumber(totalGifted)}`} label="Amount Spent" />
+              <StatCard icon={Wallet} value={`$${formatNumber(balance)}`} label="Available Balance" changePercent={changes.accountBalance ?? 0} />
+              <StatCard icon={Gift} value={`$${formatNumber(giftPercents)}`} label="Total Earnings" changePercent={changes.giftsReceivedAmount ?? 0} />
+              <StatCard icon={Users} value={String(giftHistory.length)} label="Gifted Members" changePercent={changes.giftsSentCount ?? 0} />
+              <StatCard icon={DollarSign} value={`$${formatNumber(totalGifted)}`} label="Amount Spent" changePercent={changes.giftsSentAmount ?? 0} />
             </div>
           )}
 

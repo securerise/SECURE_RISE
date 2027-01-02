@@ -42,7 +42,7 @@ const GREEN_TILE =
 
 // ─── Constants ──────────────────────────────────────────────────────────────
 
-const LOGO_URL = "https://i.postimg.cc/0NK6BRV6/favicon-ico.png";
+const LOGO_URL = "/favicon.ico";
 
 const PRIORITIES = ["Normal", "Urgent"];
 const ATTACH_OPTIONS = ["Screenshot", "Document", "Transaction ID"];
@@ -116,7 +116,7 @@ function LogoOrb({ size = 72 }: { size?: number }) {
       <motion.img
         src={LOGO_URL}
         alt="Logo"
-        className="relative rounded-full shadow-2xl"
+        className="relative shadow-2xl"
         style={{ width: size, height: size }}
         animate={{ scale: [1, 1.08, 1] }}
         transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
@@ -339,7 +339,7 @@ function MessageBubble({ message }: { message: ChatMessage }) {
 function TypingIndicator() {
   return (
     <div className="flex items-end gap-2.5">
-      <img src={LOGO_URL} alt="Support" className="w-7 h-7 rounded-full shrink-0" />
+      <img src={LOGO_URL} alt="Support" className="w-7 h-7 shrink-0" />
       <div className={`${TILE} rounded-2xl rounded-bl-sm px-4 py-3 flex items-center gap-1`}>
         {[0, 1, 2].map((i) => (
           <motion.span
@@ -487,7 +487,7 @@ export default function SupportChatPage() {
                         <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-muted-foreground">
                           Welcome Back
                         </p>
-                        <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight">
+                        <h1 className="text-xl md:text-2xl font-extrabold tracking-tight">
                           How can we help you today?
                         </h1>
                       </div>
@@ -534,7 +534,7 @@ export default function SupportChatPage() {
                         <img
                           src={LOGO_URL}
                           alt="Support"
-                          className="w-10 h-10 rounded-full"
+                          className="w-10 h-10"
                         />
                         <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-background" />
                       </div>
